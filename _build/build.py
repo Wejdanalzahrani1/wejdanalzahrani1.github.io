@@ -130,7 +130,7 @@ def page(lang):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/Alexandria-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/hero-sahlgrenska.webp" imagesrcset="/assets/img/hero-sahlgrenska-600.webp 600w, /assets/img/hero-sahlgrenska.webp 900w" imagesizes="(max-width: 960px) 80vw, 440px" type="image/webp">
+<link rel="preload" as="image" fetchpriority="high" href="/assets/img/hero-sahlgrenska.webp" imagesrcset="/assets/img/hero-sahlgrenska-600.webp 600w, /assets/img/hero-sahlgrenska.webp 900w" imagesizes="(max-width: 960px) 80vw, 440px" type="image/webp">
 <link rel="stylesheet" href="/assets/css/site.css?v={PEOPLE['v']}">
 <script type="application/ld+json">
 {jsonld(t, lang)}
@@ -156,7 +156,7 @@ def page(lang):
     a(f'''
 <section class="hero" id="top" aria-labelledby="h1">
  <div class="wrap hero-grid">
-  <div class="rv">
+  <div class="hero-in">
    <span class="eyebrow"><span class="pulse"></span>{E(h['eyebrow'])}</span>
    <h1 id="h1">{E(t['name_display'])}<span class="alt" lang="{other['lang']}">{E(other['name_display'])}</span></h1>
    <div class="roles">''' + ''.join(f'<span>{E(r)}</span>' for r in h['roles']) + f'''</div>
@@ -166,7 +166,7 @@ def page(lang):
     <a class="btn btn-g" href="#contact">{E(h['cta_contact'])}{ICON['arrow']}</a>
    </div>
   </div>
-  <div class="portrait rv">
+  <div class="portrait hero-in hero-in2">
    <div class="orbit" aria-hidden="true"></div>
    <div class="arch">{img('hero-sahlgrenska', h['img_alt'], 900, 1200, eager=True)}</div>
    <div class="badge b1"><i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.4-8.8 10.4S3.2 13.6 3.2 8.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.2Z"/><path d="M3.6 12h4.2l1.6-2.6 2.4 5 1.8-3.4h6.8"/></svg></i><div><b>{E(h['b1'][0])}</b><small>{E(h['b1'][1])}</small></div></div>
