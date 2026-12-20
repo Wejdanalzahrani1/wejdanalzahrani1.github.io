@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '33',
+  'v': '34',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -175,12 +175,15 @@ T['ar'] = {
      {'img': 'uae-union-day-2025', 'wh': (1200, 1600), 'when': 'ديسمبر 2025 · ستوكهولم', 'flags': '🇦🇪',
       'h': 'عيد الاتحاد الإماراتي', 'p': 'بدعوة من سفارة دولة الإمارات، بحضور جلالة الملكة سيلفيا ورئيس الوزراء السويدي.',
       'alt': 'د. وجدان الزهراني في احتفال عيد الاتحاد الإماراتي مع سعادة السفيرة غسق شاهين، ستوكهولم'},
-     {'img': 'qatar-national-day-2025', 'wh': (1600, 1067), 'wide': True, 'when': '9 ديسمبر 2025 · ستوكهولم', 'flags': '🇶🇦',
+     {'img': 'qatar-national-day-2025', 'wh': (1600, 1067), 'when': '9 ديسمبر 2025 · ستوكهولم', 'flags': '🇶🇦',
       'h': 'اليوم الوطني لدولة قطر 2025', 'p': 'حضرت بدعوة خاصة وتولّت التغطية الإعلامية، وتلقّت خطاب شكر من سعادة السفيرة.',
       'alt': 'د. وجدان الزهراني في احتفال اليوم الوطني لدولة قطر، ستوكهولم'},
      {'img': 'gothenburg-borsen-2025', 'wh': (1200, 1600), 'when': '3 ديسمبر 2025 · غوتنبرغ', 'flags': '🇸🇪',
       'h': 'حفل مدينة غوتنبرغ للكفاءات الدولية', 'p': 'في مبنى البورصة (Börsen) بحضور عمدة المدينة، لاستقبال الكفاءات الدولية الجديدة.',
       'alt': 'د. وجدان الزهراني في الحفل السنوي لمدينة غوتنبرغ لاستقبال الكفاءات الدولية، مبنى البورصة'},
+     {'img': 'saudi-national-day-95-2025', 'wh': (1200, 1600), 'when': 'سبتمبر 2025 · ستوكهولم', 'flags': '🇸🇦',
+      'h': 'اليوم الوطني السعودي 95', 'p': 'حضرت احتفال سفارة المملكة العربية السعودية باليوم الوطني 95 في ستوكهولم.',
+      'alt': 'د. وجدان الزهراني في احتفال اليوم الوطني السعودي 95، سفارة المملكة في ستوكهولم، سبتمبر 2025'},
    ],
    'more': [
      ('مقترح تعاون مع سالغرينسكا · نوفمبر 2026', 'شاركت في لقاء المبتعثين مع سعادة السفيرة أسيل الشهيل والملحق الثقافي د. خالد الغامدي، واقترحت تعاوناً بين الملحقية ومستشفى سالغرينسكا.'),
@@ -394,12 +397,15 @@ T['en'] = {
      {'img': 'uae-union-day-2025', 'wh': (1200, 1600), 'when': 'Dec 2025 · Stockholm', 'flags': '🇦🇪',
       'h': 'UAE Union Day', 'p': 'Invited by the UAE Embassy, with H.M. Queen Silvia and the Swedish Prime Minister in attendance.',
       'alt': 'Dr. Wejdan Alzahrani at the UAE Union Day reception with Ambassador Ghasaq Shaheen, Stockholm'},
-     {'img': 'qatar-national-day-2025', 'wh': (1600, 1067), 'wide': True, 'when': '9 Dec 2025 · Stockholm', 'flags': '🇶🇦',
+     {'img': 'qatar-national-day-2025', 'wh': (1600, 1067), 'when': '9 Dec 2025 · Stockholm', 'flags': '🇶🇦',
       'h': 'Qatar National Day 2025', 'p': 'Attended by special invitation and led the media coverage, earning a letter of thanks from the Ambassador.',
       'alt': 'Dr. Wejdan Alzahrani at the Qatar National Day reception, Stockholm'},
      {'img': 'gothenburg-borsen-2025', 'wh': (1200, 1600), 'when': '3 Dec 2025 · Gothenburg', 'flags': '🇸🇪',
       'h': 'City of Gothenburg welcome for international talent', 'p': 'The annual reception at Börsen, hosted with the city\'s mayor, welcoming new international professionals.',
       'alt': 'Dr. Wejdan Alzahrani at the City of Gothenburg annual reception for international talent, Börsen'},
+     {'img': 'saudi-national-day-95-2025', 'wh': (1200, 1600), 'when': 'Sep 2025 · Stockholm', 'flags': '🇸🇦',
+      'h': 'Saudi National Day 95', 'p': 'Attended the Royal Embassy of Saudi Arabia\'s National Day 95 celebration in Stockholm.',
+      'alt': 'Dr. Wejdan Alzahrani at the Saudi National Day 95 celebration, Royal Embassy of Saudi Arabia, Stockholm, September 2025'},
    ],
    'more': [
      ('Proposed collaboration with Sahlgrenska · Nov 2026', 'At a meeting with Ambassador Aseel Al-Shuhail and Cultural Attaché Dr. Khalid Al-Ghamdi, she proposed cooperation between the Saudi Cultural Bureau and Sahlgrenska.'),
