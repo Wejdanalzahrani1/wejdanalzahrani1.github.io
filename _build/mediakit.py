@@ -104,17 +104,17 @@ def ig(name, pos='center'):
 
 
 def _grad_em(h, dark):
-    a, b = ((0xCF, 0xB8, 0xD6), (0xFF, 0xAB, 0x8A)) if dark else ((0x7A, 0x56, 0x86), (0xD9, 0x7A, 0x56))
+    a, b = ((0xCF, 0xB8, 0xD6), (0xFF, 0xAB, 0x8A)) if dark else ((0x4A, 0x35, 0x50), (0xD9, 0x7A, 0x56))
     def rep(m):
-        ws = m.group(1).split(' ')
-        n = max(len(ws) - 1, 1)
+        txt = html.unescape(m.group(1))
+        n = max(len(txt) - 1, 1)
         out = []
-        for i, w in enumerate(ws):
+        for i, ch in enumerate(txt):
             t_ = i / n
             t_ = 1 - t_ if RTL else t_
             c = '#%02x%02x%02x' % tuple(round(a[k] + (b[k] - a[k]) * t_) for k in range(3))
-            out.append(f'<span style="color:{c}">{w}</span>')
-        return '<em class="g">' + ' '.join(out) + '</em>'
+            out.append(ch if ch == ' ' else f'<span style="color:{c}">{E(ch)}</span>')
+        return '<em class="g">' + ''.join(out) + '</em>'
     return re.sub(r'<em>(.*?)</em>', rep, h)
 
 
