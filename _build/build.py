@@ -128,9 +128,9 @@ def page(lang):
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" fetchpriority="high" href="/assets/img/hero-sahlgrenska.webp" imagesrcset="/assets/img/hero-sahlgrenska-600.webp 600w, /assets/img/hero-sahlgrenska.webp 900w" imagesizes="(max-width: 960px) 80vw, 440px" type="image/webp">
 <link rel="preload" href="/assets/fonts/Alexandria-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" fetchpriority="high" href="/assets/img/hero-sahlgrenska.webp" imagesrcset="/assets/img/hero-sahlgrenska-600.webp 600w, /assets/img/hero-sahlgrenska.webp 900w" imagesizes="(max-width: 960px) 80vw, 440px" type="image/webp">
 <link rel="stylesheet" href="/assets/css/site.css?v={PEOPLE['v']}">
 <script type="application/ld+json">
 {jsonld(t, lang)}
