@@ -28,6 +28,23 @@ FACT_ICON = {
  'globe': _fi.format('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path class="ac" d="M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/>'),
 }
 
+SA_MAP = __import__('json').load(open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'sa_map.json')))
+_di = '<svg viewBox="0 0 24 24" aria-hidden="true">{}</svg>'
+DEPT_KEYS = ['med', 'dent', 'pharm', 'nurse', 'physio', 'er', 'lab', 'nutri', 'anes', 'prep']
+DEPT_ICON = {
+ 'med': _di.format('<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v2.5a4.5 4.5 0 0 0 9 0v-2"/><circle class="ac" cx="19" cy="11" r="2"/>'),
+ 'dent': _di.format('<path d="M7.5 4c-2.5 0-4 2-3.6 4.6.3 2 1.3 3.2 1.7 5.2.5 2.6.9 6.2 2.6 6.2 1.6 0 1.5-4.5 3.8-4.5s2.2 4.5 3.8 4.5c1.7 0 2.1-3.6 2.6-6.2.4-2 1.4-3.2 1.7-5.2C20.5 6 19 4 16.5 4c-1.9 0-2.8 1.2-4.5 1.2S9.4 4 7.5 4z"/>'),
+ 'pharm': _di.format('<rect x="3.2" y="8.6" width="17.6" height="6.8" rx="3.4" transform="rotate(-40 12 12)"/><path class="ac" d="m9.4 9.1 5.2 5.8"/>'),
+ 'nurse': _di.format('<path d="M5 10.5c0-3 3-5.5 7-5.5s7 2.5 7 5.5v1H5z"/><path d="M6.5 11.5v1.5a5.5 5.5 0 0 0 11 0v-1.5"/><path class="ac" d="M12 6.8v3M10.5 8.3h3"/>'),
+ 'physio': _di.format('<circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.5-6 3 2.5V22"/><path d="M8 11l3-3.5 3 1.5 2.5 3"/><path class="ac" d="M11 7.5l.5 7.5"/>'),
+ 'er': _di.format('<path d="M4 20h16"/><path d="M7 20v-6a5 5 0 0 1 10 0v6"/><path class="ac" d="M12 3v2.5M4.5 6.5l1.8 1.8M19.5 6.5l-1.8 1.8M12 13v4M10 15h4"/>'),
+ 'lab': _di.format('<path d="M9.5 3.5h5M10.5 3.5v5.5L5 18.5A1.5 1.5 0 0 0 6.3 20.7h11.4a1.5 1.5 0 0 0 1.3-2.2L13.5 9V3.5"/><path class="ac" d="M7.5 15h9"/>'),
+ 'nutri': _di.format('<path d="M12 7.5c-1.5-1.2-3.4-1.5-5-.6-2.6 1.5-2.6 5.6-.8 9 1.3 2.4 3.2 4.3 5.8 3 2.6 1.3 4.5-.6 5.8-3 1.8-3.4 1.8-7.5-.8-9-1.6-.9-3.5-.6-5 .6z"/><path class="ac" d="M12 7.5c0-2 1-3.5 3-4"/>'),
+ 'anes': _di.format('<path d="M8 3.5h8v5a4 4 0 0 1-8 0z"/><path d="M12 12.5V17a3 3 0 0 0 3 3h3"/><path class="ac" d="M10 6.5h4"/>'),
+ 'prep': _di.format('<path d="M3.5 5.5c2.8-1 5.6-1 8.5.8 2.9-1.8 5.7-1.8 8.5-.8v13c-2.8-1-5.6-1-8.5.8-2.9-1.8-5.7-1.8-8.5-.8z"/><path class="ac" d="M12 6.3v13"/>'),
+ 'remote': _di.format('<rect x="4" y="5" width="16" height="10.5" rx="1.8"/><path d="M2.5 19h19"/><path class="ac" d="M9.5 10.3a3.5 3.5 0 0 1 5 0M11.2 12.1a1.1 1.1 0 0 1 1.6 0"/>'),
+}
+
 import json as _json, os as _os
 BRIDGE_MAP = _json.load(open(_os.path.join(_os.path.dirname(__file__), 'bridge_map.json')))
 
@@ -270,9 +287,20 @@ def page(lang):
    <video controls preload="none" playsinline poster="/assets/img/sma-sign-language-jazan.jpg" width="848" height="480" aria-label="{E(s['feat2']['label'])}"><source src="/assets/video/sma-sign-language-jazan.mp4" type="video/mp4"></video>
    <div><span class="tag">{E(s['feat2']['tag'])}</span><h3>{E(s['feat2']['h'])}</h3><p>{E(s['feat2']['p'])}</p><p style="margin:0">{E(s['feat2']['p2'])}</p></div>
   </div>
-  <div class="idx">''')
-    for n, (ic, title, items) in enumerate(s['cards'], 1):
-        a(f'<div class="idx-col rv"><div class="idx-hd"><span class="idx-n" aria-hidden="true">{n:02d}</span><h3>{E(title)}</h3></div><ul class="idx-items{' two' if n == 2 else ''}">' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul></div>')
+  <div class="acad">''')
+    (_, bt, bitems), (_, dt, ditems), (_, pt, pitems) = s['cards']
+    m = SA_MAP; c = m['c']
+    pins = ''.join(f'<g class="pin" style="--d:{k*0.5}s"><circle class="pr" cx="{c[key][0]}" cy="{c[key][1]}" r="9"/><circle cx="{c[key][0]}" cy="{c[key][1]}" r="5"/>'
+                   f'<text x="{c[key][0]+(12 if key!="jed" else -12)}" y="{c[key][1]+5}" text-anchor="{"start" if key!="jed" else "end"}">{E(bitems[k])}</text></g>'
+                   for k, key in enumerate(['jed', 'ruh', 'jaz']))
+    a(f'''<div class="ac-panel ac-br rv"><h3 class="ac-h"><span class="idx-n" aria-hidden="true">01</span>{E(bt)}</h3>
+    <svg class="ac-map" viewBox="-40 -6 {m['w']+80} {m['h']+16}" role="img" aria-label="{E(bt)}: {E('، '.join(bitems[:3]))}"><path class="land" d="{m['d']}"/>{pins}</svg>
+    <p class="ac-remote">{DEPT_ICON['remote']}<span>{E(bitems[3])}</span></p></div>''')
+    a(f'<div class="ac-panel ac-dp rv"><h3 class="ac-h"><span class="idx-n" aria-hidden="true">02</span>{E(dt)}</h3><ul class="ac-grid">' +
+      ''.join(f'<li style="--i:{n}">{DEPT_ICON[DEPT_KEYS[n]]}<span>{E(x)}</span></li>' for n, x in enumerate(ditems)) + '</ul></div>')
+    row = ''.join(f'<li>{E(x)}</li>' for x in pitems)
+    a(f'<div class="ac-panel ac-pt rv"><h3 class="ac-h"><span class="idx-n" aria-hidden="true">03</span>{E(pt)}</h3>'
+      f'<div class="mq"><ul class="mq-track">{row}<li class="mq-gap" aria-hidden="true"></li>{row.replace("<li>", "<li aria-hidden=\"true\">")}<li class="mq-gap" aria-hidden="true"></li></ul></div></div>')
     a(f'''</div>
   <h3 class="sub-h rv">{E(s['init_h'])}</h3>
   <ul class="list rv">''' + ''.join(f'<li>{E(x)}</li>' for x in s['initiatives'][:8]) + f'''</ul>
