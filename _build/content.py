@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # All site text lives here. Sources: CV, media kit, SMA profile and "أعمالنا" supplied by Dr. Wejdan.
 # Change SITE once the domain is live (e.g. "https://wejdanalzahrani.com").
-SITE = "https://wejdanalzahrani.com"
+SITE = "https://wejdanalzahrani1.github.io"
 
 PEOPLE = {
   'v': '1',
