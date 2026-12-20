@@ -69,24 +69,21 @@
     });
   }
 
-  // journey: step-by-step timeline
+  // journey: progress timeline (scroll + hover)
   var tl=d.getElementById('tl');
-  if(tl&&!reduce){
-    var items=[].slice.call(tl.querySelectorAll('.tl-item')), shown=1, act=0, tdot=tl.querySelector('.tl-dot'), fill=tl.querySelector('.tl-fill'), allBtn=d.getElementById('tlAll'), ctrl=allBtn.parentNode;
+  if(tl){
+    var items=[].slice.call(tl.querySelectorAll('.tl-item')), tdot=tl.querySelector('.tl-dot'), fill=tl.querySelector('.tl-fill'), mob=matchMedia('(max-width:760px)'), hov=-1, cur=-2;
     tl.classList.add('tl-js');
-    var mob=matchMedia('(max-width:760px)');
     var nodeY=function(it){return it.offsetTop+(mob.matches?4:24)+9};
-    var paint=function(){items.forEach(function(it,i){it.classList.toggle('tl-hide',i>=shown);it.classList.toggle('tl-on',i===act);it.classList.toggle('tl-more',i===act&&shown<items.length&&i===shown-1)});
-      var y=nodeY(items[act]); tdot.style.top=(y-9)+'px'; fill.style.height=Math.max(0,y-8)+'px'; ctrl.classList.toggle('done',shown>=items.length)};
-    items.forEach(function(it,i){it.classList.add('in');var c=it.querySelector('.tl-card');c.setAttribute('data-next',tl.dataset.next);c.setAttribute('tabindex','0');
-      var go=function(){ if(i===shown-1&&shown<items.length){var nx=items[shown];nx.classList.add('tl-new');shown++;act=i+1;paint();
-          setTimeout(function(){nx.classList.remove('tl-new')},1100);
-          setTimeout(function(){var r=nx.getBoundingClientRect();if(r.bottom>innerHeight-40)scrollBy({top:r.bottom-innerHeight+80,behavior:'smooth'})},350);}
-        else {act=i;paint()} };
-      c.addEventListener('click',go); c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});});
-    allBtn.addEventListener('click',function(){items.forEach(function(it,i){if(i>=shown){it.classList.add('tl-new');it.style.animationDelay=(.08*(i-shown)+.1)+'s'}});shown=items.length;act=items.length-1;paint();
-      setTimeout(function(){items.forEach(function(it){it.classList.remove('tl-new');it.style.animationDelay=''})},2000)});
-    paint(); addEventListener('resize',paint);
+    var set=function(a){ if(a===cur)return; cur=a;
+      items.forEach(function(it,i){it.classList.toggle('tl-lit',i<=a);it.classList.toggle('tl-on',i===a)});
+      if(a<0){tdot.style.opacity=0;fill.style.height='0px';return}
+      var y=nodeY(items[a]); tdot.style.opacity=1; tdot.style.top=(y-9)+'px'; fill.style.height=Math.max(0,y-8)+'px'};
+    var fromScroll=function(){var line=innerHeight*.62, a=-1; items.forEach(function(it,i){if(it.getBoundingClientRect().top+30<line)a=i}); return a};
+    var upd=function(){set(hov>=0?hov:fromScroll())};
+    items.forEach(function(it,i){it.classList.add('in');
+      it.addEventListener('mouseenter',function(){hov=i;upd()}); it.addEventListener('mouseleave',function(){hov=-1;upd()});});
+    addEventListener('scroll',upd,{passive:true}); addEventListener('resize',function(){cur=-2;upd()}); upd();
   }
 
   // bridge: plane flying Jeddah -> Gothenburg
