@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '16',
+  'v': '17',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -141,19 +141,19 @@ T['ar'] = {
    'courses_more': 'عرض قائمة الدورات',
    'courses': [
      'ورشة عمل الخياطة الجراحية', 'الطب الشرعي', 'قراءة وتفسير تخطيط القلب', 'التشريح الجنائي',
-     'Medicolegal Aspects of Wound and Regional Injuries', 'العلاقة بين الإدارة الصحية والطب الشرعي', 'Reproductive Endocrinology',
-     'Pharmacology of Diabetes Mellitus', 'OB/GYN Course and Workshop', 'المخاطر البيئية والصحية والسموم الكيميائية في مستحضرات التجميل',
-     'Dermatology Course and Workshop', 'Functional Anatomy Review of Locomotion', 'تحليل الحمض النووي في الطب الشرعي',
-     'خدمة العملاء في المجال الصحي', 'New in Food and Nutrition', 'التعامل مع الحالات الطارئة', 'Tips to Be an Extraordinary Doctor',
-     'البحث العلمي', 'Application of Medical Molecular Genetics', 'Public Awareness', 'مترجم لغة الإشارة في القطاع الصحي',
-     'Scientific Program: Obesity', 'Scope of Forensic Medicine', 'CSSD, Disinfection and Sterilization in Dental Centers',
-     'Mastering Family Medicine Specialty', 'Cancer Biology Overview', 'إدارة الكوارث والتخطيط للطوارئ الطبية', 'Common Medical Emergencies',
-     'تجربة المريض', 'تقنية النانو وتطبيقاتها الطبية', 'Basics of Back Pain', 'Acid–Base Balance and IV Fluids as a Drug',
-     'Dietary Management of Chronic Disease', 'Introduction to Allergy and Food Allergy', 'Pain Management Basics and Principles',
-     'Achieving Predictable Endodontic Success', 'ماذا تعرف عن طب الأسرة؟', 'أساسيات لغة الإشارة', 'Principles of Surgical Extraction',
-     'المهارات القيادية لإدارة القطاعات الصحية', 'برنامج تطبيقي في فنيات المختبرات الطبية', 'Ophthalmology Emergency', 'الابتكارات الطبية الحديثة',
-     'Hands-on Workshop: Phlebotomy and IV Therapy', 'Enteral Nutrition', 'Vitamins', 'Periodontal Patients: Treat or Refer',
-     'A Genetic Counselor: To Be or Not to Be', 'Pharmacoepidemiology and Research Design', 'Cranial Nerve Palsies and Head and Neck Symptoms',
+     'الجوانب الطبية الشرعية للجروح والإصابات الموضعية', 'العلاقة بين الإدارة الصحية والطب الشرعي', 'الغدد الصماء التناسلية',
+     'علم الأدوية في داء السكري', 'دورة وورشة عمل في النساء والولادة', 'المخاطر البيئية والصحية والسموم الكيميائية في مستحضرات التجميل',
+     'دورة وورشة عمل في الأمراض الجلدية', 'مراجعة التشريح الوظيفي لجهاز الحركة', 'تحليل الحمض النووي في الطب الشرعي',
+     'خدمة العملاء في المجال الصحي', 'الجديد في الغذاء والتغذية', 'التعامل مع الحالات الطارئة', 'نصائح لتكون طبيباً استثنائياً',
+     'البحث العلمي', 'تطبيقات علم الوراثة الجزيئية الطبية', 'التوعية المجتمعية', 'مترجم لغة الإشارة في القطاع الصحي',
+     'برنامج علمي: السمنة', 'مجالات الطب الشرعي', 'التعقيم المركزي والتطهير في مراكز طب الأسنان',
+     'إتقان تخصص طب الأسرة', 'مدخل إلى بيولوجيا السرطان', 'إدارة الكوارث والتخطيط للطوارئ الطبية', 'الطوارئ الطبية الشائعة',
+     'تجربة المريض', 'تقنية النانو وتطبيقاتها الطبية', 'أساسيات آلام الظهر', 'التوازن الحمضي القاعدي والسوائل الوريدية كدواء',
+     'الإدارة الغذائية للأمراض المزمنة', 'مدخل إلى الحساسية وحساسية الطعام', 'أساسيات ومبادئ إدارة الألم',
+     'نحو نجاح متوقع في علاج جذور الأسنان', 'ماذا تعرف عن طب الأسرة؟', 'أساسيات لغة الإشارة', 'مبادئ الخلع الجراحي للأسنان',
+     'المهارات القيادية لإدارة القطاعات الصحية', 'برنامج تطبيقي في فنيات المختبرات الطبية', 'طوارئ طب العيون', 'الابتكارات الطبية الحديثة',
+     'ورشة عملية: سحب الدم والعلاج الوريدي', 'التغذية المعوية', 'الفيتامينات', 'مرضى اللثة: العلاج أم الإحالة',
+     'المستشار الوراثي: أن تكون أو لا تكون', 'علم الأوبئة الدوائي وتصميم البحوث', 'شلل الأعصاب القحفية وأعراض الرأس والرقبة',
    ],
  },
  'diplomacy': {
