@@ -102,6 +102,7 @@ def page(lang):
 <html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>(function(){{try{{var h='{lang}',s=localStorage.getItem('wl'),n=navigator,l=((n.languages&&n.languages[0])||n.language||'').toLowerCase();if(/bot|crawl|spider|slurp|lighthouse|pagespeed|headless/i.test(n.userAgent))return;var w=s||(l.indexOf('ar')===0?'ar':'en');if(w!==h)location.replace((w==='ar'?'/':'/en/')+location.search+location.hash)}}catch(e){{}}}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(t['title'])}</title>
 <meta name="description" content="{E(t['desc'])}">
