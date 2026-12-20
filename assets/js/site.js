@@ -119,7 +119,7 @@
   }
 
   // language switch: remember the visitor's choice (otherwise the device language decides)
-  d.querySelectorAll('a.lang').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('wl',a.getAttribute('hreflang'))}catch(e){}})});
+  d.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('wl',a.getAttribute('hreflang'))}catch(e){}})});
 
   var y=d.getElementById('yr'); if(y)y.textContent=new Date().getFullYear();
 })();

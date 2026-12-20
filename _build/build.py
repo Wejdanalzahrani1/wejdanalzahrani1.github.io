@@ -143,12 +143,13 @@ def page(lang):
 <header class="top">
  <div class="wrap">
   <a class="brand" href="{t['path']}"><span class="mono" aria-hidden="true">{t['mono']}</span><span>{E(t['short'])}</span></a>
-  <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="{E(t['menu'])}">☰</button>
   <nav class="nav" id="nav" aria-label="{E(t['menu'])}">''')
     for href, label in t['nav']:
         a(f'<a href="#{href}">{E(label)}</a>')
     a(f'''<a class="lang" href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}">{E(t['switch'])}</a>
   </nav>
+  <a class="lang-q" href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}" title="{E(t['switch'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="lq-m" d="M12 3.5c-2.6 2.4-3.9 5.2-3.9 8.5s1.3 6.1 3.9 8.5c2.6-2.4 3.9-5.2 3.9-8.5S14.6 5.9 12 3.5Z"/><path d="M3.8 9.5h16.4M3.8 14.5h16.4"/></svg><b aria-hidden="true">{t['lang_badge']}</b><span class="sr">{E(t['switch'])}</span></a>
+  <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="{E(t['menu'])}">☰</button>
  </div>
 </header>
 <main id="main">''')

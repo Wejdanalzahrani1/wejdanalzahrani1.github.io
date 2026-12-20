@@ -419,3 +419,19 @@ html[lang=ar] .br-cn{direction:rtl}
 @keyframes hero-in{from{transform:translateY(22px)}}
 /* numbers band: overlap the about section only when it is one row (desktop) */
 @media (max-width:960px){.nums{transform:none!important;margin:28px auto 0!important}}
+/* language switch icon in the header */
+.nav .lang{display:none}
+.lang-q{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-inline-start:6px;color:var(--cream);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) padding-box,conic-gradient(from 200deg,var(--lav),var(--peach),var(--lav)) border-box;border:1.5px solid transparent;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.lang-q svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.lang-q .lq-m{stroke:var(--peach)}
+.lang-q b{position:absolute;bottom:-6px;inset-inline-end:-6px;min-width:20px;height:18px;padding:0 5px;border-radius:999px;background:var(--peach);color:var(--ink);font:700 10px/18px var(--head);text-align:center;letter-spacing:.02em;box-shadow:0 0 0 2px var(--ink)}
+html[lang=en] .lang-q b{font:700 12px/17px var(--body);letter-spacing:normal}
+.lang-q:hover{box-shadow:0 6px 18px -8px rgba(255,171,138,.7)}
+.lang-q:active{transform:scale(.96)}
+.lang-q:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:960px){.lang-q{margin-inline-start:auto}.menu-btn{margin-inline-start:0}.top .wrap{gap:12px}}
+.menu-btn{flex:none}
+.brand{min-width:0}
+@media (max-width:420px){.brand{font-size:15px;gap:10px}.mono{width:36px;height:36px;font-size:16px}}
+@media (max-width:359px){.brand>span:last-child{display:none}}
