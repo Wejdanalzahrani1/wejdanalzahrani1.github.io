@@ -50,7 +50,8 @@ BRIDGE_MAP = _json.load(open(_os.path.join(_os.path.dirname(__file__), 'bridge_m
 
 def img(name, alt, w, h, cls='', eager=False, sizes='(max-width: 960px) 100vw, 50vw'):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return (f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp">'
+    ss = f'/assets/img/{name}-600.webp 600w, /assets/img/{name}.webp {w}w" sizes="(max-width: 960px) 80vw, 440px' if name == 'hero-sahlgrenska' else f'/assets/img/{name}.webp'
+    return (f'<picture><source srcset="{ss}" type="image/webp">'
             f'<img src="/assets/img/{name}.jpg" alt="{E(alt)}" width="{w}" height="{h}" {load}'
             + (f' class="{cls}"' if cls else '') + '></picture>')
 
@@ -129,7 +130,7 @@ def page(lang):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/Alexandria-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/hero-sahlgrenska.webp" type="image/webp">
+<link rel="preload" as="image" href="/assets/img/hero-sahlgrenska.webp" imagesrcset="/assets/img/hero-sahlgrenska-600.webp 600w, /assets/img/hero-sahlgrenska.webp 900w" imagesizes="(max-width: 960px) 80vw, 440px" type="image/webp">
 <link rel="stylesheet" href="/assets/css/site.css?v={PEOPLE['v']}">
 <script type="application/ld+json">
 {jsonld(t, lang)}
@@ -139,7 +140,7 @@ def page(lang):
 <a class="skip" href="#main">{E(t['skip'])}</a>
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="{t['path']}" aria-label="{E(t['name'])}"><span class="mono" aria-hidden="true">{t['mono']}</span><span>{E(t['short'])}</span></a>
+  <a class="brand" href="{t['path']}"><span class="mono" aria-hidden="true">{t['mono']}</span><span>{E(t['short'])}</span></a>
   <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="{E(t['menu'])}">☰</button>
   <nav class="nav" id="nav" aria-label="{E(t['menu'])}">''')
     for href, label in t['nav']:
@@ -284,7 +285,7 @@ def page(lang):
    <div><span class="tag">{E(s['feat']['tag'])}</span><h3>{E(s['feat']['h'])}</h3><p>{E(s['feat']['p'])}</p><p style="margin:0">{E(s['feat']['p2'])}</p></div>
   </div>
   <div class="feature feature-vid rv">
-   <video controls preload="none" playsinline poster="/assets/img/sma-sign-language-jazan.jpg" width="848" height="480" aria-label="{E(s['feat2']['label'])}"><source src="/assets/video/sma-sign-language-jazan.mp4" type="video/mp4"></video>
+   <video controls preload="none" playsinline poster="/assets/img/sma-sign-language-jazan.webp" width="848" height="480" aria-label="{E(s['feat2']['label'])}"><source src="/assets/video/sma-sign-language-jazan.mp4" type="video/mp4"></video>
    <div><span class="tag">{E(s['feat2']['tag'])}</span><h3>{E(s['feat2']['h'])}</h3><p>{E(s['feat2']['p'])}</p><p style="margin:0">{E(s['feat2']['p2'])}</p></div>
   </div>
   <div class="acad">''')
@@ -322,7 +323,7 @@ def page(lang):
   <h2 id="dip-h" class="rv">{dp['h']}</h2>
   <p class="intro rv">{dp['intro']}</p>
   <div class="feature feature-vid feature-vert rv">
-   <video controls preload="none" playsinline poster="/assets/img/speech-national-day-96-poster.jpg" width="720" height="1280" aria-label="{E(dp['speech']['label'])}"><source src="/assets/video/speech-swedish-national-day-96.mp4" type="video/mp4"></video>
+   <video controls preload="none" playsinline poster="/assets/img/speech-national-day-96-poster.webp" width="720" height="1280" aria-label="{E(dp['speech']['label'])}"><source src="/assets/video/speech-swedish-national-day-96.mp4" type="video/mp4"></video>
    <div><span class="tag">{E(dp['speech']['tag'])}</span><h3>{E(dp['speech']['h'])}</h3><p>{E(dp['speech']['p'])}</p><div class="flagline" aria-hidden="true">🇸🇦 🇸🇪</div></div>
   </div>
   <div class="dip">''')
@@ -377,7 +378,7 @@ def page(lang):
   <h2 id="gal-h" class="rv">{g['h']}</h2>
   <div class="gallery">''')
     for name, w, hh, cap in g['items']:
-        a(f'<button type="button" class="rv" data-full="/assets/img/{name}.jpg"><figure style="margin:0">{img(name, cap, w, hh)}<figcaption>{E(cap)}</figcaption></figure></button>')
+        a(f'<button type="button" class="rv" data-full="/assets/img/{name}.jpg"><figure style="margin:0">{img(name, '', w, hh)}<figcaption>{E(cap)}</figcaption></figure></button>')
     a(f'''</div>
  </div>
 </section>''')

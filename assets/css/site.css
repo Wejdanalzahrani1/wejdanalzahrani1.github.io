@@ -91,7 +91,7 @@ html[lang=en] .hero h1{letter-spacing:-.025em}
   .hero{padding-top:100px}
   .hero-grid{grid-template-columns:1fr;gap:48px}
   .portrait{order:-1;width:min(300px,78%)}
-  .b1{inset-inline-start:-18px;top:auto;bottom:-18px}.b2{inset-inline-end:-14px;bottom:30%;top:auto}
+  .b1{inset-inline-start:-18px;top:auto;bottom:-18px}.b2{inset-inline-end:-14px;bottom:20%;top:auto}
   .scroll-cue{display:none}
 }
 
@@ -163,7 +163,7 @@ html[lang=en] .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12
 .ab-pts{margin:0 0 8px;display:grid;gap:0}
 .ab-pts>div{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(74,53,80,.12)}
 .ab-pts>div:last-child{border-bottom:1px solid rgba(74,53,80,.12)}
-.ab-pts dt{font-family:var(--head);font-weight:600;font-size:15px;color:#9A7BD6}
+.ab-pts dt{font-family:var(--head);font-weight:600;font-size:15px;color:#6B4FA3}
 .ab-pts dd{margin:0;font-size:17px;line-height:1.85;color:var(--muted-d);text-wrap:pretty}
 html[lang=en] .ab-pts>div{grid-template-columns:110px 1fr}
 @media (max-width:560px){.ab-pts>div{grid-template-columns:1fr;gap:2px}}
@@ -196,7 +196,7 @@ html[lang=en] .ab-pts>div{grid-template-columns:110px 1fr}
 .tl-js::before{opacity:.28}
 .tl-js .tl-dot{display:block;opacity:0;position:absolute;inset-inline-start:110px;top:24px;width:18px;height:18px;border-radius:50%;background:#FFAB8A;box-shadow:0 0 0 5px rgba(255,171,138,.22),0 0 22px rgba(255,171,138,.85);transition:top .6s cubic-bezier(.65,0,.35,1),opacity .4s;z-index:2}
 .tl-js .tl-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #FFAB8A;animation:br-ping 1.8s ease-out infinite}
-.tl.tl-js .tl-item{opacity:.3;transform:none;filter:saturate(.6);transition:opacity .5s,filter .5s}
+.tl.tl-js .tl-item{opacity:.5;transform:none;filter:saturate(.6);transition:opacity .5s,filter .5s}
 .tl.tl-js .tl-item.tl-lit{opacity:1;filter:none}
 .tl-js .tl-item::before{transition:background .4s}
 .tl-js .tl-item.tl-lit::before{background:#FFAB8A}
@@ -214,7 +214,7 @@ html[lang=en] .ab-pts>div{grid-template-columns:110px 1fr}
 .sma-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
 .sma-stats{display:flex;gap:10px;flex-wrap:wrap}
 .pill{font-family:var(--head);font-size:14px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid rgba(74,53,80,.12);color:var(--plum)}
-.pill b{color:#c46f52}
+.pill b{color:#A2513A}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
 .card{background:#fff;border:1px solid rgba(74,53,80,.1);border-radius:var(--radius);padding:26px;box-shadow:0 14px 40px -30px rgba(34,26,38,.6)}
 .card h3{font-size:19px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
@@ -267,7 +267,7 @@ html[lang=en] .ab-pts>div{grid-template-columns:110px 1fr}
 .more .panel{margin-top:22px}
 .courses{columns:3 240px;column-gap:28px;font-size:14.5px;padding:0;margin:0;list-style:none;counter-reset:c}
 .courses li{break-inside:avoid;padding:6px 0;border-bottom:1px dashed rgba(74,53,80,.15);line-height:1.6;counter-increment:c;display:flex;gap:10px}
-.courses li::before{content:counter(c);font-family:var(--head);color:#c46f52;font-size:12px;min-width:20px;padding-top:2px}
+.courses li::before{content:counter(c);font-family:var(--head);color:#A2513A;font-size:12px;min-width:20px;padding-top:2px}
 .sub-h{font-size:22px;margin:54px 0 20px}
 @media (max-width:960px){.cols3{grid-template-columns:1fr}.feature{grid-template-columns:1fr}.feature img{min-height:240px;max-height:360px}.sma-head{grid-template-columns:1fr}.list{grid-template-columns:1fr}}
 
@@ -295,7 +295,7 @@ html[lang=en] .ab-pts>div{grid-template-columns:110px 1fr}
 .honor{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;background:#fff;border-radius:var(--radius);padding:16px;border:1px solid rgba(74,53,80,.1);box-shadow:0 14px 40px -30px rgba(34,26,38,.6)}
 .honor img{width:140px;height:140px;object-fit:cover;border-radius:14px}
 .honor .ico{width:140px;height:140px;border-radius:14px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,rgba(185,162,230,.35),rgba(255,171,138,.35))}
-.honor time{font-family:var(--head);font-size:13px;color:#c46f52}
+.honor time{font-family:var(--head);font-size:13px;color:#A2513A}
 .honor h3{font-size:17px;margin:2px 0 6px;font-weight:700}
 .honor p{font-size:14.5px;color:var(--muted-d);margin:0;line-height:1.7}
 .honor a{color:var(--plum);font-weight:600}
