@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""Builds the bilingual site from one source: python3 _build/build.py
+Edit the content in content.py, then run this. Output: index.html, en/index.html,
+404.html, sitemap.xml, robots.txt, site.webmanifest."""
+import json, os, sys, html, datetime
+sys.path.insert(0, os.path.dirname(__file__))
+from content import SITE, PEOPLE, T  # noqa
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+E = html.escape
+TODAY = datetime.date.today().isoformat()
+
+ICON = {
+ 'x':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg>',
+ 'in':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21h-4V9Z"/></svg>',
+ 'ig':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8Zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.1-9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></svg>',
+ 'mail':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9ZM5.3 7l6.7 4.1L18.7 7H5.3Z"/></svg>',
+ 'dl':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>',
+ 'arrow':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+ 'play':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+}
+
+def img(name, alt, w, h, cls='', eager=False, sizes='(max-width: 960px) 100vw, 50vw'):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp">'
+            f'<img src="/assets/img/{name}.jpg" alt="{E(alt)}" width="{w}" height="{h}" {load}'
+            + (f' class="{cls}"' if cls else '') + '></picture>')
+
+def jsonld(t, lang):
+    url = SITE + t['path']
+    person = {
+      "@type": "Person", "@id": SITE + "/#person",
+      "name": t['name'], "alternateName": PEOPLE['alternate'],
+      "honorificPrefix": t['dr'], "givenName": t['given'], "familyName": t['family'],
+      "jobTitle": t['jobtitle'], "description": t['desc'],
+      "url": SITE + "/", "image": SITE + "/assets/img/hero-national-day-95.jpg",
+      "email": "mailto:" + PEOPLE['email'],
+      "nationality": {"@type": "Country", "name": "Saudi Arabia"},
+      "homeLocation": {"@type": "Place", "name": "Gothenburg, Sweden"},
+      "worksFor": {"@type": "Hospital", "name": "Sahlgrenska University Hospital", "url": "https://www.sahlgrenska.se/"},
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Batterjee Medical College"},
+      "founder": {"@type": "EducationalOrganization", "name": "Saudi Medical Academy (SMA)", "alternateName": "الأكاديمية الطبية السعودية", "foundingDate": "2016"},
+      "knowsLanguage": ["ar", "en", "sv"],
+      "knowsAbout": PEOPLE['knows'],
+      "award": t['awards_ld'],
+      "sameAs": PEOPLE['same_as'],
+    }
+    graph = [person,
+      {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": t['name'],
+       "alternateName": PEOPLE['alternate'], "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#person"}},
+      {"@type": "ProfilePage", "@id": url + "#page", "url": url, "name": t['title'], "inLanguage": lang,
+       "isPartOf": {"@id": SITE + "/#site"}, "mainEntity": {"@id": SITE + "/#person"},
+       "dateModified": TODAY, "primaryImageOfPage": SITE + "/assets/img/og-" + lang + ".jpg"},
+    ]
+    for v in t['videos']:
+        graph.append({"@type": "VideoObject", "name": v['title'], "description": v['desc'],
+          "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
+          "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "contentUrl": f"https://youtu.be/{v['id']}",
+          "about": {"@id": SITE + "/#person"}})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+
+def page(lang):
+    t = T[lang]; rtl = lang == 'ar'
+    other = T['en' if rtl else 'ar']
+    url = SITE + t['path']
+    o = []
+    a = o.append
+    a(f'''<!DOCTYPE html>
+<html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(t['title'])}</title>
+<meta name="description" content="{E(t['desc'])}">
+<meta name="author" content="{E(t['name'])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="ar" href="{SITE}/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/">
+<meta name="theme-color" content="#221A26">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="{E(t['name'])}">
+<meta property="og:title" content="{E(t['title'])}">
+<meta property="og:description" content="{E(t['desc'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/img/og-{lang}.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{E(t['name'])}">
+<meta property="og:locale" content="{'ar_SA' if rtl else 'en_US'}">
+<meta property="og:locale:alternate" content="{'en_US' if rtl else 'ar_SA'}">
+<meta property="profile:first_name" content="{E(t['given'])}"><meta property="profile:last_name" content="{E(t['family'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@WHalzahrani"><meta name="twitter:creator" content="@WHalzahrani">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/Alexandria-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/hero-national-day-95.webp" type="image/webp">
+<link rel="stylesheet" href="/assets/css/site.css?v={PEOPLE['v']}">
+<script type="application/ld+json">
+{jsonld(t, lang)}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{E(t['skip'])}</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="{t['path']}" aria-label="{E(t['name'])}"><span class="mono" aria-hidden="true">{t['mono']}</span><span>{E(t['short'])}</span></a>
+  <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="{E(t['menu'])}">☰</button>
+  <nav class="nav" id="nav" aria-label="{E(t['menu'])}">''')
+    for href, label in t['nav']:
+        a(f'<a href="#{href}">{E(label)}</a>')
+    a(f'''<a class="lang" href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}">{E(t['switch'])}</a>
+  </nav>
+ </div>
+</header>
+<main id="main">''')
+
+    # HERO
+    h = t['hero']
+    a(f'''
+<section class="hero" id="top" aria-labelledby="h1">
+ <svg class="ecg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="ecgG" x1="0" x2="1"><stop offset="0" stop-color="#B9A2E6" stop-opacity="0"/><stop offset=".35" stop-color="#B9A2E6"/><stop offset=".7" stop-color="#FFAB8A"/><stop offset="1" stop-color="#FFAB8A" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
+ </svg>
+ <div class="wrap hero-grid">
+  <div class="rv">
+   <span class="eyebrow"><span class="pulse"></span>{E(h['eyebrow'])}</span>
+   <h1 id="h1">{E(t['name_display'])}<span class="alt" lang="{other['lang']}">{E(other['name_display'])}</span></h1>
+   <div class="roles">''' + ''.join(f'<span>{E(r)}</span>' for r in h['roles']) + f'''</div>
+   <p class="lead">{h['lead']}</p>
+   <div class="ctas">
+    <a class="btn btn-p" href="/files/{t['kit_file']}" download>{ICON['dl']}{E(h['cta_kit'])}</a>
+    <a class="btn btn-g" href="#contact">{E(h['cta_contact'])}{ICON['arrow']}</a>
+   </div>
+  </div>
+  <div class="portrait rv">
+   <div class="orbit" aria-hidden="true"></div>
+   <div class="arch">{img('hero-national-day-95', h['img_alt'], 1200, 1600, eager=True)}</div>
+   <div class="badge b1"><i aria-hidden="true">🫀</i><div><b>{E(h['b1'][0])}</b><small>{E(h['b1'][1])}</small></div></div>
+   <div class="badge b2"><i aria-hidden="true">🏆</i><div><b>{E(h['b2'][0])}</b><small>{E(h['b2'][1])}</small></div></div>
+  </div>
+ </div>
+ <span class="scroll-cue" aria-hidden="true"></span>
+</section>''')
+
+    # BRIDGE
+    b = t['bridge']
+    jx, gx = (910, 90) if rtl else (90, 910)
+    a(f'''
+<section class="bridge" aria-label="{E(b['aria'])}">
+ <div class="wrap">
+  <div class="bridge-card rv">
+   <svg viewBox="0 0 1000 190" role="img" aria-label="{E(b['aria'])}">
+    <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#FFAB8A"/><stop offset="1" stop-color="#B9A2E6"/></linearGradient></defs>
+    <path id="arcPath" class="arc" d="M{jx} 150 Q500 -40 {gx} 150"/>
+    <circle cx="{jx}" cy="150" r="9" fill="#FFAB8A"/><circle cx="{jx}" cy="150" r="18" fill="none" stroke="#FFAB8A" stroke-opacity=".35"/>
+    <circle cx="{gx}" cy="150" r="9" fill="#B9A2E6"/><circle cx="{gx}" cy="150" r="18" fill="none" stroke="#B9A2E6" stroke-opacity=".35"/>
+    <circle id="arcDot" cx="500" cy="55" r="6" fill="#F6EEF4"/>
+    <text class="city" x="{jx}" y="186" text-anchor="middle">{E(b['left'][0])}</text>
+    <text class="city" x="{gx}" y="186" text-anchor="middle">{E(b['right'][0])}</text>
+    <text class="sub" x="500" y="128" text-anchor="middle">{E(b['mid'])}</text>
+   </svg>
+   <div class="bridge-cap"><span><strong>{E(b['left'][0])}</strong> · {E(b['left'][1])}</span><span><strong>{E(b['right'][0])}</strong> · {E(b['right'][1])}</span></div>
+  </div>
+ </div>
+</section>''')
+
+    # ABOUT + NUMBERS
+    ab = t['about']
+    a(f'''
+<section class="sec sec-light" id="about" aria-labelledby="about-h">
+ <div class="wrap">
+  <div class="about-grid">
+   <div class="rv">
+    <p class="kicker">{E(ab['kicker'])}</p>
+    <h2 id="about-h">{ab['h']}</h2>''' + ''.join(f'<p>{p}</p>' for p in ab['body']) + f'''
+    <blockquote class="quote">{E(ab['quote'])}</blockquote>
+   </div>
+   <div class="facts rv">''' + ''.join(
+        f'<div class="fact"><i aria-hidden="true">{f[0]}</i><div><b>{E(f[1])}</b><span>{E(f[2])}</span>' +
+        (('<div class="langs">' + ''.join(f'<span>{E(x)}</span>' for x in f[3]) + '</div>') if len(f) > 3 else '') +
+        '</div></div>' for f in ab['facts']) + '''
+   </div>
+  </div>
+ </div>
+</section>
+<section class="sec" style="padding:0" aria-label="''' + E(t['nums_aria']) + '''">
+ <div class="wrap"><div class="nums rv" style="margin:-1px auto 0;transform:translateY(-50%)">''' + ''.join(
+        f'<div class="num"><strong data-to="{n}" data-suf="{s}">{int(n):,}<span>{s}</span></strong><p>{E(l)}</p></div>'
+        for n, s, l in t['nums']) + '''</div></div>
+</section>''')
+
+    # JOURNEY
+    j = t['journey']
+    a(f'''
+<section class="sec" id="journey" aria-labelledby="journey-h" style="padding-top:30px">
+ <div class="wrap">
+  <p class="kicker rv">{E(j['kicker'])}</p>
+  <h2 id="journey-h" class="rv">{j['h']}</h2>
+  <ol class="tl" style="list-style:none;padding:0;margin-bottom:0">''')
+    for when, title, desc, *tag in j['items']:
+        tg = f'<span class="tag">{E(tag[0])}</span>' if tag else ''
+        a(f'<li class="tl-item rv"><time>{E(when)}</time><div class="tl-card">{tg}<h3>{E(title)}</h3><p>{E(desc)}</p></div></li>')
+    a('</ol></div></section>')
+
+    # SMA
+    s = t['sma']
+    a(f'''
+<section class="sec sec-light" id="academy" aria-labelledby="sma-h">
+ <div class="wrap">
+  <div class="sma-head">
+   <div class="rv"><p class="kicker">{E(s['kicker'])}</p><h2 id="sma-h">{s['h']}</h2><p class="intro">{s['intro']}</p></div>
+   <div class="sma-stats rv">''' + ''.join(f'<span class="pill"><b>{E(x)}</b> {E(y)}</span>' for x, y in s['pills']) + f'''</div>
+  </div>
+  <div class="feature rv">
+   {img('sehhati-sah-poster-2016', s['feat']['alt'], 1130, 1600)}
+   <div><span class="tag">{E(s['feat']['tag'])}</span><h3>{E(s['feat']['h'])}</h3><p>{E(s['feat']['p'])}</p><p style="margin:0">{E(s['feat']['p2'])}</p></div>
+  </div>
+  <div class="cols3">''')
+    for ic, title, items in s['cards']:
+        a(f'<div class="card rv"><h3><i aria-hidden="true">{ic}</i>{E(title)}</h3><div class="chips">' + ''.join(f'<span>{E(x)}</span>' for x in items) + '</div></div>')
+    a(f'''</div>
+  <h3 class="sub-h rv">{E(s['init_h'])}</h3>
+  <ul class="list rv">''' + ''.join(f'<li>{E(x)}</li>' for x in s['initiatives'][:8]) + f'''</ul>
+  <details class="more rv"><summary>{E(s['init_more'])}</summary><div class="panel"><ul class="list">''' +
+      ''.join(f'<li>{E(x)}</li>' for x in s['initiatives'][8:]) + f'''</ul></div></details>
+  <h3 class="sub-h rv">{E(s['courses_h'])}</h3>
+  <p class="muted rv" style="max-width:46em">{E(s['courses_p'])}</p>
+  <details class="more rv"><summary>{E(s['courses_more'])}</summary><div class="panel"><ol class="courses">''' +
+      ''.join(f'<li><span>{E(x)}</span></li>' for x in s['courses']) + '''</ol></div></details>
+ </div>
+</section>''')
+
+    # DIPLOMACY
+    dp = t['diplomacy']
+    a(f'''
+<section class="sec sec-plum" id="diplomacy" aria-labelledby="dip-h">
+ <div class="wrap">
+  <p class="kicker rv">{E(dp['kicker'])}</p>
+  <h2 id="dip-h" class="rv">{dp['h']}</h2>
+  <p class="intro rv">{dp['intro']}</p>
+  <div class="dip">''')
+    for c in dp['cards']:
+        a(f'''<article class="dcard rv{' wide' if c.get('wide') else ''}"><figure>{img(c['img'], c['alt'], *c['wh'])}</figure>
+<div class="body"><time>{E(c['when'])}</time><h3>{E(c['h'])}</h3><p>{E(c['p'])}</p>{('<div class="flagline" aria-hidden="true">'+c['flags']+'</div>') if c.get('flags') else ''}</div></article>''')
+    a('</div><div class="dip-list">' + ''.join(f'<div class="rv"><b>{E(x)}</b>{E(y)}</div>' for x, y in dp['more']) + '</div></div></section>')
+
+    # HONORS
+    hn = t['honors']
+    a(f'''
+<section class="sec sec-light" id="honors" aria-labelledby="hon-h">
+ <div class="wrap">
+  <p class="kicker rv">{E(hn['kicker'])}</p>
+  <h2 id="hon-h" class="rv">{hn['h']}</h2>
+  <div class="honors">''')
+    for x in hn['items']:
+        media = img(x['img'], x['alt'], *x['wh']) if x.get('img') else f'<div class="ico" aria-hidden="true">{x["ico"]}</div>'
+        link = f' <a href="{x["link"][0]}" target="_blank" rel="noopener">{E(x["link"][1])}</a>' if x.get('link') else ''
+        a(f'<article class="honor rv">{media}<div><time>{E(x["when"])}</time><h3>{E(x["h"])}</h3><p>{E(x["p"])}{link}</p></div></article>')
+    a('</div></div></section>')
+
+    # MEDIA + PUBS
+    md = t['media']
+    a(f'''
+<section class="sec" id="media" aria-labelledby="media-h">
+ <div class="wrap">
+  <p class="kicker rv">{E(md['kicker'])}</p>
+  <h2 id="media-h" class="rv">{md['h']}</h2>
+  <p class="intro rv">{E(md['intro'])}</p>
+  <div class="media-grid">''')
+    for v in t['videos']:
+        a(f'''<div class="yt rv" data-id="{v['id']}" data-title="{E(v['title'])}"><button type="button" aria-label="{E(md['play'])}: {E(v['title'])}"><span class="play">{ICON['play']}</span><b>{E(v['title'])}</b><small>{E(v['sub'])}</small></button></div>''')
+    a(f'</div><h3 class="sub-h rv">{E(md["pubs_h"])}</h3><div class="pubs">')
+    for yr, title, ref, link in PEOPLE['pubs']:
+        lk = f' · <a href="{link}" target="_blank" rel="noopener">DOI</a>' if link else ''
+        a(f'<article class="pub rv"><span class="yr">{yr}</span><div><h3 lang="en">{E(title)}</h3><p lang="en">{E(ref)}{lk}</p></div></article>')
+    a('</div></div></section>')
+
+    # GALLERY
+    g = t['gallery']
+    a(f'''
+<section class="sec sec-plum" id="gallery" aria-labelledby="gal-h" style="padding-top:40px">
+ <div class="wrap">
+  <p class="kicker rv">{E(g['kicker'])}</p>
+  <h2 id="gal-h" class="rv">{g['h']}</h2>
+  <div class="gallery">''')
+    for name, w, hh, cap in g['items']:
+        a(f'<button type="button" class="rv" data-full="/assets/img/{name}.jpg"><figure style="margin:0">{img(name, cap, w, hh)}<figcaption>{E(cap)}</figcaption></figure></button>')
+    a(f'''</div>
+ </div>
+</section>''')
+
+    # CONTACT
+    c = t['contact']
+    a(f'''
+<section class="sec contact" id="contact" aria-labelledby="ct-h">
+ <div class="wrap">
+  <div class="contact-card rv">
+   <div>
+    <p class="kicker">{E(c['kicker'])}</p>
+    <h2 id="ct-h">{c['h']}</h2>
+    <p class="intro" style="color:rgba(246,238,244,.8)">{E(c['p'])}</p>
+    <div class="ctas"><a class="btn btn-p" href="mailto:{PEOPLE['email']}">{ICON['mail']}{E(c['email_btn'])}</a>
+    <a class="btn btn-g" href="/files/{t['kit_file']}" download>{ICON['dl']}{E(t['hero']['cta_kit'])}</a></div>
+   </div>
+   <div class="socials">
+    <a href="mailto:{PEOPLE['email']}">{ICON['mail']}<span><b>{E(c['email'])}</b><small>{PEOPLE['email']}</small></span></a>
+    <a href="{PEOPLE['links']['x']}" target="_blank" rel="noopener me">{ICON['x']}<span><b>X</b><small>@WHalzahrani</small></span></a>
+    <a href="{PEOPLE['links']['in']}" target="_blank" rel="noopener me">{ICON['in']}<span><b>LinkedIn</b><small>Dr. Wejdan Alzahrani</small></span></a>
+    <a href="{PEOPLE['links']['ig']}" target="_blank" rel="noopener me">{ICON['ig']}<span><b>Instagram</b><small>@{PEOPLE['ig_handle']}</small></span></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <span>© <span id="yr">{datetime.date.today().year}</span> {E(t['name'])} · {E(t['footer'])}</span>
+  <span><a href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}">{E(t['switch'])}</a> · <a href="#top">{E(t['backtop'])}</a></span>
+ </div>
+</footer>
+<div class="lb" role="dialog" aria-modal="true" aria-label="{E(g['h_plain'])}">
+ <button class="x" type="button" aria-label="{E(t['close'])}">✕</button>
+ <button class="nv prev" type="button" aria-label="{E(t['prev'])}">{'›' if rtl else '‹'}</button>
+ <img alt=""><p></p>
+ <button class="nv next" type="button" aria-label="{E(t['next'])}">{'‹' if rtl else '›'}</button>
+</div>
+<script src="/assets/js/site.js?v={PEOPLE['v']}" defer></script>
+</body>
+</html>
+''')
+    out = '\n'.join(o)
+    # relative links so the site works on any host or sub-path (canonical/og stay absolute)
+    import re
+    pre = '' if rtl else '../'
+    out = re.sub(r'(\s(?:href|src|srcset|data-full))="/(?!/)', lambda m: f'{m.group(1)}="{pre}', out)
+    out = out.replace('href=""', 'href="./"')
+    return out
+
+def write(rel, s):
+    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(s); print('wrote', rel, len(s))
+
+write('index.html', page('ar'))
+write('en/index.html', page('en'))
+write('sitemap.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+ <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod>
+  <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>
+ <url><loc>{SITE}/en/</loc><lastmod>{TODAY}</lastmod>
+  <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>
+</urlset>
+''')
+write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: {SITE}/sitemap.xml\n')
+write('site.webmanifest', json.dumps({"name": T['ar']['name'], "short_name": T['ar']['short'], "lang": "ar", "dir": "rtl",
+  "start_url": "/", "display": "standalone", "background_color": "#221A26", "theme_color": "#221A26",
+  "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]},
+  ensure_ascii=False, indent=1))
+write('404.html', f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصفحة غير موجودة · {E(T['ar']['name'])}</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css?v={PEOPLE['v']}"></head>
+<body><main class="hero" style="text-align:center"><div class="wrap"><p class="eyebrow" style="margin-inline:auto"><span class="pulse"></span>404</p>
+<h1 style="font-size:clamp(34px,5vw,60px)">الصفحة غير موجودة<span class="alt" lang="en">Page not found</span></h1>
+<div class="ctas" style="justify-content:center"><a class="btn btn-p" href="/">الصفحة الرئيسية</a><a class="btn btn-g" href="/en/" lang="en">English</a></div></div></main></body></html>
+''')
