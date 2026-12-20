@@ -435,3 +435,8 @@ html[lang=en] .lang-q b{font:700 12px/17px var(--body);letter-spacing:normal}
 .brand{min-width:0}
 @media (max-width:420px){.brand{font-size:15px;gap:10px}.mono{width:36px;height:36px;font-size:16px}}
 @media (max-width:359px){.brand>span:last-child{display:none}}
+/* speech card: soft Saudi-green light top-right, Swedish-blue light bottom-left */
+.feature-vert>.sp-glow{position:relative;isolation:isolate;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.sp-glow::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 100% 0%,rgba(0,120,72,.30),transparent 70%),radial-gradient(ellipse 60% 55% at 0% 100%,rgba(0,106,167,.28),transparent 70%)}
+@media (min-width:961px){.brand{flex:none}}
+@media (min-width:961px) and (max-width:1140px){.nav{gap:0}.nav a{padding:8px 9px;font-size:14px}.top .wrap{gap:14px}}
