@@ -139,7 +139,7 @@ pages.append(f'''
 <section class="page light">
   {head(t['about']['kicker'], t['about']['h'], 2)}
   <div class="two">
-    <div class="prose"><p class="lede">{E(L['lede'])}</p>{''.join(f'<p>{E(p)}</p>' for p in t['about']['body'])}</div>
+    <div class="prose"><p class="lede">{E(L['lede'])}</p>{''.join(f'<p>{E(p)}</p>' for p in [t['about']['lead']]+[v for _,v in t['about']['points']])}</div>
     <ul class="facts">{facts}</ul>
   </div>
   <blockquote><span>{E(L['mission'])}</span>{E(t['about']['quote'])}</blockquote>

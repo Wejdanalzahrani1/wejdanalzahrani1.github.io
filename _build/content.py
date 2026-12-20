@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '11',
+  'v': '12',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -61,17 +61,19 @@ T['ar'] = {
             'mid': 'صحة · علم · ثقافة'},
  'about': {
    'kicker': 'نبذة', 'h': 'طبيبة تؤمن أن <em>العلم والمبادرة</em> لغة يفهمها العالم',
-   'body': [
-     'د. وجدان الزهراني طبيبة سعودية في مستشفى Sahlgrenska الجامعي في Göteborg بالسويد، مبتعثة من وزارة الصحة للتخصص في أمراض القلب للبالغين.',
-     'عملت خمس سنوات في وزارة الصحة السعودية، منها ثلاث في قسم القلب بمستشفى الملك فهد العام بجدة وسنتان في طب الأسرة، ثم انتقلت إلى السويد وأتقنت السويدية حتى مستوى C1 خلال عام واحد.',
-     'أسّست عام 2016، وهي طالبة طب، الأكاديمية الطبية السعودية (SMA) التي قدّمت 160 دورة معتمدة و60 فعالية توعوية. ولها حضور فاعل في الأوساط الدبلوماسية الخليجية في السويد، وتشارك متابعيها محتوى في الصحة ونمط الحياة وتطوير الذات.',
+   'lead': 'طبيبة سعودية في برنامج التخصص في أمراض القلب للبالغين بمستشفى سالغرينسكا الجامعي في غوتنبرغ، مبتعثة من وزارة الصحة.',
+   'points': [
+     ('الخبرة', 'خمس سنوات في وزارة الصحة السعودية: ثلاث في قسم القلب بمستشفى الملك فهد العام بجدة، واثنتان في طب الأسرة.'),
+     ('اللغة', 'انتقلت إلى السويد وأتقنت السويدية حتى مستوى C1 خلال عام واحد.'),
+     ('الريادة', 'أسّست الأكاديمية الطبية السعودية عام 2016 وهي طالبة طب، وقدّمت 160 دورة معتمدة و60 فعالية توعوية.'),
+     ('الحضور', 'حضور فاعل في الأوساط الدبلوماسية الخليجية في السويد، ومحتوى في الصحة ونمط الحياة وتطوير الذات.'),
    ],
    'quote': 'بناء جسر صحي وثقافي بين المملكة العربية السعودية والسويد، ونقل الخبرة السويدية في طب القلب والصحة الرقمية إلى المملكة بما يخدم مستهدفات رؤية 2030.',
    'facts': [
-     ('🫀', 'Sahlgrenska University Hospital', 'برنامج التخصص في أمراض القلب للبالغين، Göteborg'),
-     ('🎓', 'بكالوريوس الطب والجراحة (MBBS)', 'كلية البترجي الطبية، جدة · مسجّلة في الهيئة السعودية للتخصصات الصحية'),
-     ('🚀', 'مؤسِّسة الأكاديمية الطبية السعودية', '2016 – 2020 · 12,000 متدرب · 70 مدرباً · جدة والرياض وجازان'),
-     ('🌍', 'اللغات', 'تتحدث وتقدّم بثلاث لغات', ['العربية', 'English', 'Svenska · C1']),
+     ('hosp', 'مستشفى سالغرينسكا الجامعي', 'برنامج التخصص في أمراض القلب للبالغين · غوتنبرغ'),
+     ('grad', 'بكالوريوس الطب والجراحة (MBBS)', 'كلية البترجي الطبية، جدة · مسجّلة في الهيئة السعودية للتخصصات الصحية'),
+     ('spark', 'مؤسِّسة الأكاديمية الطبية السعودية', '2016 – 2020'),
+     ('globe', 'اللغات', 'تتحدث وتقدّم بثلاث لغات', ['العربية', 'الإنجليزية', 'السويدية']),
    ],
  },
  'nums_aria': 'بالأرقام',
@@ -275,17 +277,19 @@ T['en'] = {
             'mid': 'Health · Science · Culture'},
  'about': {
    'kicker': 'About', 'h': 'A physician who believes <em>science and initiative</em> speak every language',
-   'body': [
-     'Dr. Wejdan Alzahrani is a Saudi physician at Sahlgrenska University Hospital in Gothenburg, Sweden, sponsored by the Saudi Ministry of Health to specialize in adult cardiology.',
-     'She spent five years with the Saudi Ministry of Health, three of them in adult cardiology at King Fahad General Hospital in Jeddah and two in family medicine, before moving to Sweden and reaching C1 Swedish within a single year.',
-     'In 2016, while still a medical student, she founded Saudi Medical Academy (SMA), which delivered 160 accredited courses and 60 health awareness events. She is active in Gulf diplomatic circles in Sweden and shares content on health, lifestyle and self-development.',
+   'lead': 'A Saudi physician in the Specialist Training Program in Adult Cardiology at Sahlgrenska University Hospital in Gothenburg, sponsored by the Saudi Ministry of Health.',
+   'points': [
+     ('Experience', 'Five years with the Saudi Ministry of Health: three in adult cardiology at King Fahad General Hospital in Jeddah and two in family medicine.'),
+     ('Language', 'Moved to Sweden and reached C1 Swedish within a single year.'),
+     ('Founder', 'Founded Saudi Medical Academy in 2016 as a medical student, delivering 160 accredited courses and 60 awareness events.'),
+     ('Presence', 'Active in Gulf diplomatic circles in Sweden, sharing content on health, lifestyle and self-development.'),
    ],
    'quote': 'To build a health and cultural bridge between Saudi Arabia and Sweden, bringing Swedish expertise in cardiology and digital health to the Kingdom in support of Vision 2030.',
    'facts': [
-     ('🫀', 'Sahlgrenska University Hospital', 'Specialist Training Program in Adult Cardiology, Gothenburg'),
-     ('🎓', 'Bachelor of Medicine and Surgery (MBBS)', 'Batterjee Medical College, Jeddah · Saudi Commission for Health Specialties registration'),
-     ('🚀', 'Founder, Saudi Medical Academy', '2016 – 2020 · 12,000 trainees · 70 trainers · Jeddah, Riyadh and Jazan'),
-     ('🌍', 'Languages', 'Speaks and presents in three languages', ['العربية', 'English', 'Svenska · C1']),
+     ('hosp', 'Sahlgrenska University Hospital', 'Specialist Training Program in Adult Cardiology, Gothenburg'),
+     ('grad', 'Bachelor of Medicine and Surgery (MBBS)', 'Batterjee Medical College, Jeddah · Saudi Commission for Health Specialties registration'),
+     ('spark', 'Founder, Saudi Medical Academy', '2016 – 2020'),
+     ('globe', 'Languages', 'Speaks and presents in three languages', ['Arabic', 'English', 'Swedish']),
    ],
  },
  'nums_aria': 'In numbers',

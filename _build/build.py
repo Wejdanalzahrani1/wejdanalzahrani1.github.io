@@ -20,6 +20,14 @@ ICON = {
  'play':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
 }
 
+_fi = '<svg viewBox="0 0 24 24">{}</svg>'
+FACT_ICON = {
+ 'hosp': _fi.format('<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path class="ac" d="M6.5 12.5h3l1.2-2.2 2 4.4 1.3-2.2h3.5"/>'),
+ 'grad': _fi.format('<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.2c1.4 1.4 3.3 2.2 5.5 2.2s4.1-.8 5.5-2.2v-4.2"/><path class="ac" d="M21.5 9.5v5"/>'),
+ 'spark': _fi.format('<path d="M12 3.5c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z"/><path class="ac" d="M18.5 15.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/>'),
+ 'globe': _fi.format('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path class="ac" d="M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/>'),
+}
+
 import json as _json, os as _os
 BRIDGE_MAP = _json.load(open(_os.path.join(_os.path.dirname(__file__), 'bridge_map.json')))
 
@@ -213,11 +221,13 @@ def page(lang):
   <div class="about-grid">
    <div class="rv">
     <p class="kicker">{E(ab['kicker'])}</p>
-    <h2 id="about-h">{ab['h']}</h2>''' + ''.join(f'<p>{p}</p>' for p in ab['body']) + f'''
+    <h2 id="about-h">{ab['h']}</h2>
+    <p class="ab-lead">{E(ab['lead'])}</p>
+    <dl class="ab-pts">''' + ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in ab['points']) + f'''</dl>
     <blockquote class="quote">{E(ab['quote'])}</blockquote>
    </div>
    <div class="facts rv">''' + ''.join(
-        f'<div class="fact"><i aria-hidden="true">{f[0]}</i><div><b>{E(f[1])}</b><span>{E(f[2])}</span>' +
+        f'<div class="fact"><i aria-hidden="true">{FACT_ICON[f[0]]}</i><div><b>{E(f[1])}</b><span>{('<bdi dir="ltr">'+E(f[2])+'</bdi>') if f[2][:1].isdigit() and len(f[2])<14 else E(f[2])}</span>' +
         (('<div class="langs">' + ''.join(f'<span>{E(x)}</span>' for x in f[3]) + '</div>') if len(f) > 3 else '') +
         '</div></div>' for f in ab['facts']) + '''
    </div>

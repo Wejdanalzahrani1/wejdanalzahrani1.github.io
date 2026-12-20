@@ -159,12 +159,20 @@ html[lang=en] .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
-.about-grid p{font-size:18px}
+.ab-lead{font-size:20px!important;line-height:1.9;color:var(--ink);font-weight:500;margin:26px 0 22px;padding-inline-start:18px;border-inline-start:3px solid #FFAB8A;text-wrap:pretty}
+.ab-pts{margin:0 0 8px;display:grid;gap:0}
+.ab-pts>div{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(74,53,80,.12)}
+.ab-pts>div:last-child{border-bottom:1px solid rgba(74,53,80,.12)}
+.ab-pts dt{font-family:var(--head);font-weight:600;font-size:15px;color:#9A7BD6}
+.ab-pts dd{margin:0;font-size:17px;line-height:1.85;color:var(--muted-d);text-wrap:pretty}
+html[lang=en] .ab-pts>div{grid-template-columns:110px 1fr}
+@media (max-width:560px){.ab-pts>div{grid-template-columns:1fr;gap:2px}}
 .quote{position:relative;margin:30px 0 0;padding:28px 30px;border-radius:var(--radius);background:var(--ink);color:var(--cream);font-family:var(--head);font-size:clamp(19px,2vw,23px);line-height:1.7;font-weight:500}
 .quote::before{content:"“";position:absolute;top:-28px;inset-inline-start:22px;font-size:90px;color:var(--peach);line-height:1;font-family:Georgia,serif}
 .facts{display:grid;gap:14px}
 .fact{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:18px;background:#fff;border:1px solid rgba(74,53,80,.1);box-shadow:0 10px 30px -22px rgba(34,26,38,.5)}
-.fact i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:20px;background:rgba(185,162,230,.25)}
+.fact i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(185,162,230,.28),rgba(255,171,138,.16));border:1px solid rgba(185,162,230,.35)}
+.fact i svg{width:23px;height:23px;fill:none;stroke:var(--plum);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.fact i svg .ac{stroke:#E8875F}
 .fact b{font-family:var(--head);display:block;font-size:16px;line-height:1.5}
 .fact span{font-size:15px;color:var(--muted-d);line-height:1.6;display:block}
 .langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
