@@ -438,6 +438,7 @@ def page(lang):
  <button class="nv next" type="button" aria-label="{E(t['next'])}">{'‹' if rtl else '›'}</button>
 </div>
 <script src="/assets/js/site.js?v={PEOPLE['v']}" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}}'></script>
 </body>
 </html>
 ''')
@@ -473,5 +474,5 @@ write('404.html', f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta chars
 <link rel="stylesheet" href="/assets/css/site.css?v={PEOPLE['v']}"></head>
 <body><main class="hero" style="text-align:center"><div class="wrap"><p class="eyebrow" style="margin-inline:auto"><span class="pulse"></span>404</p>
 <h1 style="font-size:clamp(34px,5vw,60px)">الصفحة غير موجودة<span class="alt" lang="en">Page not found</span></h1>
-<div class="ctas" style="justify-content:center"><a class="btn btn-p" href="/">الصفحة الرئيسية</a><a class="btn btn-g" href="/en/" lang="en">English</a></div></div></main></body></html>
+<div class="ctas" style="justify-content:center"><a class="btn btn-p" href="/">الصفحة الرئيسية</a><a class="btn btn-g" href="/en/" lang="en">English</a></div></div></main><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}}'></script></body></html>
 ''')
