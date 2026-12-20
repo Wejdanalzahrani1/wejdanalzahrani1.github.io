@@ -304,5 +304,5 @@ html[dir=ltr] .inits li{padding-top:.8mm;padding-bottom:.8mm}
 .facts .ltxt{display:block;margin-top:.8mm;font-size:8pt;color:var(--ink);font-weight:500}
 h2 em.g{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;padding:0}
 .dc>div.fl::before,.dc>div.fl2::after,.hc .ico-flag::before{background-size:100% 100%!important}
-.plum .kick,.dark .kick,.cover .kick,.dark .tl time,.eyebrow,.socs svg{color:#D8C3DE}
-.socs svg{fill:#D8C3DE}
+.plum .kick,.dark .kick,.cover .kick,.dark .tl time,.eyebrow,.socs svg{color:var(--lav)}
+.socs svg{fill:var(--lav)}

@@ -104,7 +104,13 @@ def ig(name, pos='center'):
 
 
 def _grad_em(h, dark):
-    a, b = ((0xCF, 0xB8, 0xD6), (0xFF, 0xAB, 0x8A)) if dark else ((0x4A, 0x35, 0x50), (0xD9, 0x7A, 0x56))
+    _a, _b = ((0xB9, 0xA2, 0xE6), (0xFF, 0xAB, 0x8A)) if dark else ((0x4A, 0x35, 0x50), (0xC4, 0x6F, 0x52))  # same as site.css
+    stops = [_a, tuple((x + y) / 2 for x, y in zip(_a, _b)), _b]
+    def mix(t_):
+        seg = 0 if t_ <= .5 else 1
+        u = t_ * 2 - seg
+        a, b = stops[seg], stops[seg + 1]
+        return '#%02x%02x%02x' % tuple(round(a[k] + (b[k] - a[k]) * u) for k in range(3))
     def rep(m):
         txt = html.unescape(m.group(1))
         n = max(len(txt) - 1, 1)
@@ -112,7 +118,7 @@ def _grad_em(h, dark):
         for i, ch in enumerate(txt):
             t_ = i / n
             t_ = 1 - t_ if RTL else t_
-            c = '#%02x%02x%02x' % tuple(round(a[k] + (b[k] - a[k]) * t_) for k in range(3))
+            c = mix(t_)
             out.append(ch if ch == ' ' else f'<span style="color:{c}">{E(ch)}</span>')
         return '<em class="g">' + ''.join(out) + '</em>'
     return re.sub(r'<em>(.*?)</em>', rep, h)
