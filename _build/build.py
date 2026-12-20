@@ -46,6 +46,7 @@ DEPT_ICON = {
 }
 
 import json as _json, os as _os
+FLAG_BG = {'🇸🇪': 'fl-se', '🇦🇪': 'fl-ae', '🇶🇦': 'fl-qa', '🇸🇦 🇸🇪': 'fl-sase'}
 BRIDGE_MAP = _json.load(open(_os.path.join(_os.path.dirname(__file__), 'bridge_map.json')))
 
 def img(name, alt, w, h, cls='', eager=False, sizes='(max-width: 960px) 100vw, 50vw'):
@@ -332,7 +333,7 @@ def page(lang):
   <div class="dip">''')
     for c in dp['cards']:
         a(f'''<article class="dcard rv{' wide' if c.get('wide') else ''}"><figure>{img(c['img'], c['alt'], *c['wh'])}</figure>
-<div class="body"><time>{E(c['when'])}</time><h3>{E(c['h'])}</h3><p>{E(c['p'])}</p>{('<div class="flagline" aria-hidden="true">'+c['flags']+'</div>') if c.get('flags') else ''}</div></article>''')
+<div class="body{(' fl ' + FLAG_BG.get(c['flags'], '')) if c.get('flags') else ''}"><time>{E(c['when'])}</time><h3>{E(c['h'])}</h3><p>{E(c['p'])}</p></div></article>''')
     a('</div><div class="dip-list">' + ''.join(f'<div class="rv"><b>{E(x)}</b>{E(y)}</div>' for x, y in dp['more']) + '</div></div></section>')
 
     # HONORS
@@ -344,7 +345,7 @@ def page(lang):
   <h2 id="hon-h" class="rv">{hn['h']}</h2>
   <div class="honors">''')
     for x in hn['items']:
-        media = img(x['img'], x['alt'], *x['wh']) if x.get('img') else f'<div class="ico" aria-hidden="true">{x["ico"]}</div>'
+        media = img(x['img'], x['alt'], *x['wh']) if x.get('img') else (f'<div class="ico ico-flag {FLAG_BG[x["ico"]]}" aria-hidden="true"></div>' if x['ico'] in FLAG_BG else f'<div class="ico" aria-hidden="true">{x["ico"]}</div>')
         link = f' <a href="{x["link"][0]}" target="_blank" rel="noopener">{E(x["link"][1])}</a>' if x.get('link') else ''
         a(f'<article class="honor rv">{media}<div><time>{E(x["when"])}</time><h3>{E(x["h"])}</h3><p>{E(x["p"])}{link}</p></div></article>')
     a('</div></div></section>')

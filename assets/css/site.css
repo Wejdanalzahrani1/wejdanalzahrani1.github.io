@@ -440,3 +440,22 @@ html[lang=en] .lang-q b{font:700 12px/17px var(--body);letter-spacing:normal}
 .sp-glow::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 100% 0%,rgba(0,120,72,.30),transparent 70%),radial-gradient(ellipse 60% 55% at 0% 100%,rgba(0,106,167,.28),transparent 70%)}
 @media (min-width:961px){.brand{flex:none}}
 @media (min-width:961px) and (max-width:1140px){.nav{gap:0}.nav a{padding:8px 9px;font-size:14px}.top .wrap{gap:14px}}
+/* diplomacy cards: the country's flag as a barely-visible background (loads when the card is revealed) */
+.dcard .body.fl{position:relative;isolation:isolate;flex:1}
+.dcard .body.fl::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-repeat:no-repeat;background-position:center;background-size:cover;
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+.dcard.in .fl-se::before,.no-js .fl-se::before{background-image:url(../img/flags/se.svg)}
+.dcard.in .fl-ae::before,.no-js .fl-ae::before{background-image:url(../img/flags/ae.svg)}
+.dcard.in .fl-qa::before,.no-js .fl-qa::before{background-image:url(../img/flags/qa.svg)}
+.dcard .body.fl-sase::before{left:50%}
+.dcard .body.fl-sase::after{content:"";position:absolute;inset:0 50% 0 0;z-index:-1;pointer-events:none;opacity:.07;background:no-repeat center/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+.dcard.in .fl-sase::before,.no-js .fl-sase::before{background:#005430 url(../img/flags/sa.svg) no-repeat center/contain}
+.dcard.in .fl-sase::after,.no-js .fl-sase::after{background-image:url(../img/flags/se.svg)}
+/* honors: a whole, very faint flag instead of a flag emoji */
+.honor .ico-flag{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(185,162,230,.18),rgba(255,171,138,.18))}
+.honor .ico-flag::before{content:"";position:absolute;inset:0;opacity:.16;background:no-repeat center/cover}
+.honor .ico-flag.fl-qa::before{background-image:url(../img/flags/qa.svg)}
+.honor .ico-flag.fl-se::before{background-image:url(../img/flags/se.svg)}
+.honor .ico-flag.fl-ae::before{background-image:url(../img/flags/ae.svg)}
+/* gradient headings: room for descenders (ي ج ق) so background-clip doesn't cut them */
+.sec h2 em{padding:0 .06em .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
