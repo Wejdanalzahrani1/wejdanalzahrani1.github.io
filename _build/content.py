@@ -9,12 +9,12 @@ PEOPLE = {
   'ig_handle': 'drwejdanh',
   'links': {
     'x': 'https://x.com/drwejdanh',
-    'in': 'https://www.linkedin.com/in/dr-wejdan-alzahrani-6aa9a8262',
+    'in': 'https://www.linkedin.com/in/drwejdanh',
     'ig': 'https://www.instagram.com/drwejdanh',
   },
   'same_as': [
     'https://x.com/drwejdanh',
-    'https://www.linkedin.com/in/dr-wejdan-alzahrani-6aa9a8262',
+    'https://www.linkedin.com/in/drwejdanh',
     'https://www.instagram.com/drwejdanh',
   ],
   'alternate': ['وجدان الزهراني', 'د. وجدان الزهراني', 'الدكتورة وجدان الزهراني', 'Wejdan Alzahrani',

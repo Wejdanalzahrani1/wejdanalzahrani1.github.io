@@ -311,7 +311,7 @@ def page(lang):
    <div class="socials">
     <a href="mailto:{PEOPLE['email']}">{ICON['mail']}<span><b>{E(c['email'])}</b><small>{PEOPLE['email']}</small></span></a>
     <a href="{PEOPLE['links']['x']}" target="_blank" rel="noopener me">{ICON['x']}<span><b>X</b><small>@drwejdanh</small></span></a>
-    <a href="{PEOPLE['links']['in']}" target="_blank" rel="noopener me">{ICON['in']}<span><b>LinkedIn</b><small>Dr. Wejdan Alzahrani</small></span></a>
+    <a href="{PEOPLE['links']['in']}" target="_blank" rel="noopener me">{ICON['in']}<span><b>LinkedIn</b><small>in/drwejdanh</small></span></a>
     <a href="{PEOPLE['links']['ig']}" target="_blank" rel="noopener me">{ICON['ig']}<span><b>Instagram</b><small>@{PEOPLE['ig_handle']}</small></span></a>
    </div>
   </div>
