@@ -78,5 +78,9 @@
       requestAnimationFrame(loop)})(performance.now());
   }
 
+  // floating social dock: only between hero and footer
+  var dock=d.querySelector('.dock'),foot=d.querySelector('footer');
+  if(dock){var dk=function(){var past=scrollY>innerHeight*.85,nearEnd=foot&&foot.getBoundingClientRect().top<innerHeight;dock.classList.toggle('show',past&&!nearEnd)};addEventListener('scroll',dk,{passive:true});dk();}
+
   var y=d.getElementById('yr'); if(y)y.textContent=new Date().getFullYear();
 })();

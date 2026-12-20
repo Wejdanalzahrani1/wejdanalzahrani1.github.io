@@ -295,3 +295,26 @@ footer a:hover{color:var(--cream)}
 .feature-vert video{aspect-ratio:9/16;height:auto}
 .feature-vert>div h3{font-size:28px}
 @media (max-width:960px){.feature-vert{grid-template-columns:1fr}.feature-vert video{max-height:78vh;width:auto;max-width:100%;margin:0 auto}}
+/* social circles */
+.social{display:flex;gap:14px;margin-top:26px;align-items:center}
+.so{--s:52px;position:relative;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;isolation:isolate;animation:so-bob 3.2s ease-in-out infinite;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.so:nth-child(2){animation-delay:.4s}.so:nth-child(3){animation-delay:.8s}
+.so::before{content:"";position:absolute;inset:-3px;border-radius:50%;z-index:-2;background:conic-gradient(from 0deg,#B9A2E6,#FFAB8A,#F6EEF4,#B9A2E6);animation:so-spin 4s linear infinite}
+.so::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:var(--b)}
+.so-c{display:grid;place-items:center;width:100%;height:100%;border-radius:50%}
+.so svg{width:44%;height:44%;fill:#fff;transition:transform .3s}
+.so-ig{--b:radial-gradient(circle at 30% 110%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.so-x{--b:#000}
+.so-in{--b:#0A66C2}
+.so:hover,.so:focus-visible{transform:translateY(-6px) scale(1.12);animation-play-state:paused}
+.so:hover svg{transform:rotate(-8deg) scale(1.08)}
+.so:hover::before{animation-duration:1.2s}
+@keyframes so-spin{to{transform:rotate(360deg)}}
+@keyframes so-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.social-sm{margin:0}.social-sm .so{--s:36px;animation:none}
+.dock{position:fixed;right:22px;bottom:24px;flex-direction:column;gap:12px;margin:0;z-index:40;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .4s,transform .4s,visibility .4s}
+.dock.show{opacity:1;visibility:visible;transform:none}
+.dock .so{--s:46px;box-shadow:0 12px 28px -12px rgba(0,0,0,.6)}
+@media (max-width:1359px){.dock{display:none}}
+@media (prefers-reduced-motion:reduce){.so,.so::before{animation:none}}
+footer .wrap{flex-wrap:wrap;gap:14px;align-items:center}

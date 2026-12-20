@@ -26,6 +26,12 @@ def img(name, alt, w, h, cls='', eager=False, sizes='(max-width: 960px) 100vw, 5
             f'<img src="/assets/img/{name}.jpg" alt="{E(alt)}" width="{w}" height="{h}" {load}'
             + (f' class="{cls}"' if cls else '') + '></picture>')
 
+def social(cls='social'):
+    items = [('ig', 'Instagram', PEOPLE['links']['ig']), ('x', 'X', PEOPLE['links']['x']), ('in', 'LinkedIn', PEOPLE['links']['in'])]
+    return (f'<div class="{cls}">' + ''.join(
+        f'<a class="so so-{k}" href="{u}" target="_blank" rel="noopener me" aria-label="{n} @drwejdanh" title="{n}"><span class="so-c">{ICON[k]}</span></a>'
+        for k, n, u in items) + '</div>')
+
 def jsonld(t, lang):
     url = SITE + t['path']
     person = {
@@ -134,6 +140,7 @@ def page(lang):
     <a class="btn btn-p" href="/files/{t['kit_file']}" download>{ICON['dl']}{E(h['cta_kit'])}</a>
     <a class="btn btn-g" href="#contact">{E(h['cta_contact'])}{ICON['arrow']}</a>
    </div>
+   {social()}
   </div>
   <div class="portrait rv">
    <div class="orbit" aria-hidden="true"></div>
@@ -332,9 +339,11 @@ def page(lang):
 <footer>
  <div class="wrap">
   <span>© <span id="yr">{datetime.date.today().year}</span> {E(t['name'])} · {E(t['footer'])}</span>
+  {social('social social-sm')}
   <span><a href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}">{E(t['switch'])}</a> · <a href="#top">{E(t['backtop'])}</a></span>
  </div>
 </footer>
+{social('social dock')}
 <div class="lb" role="dialog" aria-modal="true" aria-label="{E(g['h_plain'])}">
  <button class="x" type="button" aria-label="{E(t['close'])}">✕</button>
  <button class="nv prev" type="button" aria-label="{E(t['prev'])}">{'›' if rtl else '‹'}</button>
