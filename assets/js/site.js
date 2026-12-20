@@ -39,7 +39,6 @@
   // YouTube: load player only when asked (fast page, no tracking until click)
   d.querySelectorAll('.yt').forEach(function(box){
     var id=box.dataset.id;
-    box.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';
     box.querySelector('button').addEventListener('click',function(){
       var f=d.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';

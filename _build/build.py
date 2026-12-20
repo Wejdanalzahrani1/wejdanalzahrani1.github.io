@@ -275,7 +275,7 @@ def page(lang):
   <p class="intro rv">{E(md['intro'])}</p>
   <div class="media-grid">''')
     for v in t['videos']:
-        a(f'''<div class="yt rv" data-id="{v['id']}" data-title="{E(v['title'])}"><button type="button" aria-label="{E(md['play'])}: {E(v['title'])}"><span class="play">{ICON['play']}</span><b>{E(v['title'])}</b><small>{E(v['sub'])}</small></button></div>''')
+        a(f'''<div class="yt rv" data-id="{v['id']}" data-title="{E(v['title'])}">{img(v['cover'], '', 1280, 720, cls='yt-cover')}<button type="button" aria-label="{E(md['play'])}: {E(v['title'])}"><span class="play">{ICON['play']}</span><b>{E(v['title'])}</b><small>{E(v['sub'])}</small></button></div>''')
     a('</div>')
     a(f'<h3 class="sub-h rv">{E(t["press_h"])}</h3><div class="pubs">')
     for pr in t['press']:

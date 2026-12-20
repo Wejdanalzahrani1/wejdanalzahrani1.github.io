@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '1',
+  'v': '3',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -210,9 +210,9 @@ T['ar'] = {
     'url': 'https://a3lam-ksa.net/%D9%85%D9%86-%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84/', 'lang': 'ar'},
  ],
  'videos': [
-   {'id': 'd7KlGL2ct-4', 'title': 'لقاء قناة الإخبارية · «ستوديو الإخبارية»', 'sub': 'عن تدشين مشروع «البوابة الطبية العالمية» · 2016',
+   {'id': 'd7KlGL2ct-4', 'cover': 'cover-tv-1', 'title': 'لقاء قناة الإخبارية · «ستوديو الإخبارية»', 'sub': 'عن تدشين مشروع «البوابة الطبية العالمية» · 2016',
     'desc': 'لقاء د. وجدان الزهراني على قناة الإخبارية عن تدشين مشروعها الطبي التعليمي.'},
-   {'id': 'XdQnpmDkRAM', 'title': 'لقاء قناة روتانا خليجية', 'sub': 'عن مشروع «البوابة الطبية العالمية» في بدايته',
+   {'id': 'XdQnpmDkRAM', 'cover': 'cover-tv-2', 'title': 'لقاء قناة روتانا خليجية', 'sub': 'عن مشروع «البوابة الطبية العالمية» في بدايته',
     'desc': 'لقاء د. وجدان الزهراني على قناة روتانا خليجية عن مشروعها الطبي التعليمي.'},
  ],
  'media': {'kicker': 'الظهور الإعلامي والنشر العلمي', 'h': 'على الشاشة <em>وفي المجلات العلمية</em>',
@@ -417,9 +417,9 @@ T['en'] = {
     'url': 'https://a3lam-ksa.net/%D9%85%D9%86-%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84/', 'lang': 'ar'},
  ],
  'videos': [
-   {'id': 'd7KlGL2ct-4', 'title': 'Al Ekhbariya TV · "Studio Al Ekhbariya"', 'sub': 'On launching "Global Medical Gateway" · 2016 · Arabic',
+   {'id': 'd7KlGL2ct-4', 'cover': 'cover-tv-1', 'title': 'Al Ekhbariya TV · "Studio Al Ekhbariya"', 'sub': 'On launching "Global Medical Gateway" · 2016 · Arabic',
     'desc': 'Dr. Wejdan Alzahrani on Al Ekhbariya about launching her medical education project.'},
-   {'id': 'XdQnpmDkRAM', 'title': 'Rotana Khalijia TV', 'sub': 'On the early days of "Global Medical Gateway" · Arabic',
+   {'id': 'XdQnpmDkRAM', 'cover': 'cover-tv-2', 'title': 'Rotana Khalijia TV', 'sub': 'On the early days of "Global Medical Gateway" · Arabic',
     'desc': 'Dr. Wejdan Alzahrani on Rotana Khalijia about her medical education project.'},
  ],
  'media': {'kicker': 'Media & publications', 'h': 'On screen <em>and in print</em>',
