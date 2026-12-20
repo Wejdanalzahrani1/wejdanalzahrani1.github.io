@@ -52,11 +52,6 @@ def jsonld(t, lang):
        "isPartOf": {"@id": SITE + "/#site"}, "mainEntity": {"@id": SITE + "/#person"},
        "dateModified": TODAY, "primaryImageOfPage": SITE + "/assets/img/og-" + lang + ".jpg"},
     ]
-    for v in t['videos']:
-        graph.append({"@type": "VideoObject", "name": v['title'], "description": v['desc'],
-          "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",
-          "embedUrl": f"https://www.youtube.com/embed/{v['id']}", "contentUrl": f"https://youtu.be/{v['id']}",
-          "about": {"@id": SITE + "/#person"}})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
 def page(lang):
