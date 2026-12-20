@@ -137,7 +137,7 @@ def page(lang):
   </div>
   <div class="portrait rv">
    <div class="orbit" aria-hidden="true"></div>
-   <div class="arch">{img('hero-sahlgrenska', h['img_alt'], 600, 800, eager=True)}</div>
+   <div class="arch">{img('hero-sahlgrenska', h['img_alt'], 900, 1200, eager=True)}</div>
    <div class="badge b1"><i aria-hidden="true">🫀</i><div><b>{E(h['b1'][0])}</b><small>{E(h['b1'][1])}</small></div></div>
    <div class="badge b2"><i aria-hidden="true">🏆</i><div><b>{E(h['b2'][0])}</b><small>{E(h['b2'][1])}</small></div></div>
   </div>
