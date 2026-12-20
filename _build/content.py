@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '21',
+  'v': '22',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {

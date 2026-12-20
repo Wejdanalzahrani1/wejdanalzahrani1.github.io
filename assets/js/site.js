@@ -108,5 +108,15 @@
   }
 
 
+  /* video covers load only when the video comes near the screen */
+  var vids=d.querySelectorAll('video[data-poster]');
+  function setPoster(v){v.poster=v.getAttribute('data-poster');v.removeAttribute('data-poster')}
+  if(vids.length){
+    if('IntersectionObserver' in window){
+      var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setPoster(e.target);vio.unobserve(e.target)}})},{rootMargin:'800px 0px'});
+      vids.forEach(function(v){vio.observe(v)});
+    } else vids.forEach(setPoster);
+  }
+
   var y=d.getElementById('yr'); if(y)y.textContent=new Date().getFullYear();
 })();
