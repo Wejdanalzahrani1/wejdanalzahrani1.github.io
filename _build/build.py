@@ -39,7 +39,7 @@ def jsonld(t, lang):
       "homeLocation": {"@type": "Place", "name": "Gothenburg, Sweden"},
       "worksFor": {"@type": "Hospital", "name": "Sahlgrenska University Hospital", "url": "https://www.sahlgrenska.se/"},
       "alumniOf": {"@type": "CollegeOrUniversity", "name": "Batterjee Medical College"},
-      "founder": {"@type": "EducationalOrganization", "name": "Saudi Medical Academy (SMA)", "alternateName": "الأكاديمية الطبية السعودية", "foundingDate": "2016"},
+      "founder": {"@type": "EducationalOrganization", "name": "Saudi Medical Academy (SMA)", "alternateName": "الأكاديمية الطبية السعودية", "foundingDate": "2016", "dissolutionDate": "2020"},
       "knowsLanguage": ["ar", "en", "sv"],
       "knowsAbout": PEOPLE['knows'],
       "award": t['awards_ld'],
