@@ -6,16 +6,16 @@ SITE = "https://drwejdanalzahrani.com"
 PEOPLE = {
   'v': '1',
   'email': 'Wejdan.collab@gmail.com',
-  'ig_handle': 'whalz1',
+  'ig_handle': 'whalza1',
   'links': {
     'x': 'https://x.com/WHalzahrani',
     'in': 'https://www.linkedin.com/in/dr-wejdan-alzahrani-6aa9a8262',
-    'ig': 'https://www.instagram.com/whalz1',
+    'ig': 'https://www.instagram.com/whalza1',
   },
   'same_as': [
     'https://x.com/WHalzahrani',
     'https://www.linkedin.com/in/dr-wejdan-alzahrani-6aa9a8262',
-    'https://www.instagram.com/whalz1',
+    'https://www.instagram.com/whalza1',
   ],
   'alternate': ['وجدان الزهراني', 'د. وجدان الزهراني', 'الدكتورة وجدان الزهراني', 'Wejdan Alzahrani',
                 'Dr. Wejdan Alzahrani', 'Wejdan Al-Zahrani', 'Wejdan Al Zahrani', 'WHalzahrani'],
