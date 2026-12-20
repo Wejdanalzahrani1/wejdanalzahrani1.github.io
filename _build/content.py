@@ -211,6 +211,8 @@ T['ar'] = {
    {'outlet': 'صحيفة شبكة الإعلام السعودي', 'when': 'نوفمبر 2026', 'by': 'بقلم د. وفاء أبو هادي',
     'title': 'من تأسيس أكاديمية طبية إلى نهائي قمة القلب الأوروبية.. وجدان الزهراني طبيبة سعودية تبني جسور المعرفة بين المملكة والسويد',
     'url': 'https://a3lam-ksa.net/%D9%85%D9%86-%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84/', 'lang': 'ar'},
+   {'outlet': 'صحيفة شبكة الإعلام السعودي', 'when': '18 أكتوبر 2016', 'by': 'د. سحر رجب',
+    'title': 'شاب وفتاة يطلقان أول بوابة طبية إلكترونية عالمية', 'url': 'https://a3lam-ksa.net/%D8%B4%D8%A7%D8%A8-%D9%88%D9%81%D8%AA%D8%A7%D8%A9-%D9%8A%D8%B7%D9%84%D9%82%D8%A7%D9%86-%D8%A3%D9%88%D9%84-%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88/', 'lang': 'ar'},
  ],
  'videos': [
    {'id': 'd7KlGL2ct-4', 'cover': 'cover-tv-1', 'title': 'لقاء قناة الإخبارية · «ستوديو الإخبارية»', 'sub': 'عن تدشين مشروع «البوابة الطبية العالمية» · 2016',
@@ -422,6 +424,8 @@ T['en'] = {
    {'outlet': 'Saudi Media Network (صحيفة شبكة الإعلام السعودي)', 'when': 'November 2026', 'by': 'By Dr. Wafaa Abu Hadi · in Arabic',
     'title': 'From founding a medical academy to the final of the European heart summit: Wejdan Alzahrani, a Saudi doctor building bridges of knowledge between the Kingdom and Sweden',
     'url': 'https://a3lam-ksa.net/%D9%85%D9%86-%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84/', 'lang': 'ar'},
+   {'outlet': 'Saudi Media Network (صحيفة شبكة الإعلام السعودي)', 'when': '18 October 2016', 'by': 'By Dr. Sahar Ragab · in Arabic',
+    'title': 'Two medical students launch the first global electronic medical gateway', 'url': 'https://a3lam-ksa.net/%D8%B4%D8%A7%D8%A8-%D9%88%D9%81%D8%AA%D8%A7%D8%A9-%D9%8A%D8%B7%D9%84%D9%82%D8%A7%D9%86-%D8%A3%D9%88%D9%84-%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88/', 'lang': 'ar'},
  ],
  'videos': [
    {'id': 'd7KlGL2ct-4', 'cover': 'cover-tv-1', 'title': 'Al Ekhbariya TV · "Studio Al Ekhbariya"', 'sub': 'On launching "Global Medical Gateway" · 2016 · Arabic',
