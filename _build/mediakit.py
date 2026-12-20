@@ -198,7 +198,8 @@ pages.append(f'''
   <p class="intro">{E(L['init_p'])}</p>
   <ul class="inits">{''.join(f'<li>{E(x)}</li>' for x in s['initiatives'])}</ul>
   <h3 class="sub">{E(s['courses_h'])}</h3>
-  <ul class="courses">{''.join(f'<li>{E(x)}</li>' for x in s['courses'])}</ul>
+  <p class="cintro">{E(s['courses_p'])}</p>
+  <ol class="courses">{''.join(f'<li><span>{E(x)}</span></li>' for x in s['courses'])}</ol>
   {foot()}
 </section>''')
 
