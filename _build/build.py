@@ -91,7 +91,7 @@ def page(lang):
 <meta property="og:locale:alternate" content="{'en_US' if rtl else 'ar_SA'}">
 <meta property="profile:first_name" content="{E(t['given'])}"><meta property="profile:last_name" content="{E(t['family'])}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@WHalzahrani"><meta name="twitter:creator" content="@WHalzahrani">
+<meta name="twitter:site" content="@drwejdanh"><meta name="twitter:creator" content="@drwejdanh">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -310,7 +310,7 @@ def page(lang):
    </div>
    <div class="socials">
     <a href="mailto:{PEOPLE['email']}">{ICON['mail']}<span><b>{E(c['email'])}</b><small>{PEOPLE['email']}</small></span></a>
-    <a href="{PEOPLE['links']['x']}" target="_blank" rel="noopener me">{ICON['x']}<span><b>X</b><small>@WHalzahrani</small></span></a>
+    <a href="{PEOPLE['links']['x']}" target="_blank" rel="noopener me">{ICON['x']}<span><b>X</b><small>@drwejdanh</small></span></a>
     <a href="{PEOPLE['links']['in']}" target="_blank" rel="noopener me">{ICON['in']}<span><b>LinkedIn</b><small>Dr. Wejdan Alzahrani</small></span></a>
     <a href="{PEOPLE['links']['ig']}" target="_blank" rel="noopener me">{ICON['ig']}<span><b>Instagram</b><small>@{PEOPLE['ig_handle']}</small></span></a>
    </div>

@@ -6,19 +6,19 @@ SITE = "https://drwejdanalzahrani.com"
 PEOPLE = {
   'v': '1',
   'email': 'Wejdan.collab@gmail.com',
-  'ig_handle': 'whalza1',
+  'ig_handle': 'drwejdanh',
   'links': {
-    'x': 'https://x.com/WHalzahrani',
+    'x': 'https://x.com/drwejdanh',
     'in': 'https://www.linkedin.com/in/dr-wejdan-alzahrani-6aa9a8262',
-    'ig': 'https://www.instagram.com/whalza1',
+    'ig': 'https://www.instagram.com/drwejdanh',
   },
   'same_as': [
-    'https://x.com/WHalzahrani',
+    'https://x.com/drwejdanh',
     'https://www.linkedin.com/in/dr-wejdan-alzahrani-6aa9a8262',
-    'https://www.instagram.com/whalza1',
+    'https://www.instagram.com/drwejdanh',
   ],
   'alternate': ['وجدان الزهراني', 'د. وجدان الزهراني', 'الدكتورة وجدان الزهراني', 'Wejdan Alzahrani',
-                'Dr. Wejdan Alzahrani', 'Wejdan Al-Zahrani', 'Wejdan Al Zahrani', 'WHalzahrani'],
+                'Dr. Wejdan Alzahrani', 'Wejdan Al-Zahrani', 'Wejdan Al Zahrani', 'drwejdanh'],
   'knows': ['Cardiology', 'Primary care', 'Medical education', 'Health awareness', 'Digital health',
             'Artificial intelligence in cardiology', 'Health diplomacy', 'Cultural exchange', 'Saudi Arabia–Sweden relations'],
   'pubs': [
