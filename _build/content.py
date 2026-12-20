@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '3',
+  'v': '4',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -156,6 +156,9 @@ T['ar'] = {
  'diplomacy': {
    'kicker': 'الدبلوماسية والتبادل الثقافي', 'h': 'حضور يمثّل <em>الطبيبة السعودية</em> في أوروبا',
    'intro': 'تؤمن د. وجدان أن الطبيبة السعودية قادرة أن تمثّل بلدها بالعلم والمبادرة في أي مكان في العالم، ولها حضور فاعل في الأوساط الدبلوماسية الخليجية في السويد.',
+   'speech': {'tag': 'سبتمبر 2026 · ستوكهولم', 'h': 'كلمتها كاملة باللغة السويدية',
+              'p': 'الكلمة التي ألقتها د. وجدان باللغة السويدية في احتفال سفارة المملكة العربية السعودية باليوم الوطني السعودي 96 في ستوكهولم.',
+              'label': 'فيديو: كلمة د. وجدان الزهراني باللغة السويدية في اليوم الوطني السعودي 96، ستوكهولم'},
    'cards': [
      {'img': 'speech-swedish-national-day-96', 'wh': (350, 469), 'when': 'سبتمبر 2026 · ستوكهولم', 'flags': '🇸🇦 🇸🇪',
       'h': 'كلمة بالسويدية في اليوم الوطني 96', 'p': 'قدّمت احتفال اليوم الوطني السعودي في سفارة المملكة وألقت كلمة باللغة السويدية.',
@@ -187,7 +190,7 @@ T['ar'] = {
       'p': 'درع شكر وتقدير من إدارة التوعية الصحية بجدة على جهودها في حملة «صحتي صح».', 'alt': 'صاحب السمو الملكي الأمير فهد بن مقرن آل سعود يكرّم د. وجدان الزهراني'},
      {'img': 'esc-summit-basel', 'wh': (1600, 1066), 'when': '12–13 نوفمبر 2026 · Basel', 'h': 'النهائي في هاكاثون ESC Digital & AI Summit 2026',
       'p': 'ضمن خمس فرق نهائية في قمة الجمعية الأوروبية لأمراض القلب للصحة الرقمية والذكاء الاصطناعي، بمشروع Virtual Heart Team.', 'alt': 'د. وجدان الزهراني في قمة ESC Digital & AI Summit 2026 في Basel'},
-     {'ico': '🎓', 'when': 'ديسمبر 2026 · Göteborg', 'h': 'دبلوم برنامج PLUS للأطباء المدرَّبين دولياً',
+     {'img': 'plus-diploma-2026', 'wh': (1200, 1600), 'alt': 'د. وجدان الزهراني تتسلّم دبلوم برنامج PLUS', 'when': 'ديسمبر 2026 · Göteborg', 'h': 'دبلوم برنامج PLUS للأطباء المدرَّبين دولياً',
       'p': 'أتمّت برنامج PLUS المكثف (9 أشهر) الذي يؤهل الأطباء المدرَّبين دولياً للعمل في النظام الصحي السويدي: السويدية الطبية وثقافة العمل والتواصل مع المرضى والزملاء.', 'link': ('https://www.linkedin.com/posts/drwejdanh_healthcare-sweden-sahlgrenska-activity-7539657642026283008-ujCX', 'المنشور على LinkedIn')},
      {'img': 'qatar-ambassador-letter', 'wh': (1094, 1600), 'when': '9 ديسمبر 2025 · ستوكهولم', 'h': 'خطاب شكر من سعادة سفيرة دولة قطر',
       'p': 'من سعادة السفيرة نادية بنت أحمد الشيبي، تقديراً لدورها الإعلامي في تغطية احتفال اليوم الوطني القطري.', 'alt': 'خطاب الشكر والتقدير من سعادة سفيرة دولة قطر لدى السويد'},
@@ -231,6 +234,7 @@ T['ar'] = {
    ('esc-summit-basel', 1600, 1066, 'في قمة ESC Digital & AI Summit 2026، Basel، سويسرا.'),
    ('uae-union-day-2025', 1200, 1600, 'احتفال عيد الاتحاد الإماراتي، ستوكهولم، ديسمبر 2025.'),
    ('qatar-national-day-2025', 1600, 1067, 'في الوسط، احتفال اليوم الوطني لدولة قطر، ستوكهولم، 9 ديسمبر 2025.'),
+   ('embassy-students-meeting', 1206, 954, 'أقصى اليمين، في لقاء الطلبة المبتعثين الذي أقامته سفارة المملكة في ستوكهولم مع الملحقية الثقافية في برلين.'),
    ('hero-national-day-95', 1200, 1600, 'احتفال اليوم الوطني السعودي 95، سفارة المملكة في ستوكهولم، سبتمبر 2025.'),
    ('gothenburg-borsen-2025', 1200, 1600, 'الحفل السنوي لمدينة Göteborg لاستقبال الكفاءات الدولية، مبنى البورصة، ديسمبر 2025.'),
  ]},
@@ -363,6 +367,9 @@ T['en'] = {
  'diplomacy': {
    'kicker': 'Diplomacy & cultural exchange', 'h': 'Representing <em>Saudi women in medicine</em> across Europe',
    'intro': 'Dr. Wejdan believes a Saudi woman physician can represent her country through science and initiative anywhere in the world. She is an active presence in Gulf diplomatic circles in Sweden.',
+   'speech': {'tag': 'Sep 2026 · Stockholm', 'h': 'Her full address in Swedish',
+              'p': 'The address Dr. Wejdan delivered in Swedish at the Royal Embassy of Saudi Arabia’s 96th Saudi National Day reception in Stockholm.',
+              'label': 'Video: Dr. Wejdan Alzahrani’s address in Swedish at the 96th Saudi National Day, Stockholm'},
    'cards': [
      {'img': 'speech-swedish-national-day-96', 'wh': (350, 469), 'when': 'Sep 2026 · Stockholm', 'flags': '🇸🇦 🇸🇪',
       'h': 'A Swedish address on National Day 96', 'p': 'Hosted the Saudi National Day reception at the Royal Embassy and delivered her address in Swedish.',
@@ -394,7 +401,7 @@ T['en'] = {
       'p': 'Shield of appreciation from Jeddah Health Awareness for her work on the "Sehhati Sah" campaign.', 'alt': 'HRH Prince Fahd bin Muqrin Al Saud honoring Dr. Wejdan Alzahrani'},
      {'img': 'esc-summit-basel', 'wh': (1600, 1066), 'when': '12–13 Nov 2026 · Basel', 'h': 'Finalist, ESC Digital & AI Summit 2026 Hackathon',
       'p': 'One of five finalist teams at the European Society of Cardiology\'s Digital & AI Summit, with the Virtual Heart Team project.', 'alt': 'Dr. Wejdan Alzahrani at the ESC Digital & AI Summit 2026 in Basel'},
-     {'ico': '🎓', 'when': 'Dec 2026 · Gothenburg', 'h': 'PLUS program diploma for internationally trained physicians',
+     {'img': 'plus-diploma-2026', 'wh': (1200, 1600), 'alt': 'Dr. Wejdan Alzahrani receiving her PLUS program diploma', 'when': 'Dec 2026 · Gothenburg', 'h': 'PLUS program diploma for internationally trained physicians',
       'p': 'Completed the intensive 9-month PLUS program preparing internationally trained physicians for Swedish healthcare: medical Swedish, workplace culture, and communication with patients and colleagues.', 'link': ('https://www.linkedin.com/posts/drwejdanh_healthcare-sweden-sahlgrenska-activity-7539657642026283008-ujCX', 'Post on LinkedIn')},
      {'img': 'qatar-ambassador-letter', 'wh': (1094, 1600), 'when': '9 Dec 2025 · Stockholm', 'h': 'Letter of appreciation from the Ambassador of Qatar',
       'p': 'From H.E. Nadia bint Ahmed Al-Shaibi, for her media coverage of Qatar National Day.', 'alt': 'Letter of appreciation from the Ambassador of Qatar to Sweden'},
@@ -438,6 +445,7 @@ T['en'] = {
    ('esc-summit-basel', 1600, 1066, 'At the ESC Digital & AI Summit 2026, Basel, Switzerland.'),
    ('uae-union-day-2025', 1200, 1600, 'UAE Union Day reception, Stockholm, December 2025.'),
    ('qatar-national-day-2025', 1600, 1067, 'Centre, at the Qatar National Day reception, Stockholm, 9 December 2025.'),
+   ('embassy-students-meeting', 1206, 954, 'Far right, at the Saudi students meeting held by the Royal Embassy in Stockholm with the Saudi Cultural Attaché in Berlin.'),
    ('hero-national-day-95', 1200, 1600, '95th Saudi National Day reception, Royal Embassy of Saudi Arabia, Stockholm, September 2025.'),
    ('gothenburg-borsen-2025', 1200, 1600, 'City of Gothenburg reception for international talent, Börsen, December 2025.'),
  ]},

@@ -245,6 +245,10 @@ def page(lang):
   <p class="kicker rv">{E(dp['kicker'])}</p>
   <h2 id="dip-h" class="rv">{dp['h']}</h2>
   <p class="intro rv">{dp['intro']}</p>
+  <div class="feature feature-vid feature-vert rv">
+   <video controls preload="none" playsinline poster="/assets/img/speech-national-day-96-poster.jpg" width="720" height="1280" aria-label="{E(dp['speech']['label'])}"><source src="/assets/video/speech-swedish-national-day-96.mp4" type="video/mp4"></video>
+   <div><span class="tag">{E(dp['speech']['tag'])}</span><h3>{E(dp['speech']['h'])}</h3><p>{E(dp['speech']['p'])}</p><div class="flagline" aria-hidden="true">🇸🇦 🇸🇪</div></div>
+  </div>
   <div class="dip">''')
     for c in dp['cards']:
         a(f'''<article class="dcard rv{' wide' if c.get('wide') else ''}"><figure>{img(c['img'], c['alt'], *c['wh'])}</figure>
