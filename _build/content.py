@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '9',
+  'v': '10',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -56,7 +56,8 @@ T['ar'] = {
    'img_alt': 'د. وجدان الزهراني في مستشفى Sahlgrenska الجامعي. تصوير Paul Björkman',
    'b1': ('Sahlgrenska', 'التخصص في أمراض القلب'), 'b2': ('ESC 2026', 'نهائي هاكاثون الذكاء الاصطناعي'),
  },
- 'bridge': {'aria': 'جسر بين جدة وGöteborg', 'left': ('جدة', 'البداية والتأسيس'), 'right': ('Göteborg', 'التخصص والجسر الثقافي'),
+ 'bridge': {'aria': 'رحلة من جدة إلى غوتنبرغ', 'left': ('جدة', 'المملكة العربية السعودية', 'البداية والتأسيس'), 'right': ('غوتنبرغ', 'السويد', 'التخصص والجسر الثقافي'),
+            'sa': 'السعودية', 'se': 'السويد', 'dist': 'نحو 4,600 كم بين المدينتين', 'replay': 'إعادة الرحلة',
             'mid': 'صحة · علم · ثقافة'},
  'about': {
    'kicker': 'نبذة', 'h': 'طبيبة تؤمن أن <em>العلم والمبادرة</em> لغة يفهمها العالم',
@@ -269,7 +270,8 @@ T['en'] = {
    'img_alt': 'Dr. Wejdan Alzahrani at Sahlgrenska University Hospital. Photo: Paul Björkman',
    'b1': ('Sahlgrenska', 'Cardiology training'), 'b2': ('ESC 2026', 'AI hackathon finalist'),
  },
- 'bridge': {'aria': 'A bridge between Jeddah and Gothenburg', 'left': ('Jeddah', 'Roots and founding'), 'right': ('Gothenburg', 'Specialty and cultural bridge'),
+ 'bridge': {'aria': 'A journey from Jeddah to Gothenburg', 'left': ('Jeddah', 'Saudi Arabia', 'Roots and founding'), 'right': ('Gothenburg', 'Sweden', 'Specialty and cultural bridge'),
+            'sa': 'Saudi Arabia', 'se': 'Sweden', 'dist': 'About 4,600 km apart', 'replay': 'Replay the journey',
             'mid': 'Health · Science · Culture'},
  'about': {
    'kicker': 'About', 'h': 'A physician who believes <em>science and initiative</em> speak every language',

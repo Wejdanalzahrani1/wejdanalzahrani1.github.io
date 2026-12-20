@@ -69,13 +69,25 @@
     });
   }
 
-  // bridge: travelling dot
-  var arc=d.getElementById('arcPath'), dot=d.getElementById('arcDot');
-  if(arc&&dot&&!reduce){
-    var L=arc.getTotalLength(), t0=null;
-    (function loop(t){t0=t0||t;var p=((t-t0)/5200)%1, e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-      var pt=arc.getPointAtLength(e*L); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y);
-      requestAnimationFrame(loop)})(performance.now());
+  // bridge: plane flying Jeddah -> Gothenburg
+  var trail=d.getElementById('flyTrail'), plane=d.getElementById('plane'), bmap=d.getElementById('brMap');
+  if(trail&&plane){
+    var TL=trail.getTotalLength(), raf=0, card=bmap.closest('.bridge-card');
+    trail.style.strokeDasharray=TL; trail.style.strokeDashoffset=TL;
+    var place=function(e){var a=trail.getPointAtLength(e*TL), b=trail.getPointAtLength(Math.min(TL,e*TL+1)), c=e*TL>=TL-1?trail.getPointAtLength(TL-1):a;
+      var ang=Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI; plane.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+ang+')');
+      trail.style.strokeDashoffset=TL*(1-e)};
+    var fly=function(){cancelAnimationFrame(raf); card.classList.remove('landed'); var t0=null;
+      (function step(t){t0=t0||t; var p=Math.min(1,(t-t0)/4600), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; place(e);
+        if(p<1) raf=requestAnimationFrame(step); else {card.classList.add('landed'); raf=setTimeout(function(){raf=requestAnimationFrame(function(){fly()})},5200)}})(performance.now())};
+    if(reduce){place(1);card.classList.add('landed')}
+    else{place(0);
+      var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){fly();io.disconnect()}},{threshold:.35}); io.observe(bmap);
+      d.getElementById('brReplay').addEventListener('click',function(){clearTimeout(raf);fly()});
+      bmap.addEventListener('click',function(){clearTimeout(raf);fly()});}
+    [].forEach.call(card.querySelectorAll('.br-row'),function(r){
+      var on=function(){bmap.classList.add('hl-'+r.dataset.hl)}, off=function(){bmap.classList.remove('hl-'+r.dataset.hl)};
+      r.addEventListener('mouseenter',on); r.addEventListener('mouseleave',off);});
   }
 
 

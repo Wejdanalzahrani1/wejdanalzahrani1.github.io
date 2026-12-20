@@ -20,6 +20,9 @@ ICON = {
  'play':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
 }
 
+import json as _json, os as _os
+BRIDGE_MAP = _json.load(open(_os.path.join(_os.path.dirname(__file__), 'bridge_map.json')))
+
 def img(name, alt, w, h, cls='', eager=False, sizes='(max-width: 960px) 100vw, 50vw'):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<picture><source srcset="/assets/img/{name}.webp" type="image/webp">'
@@ -126,12 +129,6 @@ def page(lang):
     h = t['hero']
     a(f'''
 <section class="hero" id="top" aria-labelledby="h1">
- <svg class="ecg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-  <defs><linearGradient id="ecgG" x1="0" x2="1"><stop offset="0" stop-color="#B9A2E6" stop-opacity="0"/><stop offset=".35" stop-color="#B9A2E6"/><stop offset=".7" stop-color="#FFAB8A"/><stop offset="1" stop-color="#FFAB8A" stop-opacity="0"/></linearGradient></defs>
-  <path class="ecg-base" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
-  <path class="ecg-pulse" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
-  <path class="ecg-pulse ecg-pulse2" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
- </svg>
  <div class="wrap hero-grid">
   <div class="rv">
    <span class="eyebrow"><span class="pulse"></span>{E(h['eyebrow'])}</span>
@@ -153,24 +150,57 @@ def page(lang):
  <span class="scroll-cue" aria-hidden="true"></span>
 </section>''')
 
+    a('''
+<div class="ecg-sep" aria-hidden="true">
+ <svg class="ecg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+  <defs><linearGradient id="ecgG" x1="0" x2="1"><stop offset="0" stop-color="#B9A2E6" stop-opacity="0"/><stop offset=".35" stop-color="#B9A2E6"/><stop offset=".7" stop-color="#FFAB8A"/><stop offset="1" stop-color="#FFAB8A" stop-opacity="0"/></linearGradient></defs>
+  <path class="ecg-base" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
+  <path class="ecg-pulse" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
+  <path class="ecg-pulse ecg-pulse2" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
+ </svg>
+</div>''')
+
     # BRIDGE
     b = t['bridge']
-    jx, gx = (910, 90) if rtl else (90, 910)
+    m = BRIDGE_MAP
+    (jx, jy), (gx, gy) = m['j'], m['g']
+    mx, my = (jx+gx)/2, (jy+gy)/2
+    dx, dy = gx-jx, gy-jy; ln = (dx*dx+dy*dy)**.5
+    cx, cy = mx - dy/ln*90, my + dx/ln*90
+    fly = f"M{jx} {jy}Q{cx:.0f} {cy:.0f} {gx} {gy}"
+    plane = 'M13 0c0-1.2-1-2-2.2-2H4L-3-11h-3l3.5 9H-8l-2.6-3.2H-13l1.6 5.2L-13 5.2h2.4L-8 2h4.5L-6 11h3L4 2h6.8C12 2 13 1.2 13 0z'
+    def row(k, c, x):
+        return (f'<li class="br-row br-{k}" data-hl="{k}"><span class="br-pin"></span>'
+                f'<div><strong>{E(c[0])}</strong><span>{E(c[1])} · {E(c[2])}</span></div></li>')
     a(f'''
 <section class="bridge" aria-label="{E(b['aria'])}">
  <div class="wrap">
   <div class="bridge-card rv">
-   <svg viewBox="0 0 1000 190" role="img" aria-label="{E(b['aria'])}">
-    <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#FFAB8A"/><stop offset="1" stop-color="#B9A2E6"/></linearGradient></defs>
-    <path id="arcPath" class="arc" d="M{jx} 150 Q500 -40 {gx} 150"/>
-    <circle cx="{jx}" cy="150" r="9" fill="#FFAB8A"/><circle cx="{jx}" cy="150" r="18" fill="none" stroke="#FFAB8A" stroke-opacity=".35"/>
-    <circle cx="{gx}" cy="150" r="9" fill="#B9A2E6"/><circle cx="{gx}" cy="150" r="18" fill="none" stroke="#B9A2E6" stroke-opacity=".35"/>
-    <circle id="arcDot" cx="500" cy="55" r="6" fill="#F6EEF4"/>
-    <text class="city" x="{jx}" y="186" text-anchor="middle">{E(b['left'][0])}</text>
-    <text class="city" x="{gx}" y="186" text-anchor="middle">{E(b['right'][0])}</text>
-    <text class="sub" x="500" y="128" text-anchor="middle">{E(b['mid'])}</text>
-   </svg>
-   <div class="bridge-cap"><span><strong>{E(b['left'][0])}</strong> · {E(b['left'][1])}</span><span><strong>{E(b['right'][0])}</strong> · {E(b['right'][1])}</span></div>
+   <div class="br-map">
+    <svg id="brMap" viewBox="0 0 {m['w']} {m['h']}" role="img" aria-label="{E(b['aria'])}">
+     <defs>
+      <linearGradient id="arcG" gradientUnits="userSpaceOnUse" x1="{jx}" y1="{jy}" x2="{gx}" y2="{gy}"><stop offset="0" stop-color="#FFAB8A"/><stop offset="1" stop-color="#B9A2E6"/></linearGradient>
+      <radialGradient id="brFade" cx=".5" cy=".5" r=".62"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <mask id="brMask"><rect width="{m['w']}" height="{m['h']}" fill="url(#brFade)"/></mask>
+     </defs>
+     <g class="br-land" mask="url(#brMask)">{m['svg']}</g>
+     <text class="br-cn br-cn-sa" x="{m['sa'][0]}" y="{m['sa'][1]}" text-anchor="middle">{E(b['sa'])}</text>
+     <text class="br-cn br-cn-se" x="{m['se'][0]}" y="{m['se'][1]}" text-anchor="middle">{E(b['se'])}</text>
+     <path class="br-route" d="{fly}"/>
+     <path id="flyTrail" class="br-trail" d="{fly}"/>
+     <g class="br-city br-j"><circle class="ring" cx="{jx}" cy="{jy}" r="16"/><circle cx="{jx}" cy="{jy}" r="7"/></g>
+     <g class="br-city br-g"><circle class="ring" cx="{gx}" cy="{gy}" r="16"/><circle cx="{gx}" cy="{gy}" r="7"/></g>
+     <text class="br-lbl" x="{jx-20}" y="{jy+6}" text-anchor="end">{E(b['left'][0])}</text>
+     <text class="br-lbl" x="{gx-20}" y="{gy+6}" text-anchor="end">{E(b['right'][0])}</text>
+     <g id="plane" transform="translate({gx} {gy})"><circle r="17" class="pl-glow"/><path d="{plane}" transform="scale(1.25)"/></g>
+    </svg>
+   </div>
+   <div class="br-info">
+    <p class="br-mid">{E(b['mid'])}</p>
+    <ul class="br-rows">{row('sa', b['left'], jx)}<li class="br-line" aria-hidden="true"></li>{row('se', b['right'], gx)}</ul>
+    <p class="br-dist">{E(b['dist'])}</p>
+    <button type="button" class="br-replay" id="brReplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>{E(b['replay'])}</button>
+   </div>
   </div>
  </div>
 </section>''')
