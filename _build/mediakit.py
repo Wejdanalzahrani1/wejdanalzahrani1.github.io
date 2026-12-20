@@ -47,7 +47,7 @@ L = {
            ('📺', 'تعاون إعلامي', 'لقاءات تلفزيونية وبودكاست وتغطيات للفعاليات، ومحتوى في الصحة ونمط الحياة وتطوير الذات.'),
            ('🤝', 'شراكات صحية وتعليمية', 'مبادرات تربط بين المملكة والسويد في التعليم الطبي والصحة الرقمية، بما يخدم مستهدفات رؤية 2030.'),
            ('🌍', 'التبادل الثقافي', 'المشاركة في الفعاليات الدبلوماسية والثقافية وتقديمها، وبناء جسور التواصل بين الثقافتين.')],
-   scan='امسح للموقع الرسمي', c_mail='البريد للتعاون الإعلامي', c_site='الموقع الرسمي', c_social='إنستقرام · X · لينكدإن',
+   scan='امسح للموقع الرسمي', c_mail='البريد للتعاون الإعلامي', c_site='الموقع الرسمي', c_social='لينكدإن · X · إنستقرام',
    sign='د. وجدان الزهراني · <span dir="ltr">Dr. Wejdan Alzahrani</span>', title='الملف الإعلامي · د. وجدان الزهراني',
    months={'Nov': 'نوفمبر', 'Sep': 'سبتمبر', 'Aug': 'أغسطس'}),
  'en': dict(
@@ -75,7 +75,7 @@ L = {
            ('📺', 'Media collaborations', 'TV interviews, podcasts and event coverage, plus content on health, lifestyle and self-development.'),
            ('🤝', 'Health & education partnerships', 'Initiatives connecting Saudi Arabia and Sweden in medical education and digital health, in support of Vision 2030.'),
            ('🌍', 'Cultural exchange', 'Taking part in and hosting diplomatic and cultural events, and building bridges between the two cultures.')],
-   scan='Scan for the official website', c_mail='Media & collaboration email', c_site='Official website', c_social='Instagram · X · LinkedIn',
+   scan='Scan for the official website', c_mail='Media & collaboration email', c_site='Official website', c_social='LinkedIn · X · Instagram',
    sign='Dr. Wejdan Alzahrani · <span dir="rtl">د. وجدان الزهراني</span>', title='Media Kit · Dr. Wejdan Alzahrani',
    months={}),
 }[LANG]
@@ -189,9 +189,17 @@ pages.append(f'''
 </section>''')
 
 # 6 DIPLOMACY
+FLAGS = {'🇸🇪': 'se', '🇦🇪': 'ae', '🇶🇦': 'qa'}
+def flagbg(f):
+    if f in FLAGS:
+        return f' class="fl" style="--fl:url({IMG}flags/{FLAGS[f]}.svg)"'
+    if f == '🇸🇦 🇸🇪':
+        return f' class="fl fl2" style="--fl:url({IMG}flags/se.svg);--fl2:url({IMG}flags/sa.svg)"'
+    return ''
+
 dp = t['diplomacy']
 dcards = ''.join(
-    f'<article class="dc">{ig(c["img"], "50% 25%")}<div><time>{E(c["when"])} {c.get("flags", "")}</time><h4>{E(c["h"])}</h4><p>{E(c["p"])}</p></div></article>'
+    f'<article class="dc">{ig(c["img"], "50% 25%")}<div{flagbg(c.get("flags"))}><time>{E(c["when"])}</time><h4>{E(c["h"])}</h4><p>{E(c["p"])}</p></div></article>'
     for c in dp['cards'][1:])
 pages.append(f'''
 <section class="page plum">
@@ -199,7 +207,7 @@ pages.append(f'''
   <p class="intro">{E(dp['intro'])}</p>
   <div class="dip">
     <article class="speech">{ig('speech-national-day-96-poster', '50% 30%')}
-      <div><span class="tag">{E(dp['speech']['tag'])} 🇸🇦 🇸🇪</span><h4>{E(L['speech_h'])}</h4>
+      <div class="sp-glow"><span class="tag">{E(dp['speech']['tag'])}</span><h4>{E(L['speech_h'])}</h4>
       <p>{E(L['speech_p'])}</p>
       <a class="lnk" href="https://{SITE}/{'' if RTL else 'en/'}#diplomacy">{E(L['speech_link'])} {ARROW}</a></div></article>
     <div class="dcs">{dcards}</div>
@@ -210,7 +218,7 @@ pages.append(f'''
 
 # 7 HONORS
 def hcard(x):
-    media = ig(x['img'], '50% 25%') if x.get('img') else f'<div class="ico">{x["ico"]}</div>'
+    media = ig(x['img'], '50% 25%') if x.get('img') else (f'<div class="ico ico-flag" style="--fl:url({IMG}flags/{FLAGS[x["ico"]]}.svg)"></div>' if x['ico'] in FLAGS else f'<div class="ico">{x["ico"]}</div>')
     link = f'<a class="lnk" href="{x["link"][0]}">{E(x["link"][1])} {ARROW}</a>' if x.get('link') else ''
     return f'<article class="hc">{media}<div><time>{E(x["when"])}</time><h4>{E(x["h"])}</h4><p>{E(x["p"])}</p>{link}</div></article>'
 pages.append(f'''
@@ -264,7 +272,7 @@ pages.append(f'''
     <ul>
       <li><span>{E(L['c_mail'])}</span><a dir="ltr" href="mailto:{P['email']}">{P['email']}</a></li>
       <li><span>{E(L['c_site'])}</span><a dir="ltr" href="https://{SITE}{'' if RTL else '/en/'}">{SITE}</a></li>
-      <li><span>{E(L['c_social'])}</span><a dir="ltr" href="{P['links']['ig']}">@drwejdanh</a></li>
+      <li><span>{E(L['c_social'])}</span><a dir="ltr" href="{P['links']['in']}">@drwejdanh</a></li>
     </ul>
   </div>
   <p class="sign">{L['sign']}</p>

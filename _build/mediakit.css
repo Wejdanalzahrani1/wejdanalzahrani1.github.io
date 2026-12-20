@@ -201,3 +201,11 @@ html[dir=ltr] .prose p{font-size:9.2pt}
 html[dir=ltr] .prose .lede{font-size:10.6pt}
 html[dir=ltr] .inits li{font-size:7.9pt;padding-top:1.1mm;padding-bottom:1.1mm}
 html[dir=ltr] .courses li{font-size:6.8pt}
+.dc>div.fl{position:relative;isolation:isolate}
+.dc>div.fl::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.08;background:var(--fl) no-repeat center/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+.dc>div.fl2::before{left:50%}
+.dc>div.fl2::after{content:"";position:absolute;inset:0 50% 0 0;z-index:-1;opacity:.08;background:#005430 var(--fl2) no-repeat center/contain;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+.speech>.sp-glow{position:relative;isolation:isolate;flex:1}
+.sp-glow::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 55% at 100% 0%,rgba(0,120,72,.30),transparent 70%),radial-gradient(ellipse 60% 55% at 0% 100%,rgba(0,106,167,.28),transparent 70%)}
+.hc .ico-flag{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(185,162,230,.18),rgba(255,171,138,.18))}
+.hc .ico-flag::before{content:"";position:absolute;inset:0;opacity:.16;background:var(--fl) no-repeat center/cover}
