@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '14',
+  'v': '15',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -109,7 +109,7 @@ T['ar'] = {
    'cards': [
      ('📍', 'الفروع', ['جدة', 'الرياض', 'جازان', 'التدريب عن بُعد']),
      ('🩺', 'الأقسام', ['الطب البشري', 'طب الأسنان', 'الصيدلة', 'التمريض', 'العلاج الطبيعي', 'طب الطوارئ', 'المختبرات', 'التغذية العلاجية', 'التخدير', 'السنة التحضيرية']),
-     ('🤝', 'شركاء النجاح', ['وزارة الصحة', 'أرامكو السعودية', 'الشؤون الصحية بالحرس الوطني', 'مستشفى عبداللطيف جميل', 'مستشفى باقدو والدكتور عرفان', 'مستشفى د. سمير عباس', 'مستشفى الحياة بجازان', 'جامعة الملك عبدالعزيز', 'الاتحاد العالمي لأصدقاء الأمم المتحدة']),
+     ('🤝', 'شركاء النجاح', ['وزارة الصحة', 'مديرية الشؤون الصحية بمحافظة جدة', 'أرامكو السعودية', 'الشؤون الصحية بالحرس الوطني', 'مستشفى عبداللطيف جميل', 'مستشفى باقدو والدكتور عرفان', 'مستشفى د. سمير عباس', 'مستشفى الحياة بجازان', 'جامعة الملك عبدالعزيز', 'الاتحاد العالمي لأصدقاء الأمم المتحدة']),
    ],
    'init_h': 'مبادرات وحملات صحية (21)',
    'init_more': 'عرض بقية المبادرات',
@@ -325,7 +325,7 @@ T['en'] = {
    'cards': [
      ('📍', 'Branches', ['Jeddah', 'Riyadh', 'Jazan', 'Online learning']),
      ('🩺', 'Departments', ['Medicine', 'Dentistry', 'Pharmacy', 'Nursing', 'Physiotherapy', 'Emergency medicine', 'Laboratories', 'Clinical nutrition', 'Anesthesia', 'Preparatory year']),
-     ('🤝', 'Partners', ['Saudi Ministry of Health', 'Saudi Aramco', 'National Guard Health Affairs', 'Abdul Latif Jameel Hospital', 'Dr. Erfan & Bagedo General Hospital', 'Dr. Samir Abbas Hospital', 'Al Hayat Hospital, Jazan', 'King Abdulaziz University', 'World Federation of United Nations Friends']),
+     ('🤝', 'Partners', ['Saudi Ministry of Health', 'Jeddah Health Affairs Directorate', 'Saudi Aramco', 'National Guard Health Affairs', 'Abdul Latif Jameel Hospital', 'Dr. Erfan & Bagedo General Hospital', 'Dr. Samir Abbas Hospital', 'Al Hayat Hospital, Jazan', 'King Abdulaziz University', 'World Federation of United Nations Friends']),
    ],
    'init_h': 'Health initiatives and campaigns (21)',
    'init_more': 'Show all initiatives',

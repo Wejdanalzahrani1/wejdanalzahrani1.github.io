@@ -270,9 +270,9 @@ def page(lang):
    <video controls preload="none" playsinline poster="/assets/img/sma-sign-language-jazan.jpg" width="848" height="480" aria-label="{E(s['feat2']['label'])}"><source src="/assets/video/sma-sign-language-jazan.mp4" type="video/mp4"></video>
    <div><span class="tag">{E(s['feat2']['tag'])}</span><h3>{E(s['feat2']['h'])}</h3><p>{E(s['feat2']['p'])}</p><p style="margin:0">{E(s['feat2']['p2'])}</p></div>
   </div>
-  <div class="cols3">''')
-    for ic, title, items in s['cards']:
-        a(f'<div class="card rv"><h3><i aria-hidden="true">{ic}</i>{E(title)}</h3><div class="chips">' + ''.join(f'<span>{E(x)}</span>' for x in items) + '</div></div>')
+  <div class="idx">''')
+    for n, (ic, title, items) in enumerate(s['cards'], 1):
+        a(f'<div class="idx-col rv"><div class="idx-hd"><span class="idx-n" aria-hidden="true">{n:02d}</span><h3>{E(title)}</h3></div><ul class="idx-items{' two' if n == 2 else ''}">' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul></div>')
     a(f'''</div>
   <h3 class="sub-h rv">{E(s['init_h'])}</h3>
   <ul class="list rv">''' + ''.join(f'<li>{E(x)}</li>' for x in s['initiatives'][:8]) + f'''</ul>

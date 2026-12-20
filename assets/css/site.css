@@ -219,6 +219,21 @@ html[lang=en] .ab-pts>div{grid-template-columns:110px 1fr}
 .card{background:#fff;border:1px solid rgba(74,53,80,.1);border-radius:var(--radius);padding:26px;box-shadow:0 14px 40px -30px rgba(34,26,38,.6)}
 .card h3{font-size:19px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
 .card h3 i{font-style:normal;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,171,138,.22);font-size:17px}
+.idx{display:grid;grid-template-columns:.7fr 1.25fr 1.15fr;margin-top:56px;border-block:1px solid rgba(74,53,80,.16);position:relative}
+.idx::before{content:"";position:absolute;top:-1px;inset-inline-start:0;width:120px;height:2px;background:linear-gradient(90deg,#FFAB8A,#B9A2E6)}
+[dir=rtl] .idx::before{background:linear-gradient(270deg,#FFAB8A,#B9A2E6)}
+.idx-col{padding:30px 32px 34px;border-inline-start:1px solid rgba(74,53,80,.12)}
+.idx-col:first-child{border-inline-start:0;padding-inline-start:0}
+.idx-col:last-child{padding-inline-end:0}
+.idx-hd{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.idx-n{font-family:var(--head);font-size:46px;font-weight:800;line-height:1;background:linear-gradient(135deg,#FFAB8A,#B9A2E6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hd h3{font-size:21px;color:var(--plum);margin:0}
+.idx-items{margin:0;padding:0;list-style:none;display:grid;gap:4px 22px;font-size:16px;line-height:1.75;color:var(--muted-d)}
+.idx-items.two{grid-template-columns:1fr 1fr}
+.idx-items li{position:relative;padding-inline-start:18px;transition:color .25s,transform .25s}
+.idx-items li::before{content:"";position:absolute;inset-inline-start:0;top:.78em;width:6px;height:6px;border-radius:50%;background:#FFAB8A;opacity:.8;transition:transform .25s,background .25s}
+.idx-items li:hover{color:var(--plum)}.idx-items li:hover::before{background:#B9A2E6;transform:scale(1.5)}
+@media (max-width:900px){.idx{grid-template-columns:1fr}.idx-col{border-inline-start:0;padding:26px 0;border-top:1px solid rgba(74,53,80,.12)}.idx-col:first-child{border-top:0}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-size:14px;padding:5px 12px;border-radius:10px;background:rgba(74,53,80,.07);line-height:1.5}
 .feature{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;margin-top:22px;border-radius:var(--radius);overflow:hidden;background:var(--ink);color:var(--cream)}
