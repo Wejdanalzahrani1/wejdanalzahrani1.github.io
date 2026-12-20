@@ -417,3 +417,5 @@ html[lang=ar] .br-cn{direction:rtl}
 /* hero is visible from the first paint (LCP); entrance uses transform only */
 @media (prefers-reduced-motion:no-preference){.hero-in{animation:hero-in .9s cubic-bezier(.2,.7,.2,1) both}.hero-in2{animation-delay:.1s}}
 @keyframes hero-in{from{transform:translateY(22px)}}
+/* numbers band: overlap the about section only when it is one row (desktop) */
+@media (max-width:960px){.nums{transform:none!important;margin:28px auto 0!important}}
