@@ -57,7 +57,7 @@ def img(name, alt, w, h, cls='', eager=False, sizes='(max-width: 960px) 100vw, 5
             + (f' class="{cls}"' if cls else '') + '></picture>')
 
 def social(cls='social'):
-    items = [('ig', 'Instagram', PEOPLE['links']['ig']), ('x', 'X', PEOPLE['links']['x']), ('in', 'LinkedIn', PEOPLE['links']['in'])]
+    items = [('in', 'LinkedIn', PEOPLE['links']['in']), ('x', 'X', PEOPLE['links']['x']), ('ig', 'Instagram', PEOPLE['links']['ig'])]
     return (f'<div class="{cls}">' + ''.join(
         f'<a class="so so-{k}" href="{u}" target="_blank" rel="noopener me" aria-label="{n} @drwejdanh" title="{n}"><span class="so-c">{ICON[k]}</span></a>'
         for k, n, u in items) + '</div>')
@@ -402,8 +402,8 @@ def page(lang):
    </div>
    <div class="socials">
     <a href="mailto:{PEOPLE['email']}">{ICON['mail']}<span><b>{E(c['email'])}</b><small>{PEOPLE['email']}</small></span></a>
-    <a href="{PEOPLE['links']['x']}" target="_blank" rel="noopener me">{ICON['x']}<span><b>X</b><small>@drwejdanh</small></span></a>
     <a href="{PEOPLE['links']['in']}" target="_blank" rel="noopener me">{ICON['in']}<span><b>LinkedIn</b><small>in/drwejdanh</small></span></a>
+    <a href="{PEOPLE['links']['x']}" target="_blank" rel="noopener me">{ICON['x']}<span><b>X</b><small>@drwejdanh</small></span></a>
     <a href="{PEOPLE['links']['ig']}" target="_blank" rel="noopener me">{ICON['ig']}<span><b>Instagram</b><small>@{PEOPLE['ig_handle']}</small></span></a>
    </div>
   </div>
