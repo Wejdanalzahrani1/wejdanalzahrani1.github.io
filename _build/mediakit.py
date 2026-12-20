@@ -8,6 +8,17 @@ import html, io, os, re, sys, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content as C
 import qrcode, qrcode.image.svg
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build.py'), encoding='utf8').read()
+_ns = {'__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build.py')}
+exec(_src[:_src.index('import json as _json')], _ns)
+ICON, FACT_ICON, DEPT_ICON, DEPT_KEYS = _ns['ICON'], _ns['FACT_ICON'], _ns['DEPT_ICON'], _ns['DEPT_KEYS']
+OFFER_IC = ['<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path class="ac" d="M12 17.5V21M9 21h6"/></svg>',
+ '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path class="ac" d="m10 9.5 4.5 2.5-4.5 2.5z"/><path d="M8 21h8"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M3 11.5 7 8l3 1.5L13 7l4 1 4 3.5"/><path d="m7 8 5.5 6.5a1.4 1.4 0 0 0 2-2"/><path class="ac" d="m10.5 16.5 1.5 1.5a1.4 1.4 0 0 0 2-2M13 13l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11"/></svg>',
+ None]
+PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="ac" cx="12" cy="10" r="2.3"/></svg>'
+OFFER_IC[3] = FACT_ICON['globe']
+BADGE_IC = {'b1': FACT_ICON['hosp'], 'b2': '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path class="ac" d="M8.8 13.6 7.5 21l4.5-2.4 4.5 2.4-1.3-7.4"/></svg>'}
 
 LANG = 'en' if '--en' in sys.argv else 'ar'
 RTL = LANG == 'ar'
@@ -117,15 +128,15 @@ pages.append(f'''
   <div class="cv-top"><span class="mono">{E(t['mono'])}</span><span>{E(L['kit'])}</span></div>
   <div class="cv-grid">
     <div class="cv-text">
-      <p class="eyebrow">{E(L['eyebrow'])}</p>
+      <p class="eyebrow"><i class="dot"></i>{E(L['eyebrow'])}</p>
       <h1>{L['h1']}</h1>
       <p class="latin" dir="{L['alt_dir']}">{E(L['alt_name'])}</p>
       <div class="roles">{''.join(f'<span>{E(r)}</span>' for r in t['hero']['roles'])}</div>
       <p class="cv-lead">{E(L['lead'])}</p>
     </div>
     <div class="cv-photo"><div class="arch">{ig('hero-sahlgrenska', '50% 20%')}</div>
-      <div class="badge b1"><b>Sahlgrenska</b><small>{E(L['b1'])}</small></div>
-      <div class="badge b2"><b>ESC 2026</b><small>{E(L['b2'])}</small></div>
+      <div class="badge b1"><span class="bi">{BADGE_IC['b1']}</span><span><b>Sahlgrenska</b><small>{E(L['b1'])}</small></span></div>
+      <div class="badge b2"><span class="bi">{BADGE_IC['b2']}</span><span><b>ESC 2026</b><small>{E(L['b2'])}</small></span></div>
     </div>
   </div>
   <div class="cv-stats">{''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in L['stats'])}</div>
@@ -134,15 +145,16 @@ pages.append(f'''
 
 # 2 ABOUT + NUMBERS
 nums = ''.join(f'<div class="num"><b>{int(n):,}{p}</b><span>{E(l)}</span></div>' for n, p, l in t['nums'])
-facts = ''.join(f'<li><i>{ic}</i><div><b>{E(h)}</b><span>{E(s)}</span></div></li>' for ic, h, s, *_ in t['about']['facts'])
+facts = ''.join(f'<li><i class="fi">{FACT_ICON.get(ic, "")}</i><div><b>{E(h)}</b><span>{E(s)}</span>' + (''.join(f'<em class="lchip">{E(x)}</em>' for x in r[0]) if r else '') + '</div></li>' for ic, h, s, *r in t['about']['facts'])
 pages.append(f'''
 <section class="page light">
   {head(t['about']['kicker'], t['about']['h'], 2)}
   <div class="two">
-    <div class="prose"><p class="lede">{E(L['lede'])}</p>{''.join(f'<p>{E(p)}</p>' for p in [t['about']['lead']]+[v for _,v in t['about']['points']])}</div>
+    <div class="prose"><p class="lede">{E(L['lede'])}</p><p class="lead">{E(t['about']['lead'])}</p>
+      <dl class="pts">{''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in t['about']['points'])}</dl></div>
     <ul class="facts">{facts}</ul>
   </div>
-  <blockquote><span>{E(L['mission'])}</span>{E(t['about']['quote'])}</blockquote>
+  <blockquote><i class="q">“</i><span>{E(L['mission'])}</span>{E(t['about']['quote'])}</blockquote>
   <h3 class="sub">{E(L['numbers'])}</h3>
   <div class="nums">{nums}</div>
   {foot()}
@@ -153,7 +165,7 @@ items = ''.join(
     f'<li class="{"next" if len(it) > 3 else ""}"><time>{E(when(it[0]))}</time><div><b>{E(it[1])}</b><p>{E(it[2])}</p></div></li>'
     for it in t['journey']['items'])
 pages.append(f'''
-<section class="page light">
+<section class="page dark">
   {head(L['journey_k'], t['journey']['h'], 3)}
   <ol class="tl">{items}</ol>
   <div class="langs"><b>{E(L['langs'])}</b>{''.join(f'<span>{E(x)}</span>' for x in L['langs_list'])}</div>
@@ -162,8 +174,10 @@ pages.append(f'''
 
 # 4 ACADEMY
 s = t['sma']
-cards = ''.join(f'<div class="chipcard"><h4>{ic} {E(h)}</h4><div class="chips">' +
-                ''.join(f'<span>{E(x)}</span>' for x in xs) + '</div></div>' for ic, h, xs in s['cards'])
+(_, h1, br), (_, h2, dp_), (_, h3, pt) = s['cards']
+cards = (f'<div class="chipcard"><h4><span class="no">01</span>{E(h1)}</h4><ul class="brs">' + ''.join(f'<li><i class="fi">{DEPT_ICON["remote"] if i == len(br)-1 else PIN}</i>{E(x)}</li>' for i, x in enumerate(br)) + '</ul></div>'
+       + f'<div class="chipcard"><h4><span class="no">02</span>{E(h2)}</h4><div class="depts">' + ''.join(f'<div><i class="fi">{DEPT_ICON[k]}</i><span>{E(x)}</span></div>' for k, x in zip(DEPT_KEYS, dp_)) + '</div></div>'
+       + f'<div class="chipcard wide"><h4><span class="no">03</span>{E(h3)}</h4><div class="chips">' + ''.join(f'<span>{E(x)}</span>' for x in pt) + '</div></div>')
 pages.append(f'''
 <section class="page plum">
   {head(s['kicker'], s['h'], 4)}
@@ -200,7 +214,7 @@ def flagbg(f):
 dp = t['diplomacy']
 dcards = ''.join(
     f'<article class="dc">{ig(c["img"], "50% 25%")}<div{flagbg(c.get("flags"))}><time>{E(c["when"])}</time><h4>{E(c["h"])}</h4><p>{E(c["p"])}</p></div></article>'
-    for c in dp['cards'][1:])
+    for c in dp['cards'][1:] if c['img'] != 'qatar-national-day-2025')
 pages.append(f'''
 <section class="page plum">
   {head(dp['kicker'], dp['h'], 6)}
@@ -212,7 +226,7 @@ pages.append(f'''
       <a class="lnk" href="https://{SITE}/{'' if RTL else 'en/'}#diplomacy">{E(L['speech_link'])} {ARROW}</a></div></article>
     <div class="dcs">{dcards}</div>
   </div>
-  <div class="more">{''.join(f'<div><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in dp['more'])}</div>
+  <div class="more">{''.join(f'<div><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in [(f"{c['h']} · {c['when'].split(' · ')[0]}", c['p']) for c in dp['cards'] if c['img'] == 'qatar-national-day-2025'] + list(dp['more']))}</div>
   {foot()}
 </section>''')
 
@@ -266,14 +280,16 @@ pages.append(f'''
 <section class="page cover end">
   <div class="cv-glow"></div>
   {head(L['end_k'], L['end_h'], 10)}
-  <div class="offers">{''.join(f'<div><i>{a}</i><b>{E(b)}</b><p>{E(c)}</p></div>' for a, b, c in L['offers'])}</div>
+  <div class="offers">{''.join(f'<div><i class="fi">{OFFER_IC[i]}</i><b>{E(b)}</b><p>{E(c)}</p></div>' for i, (a, b, c) in enumerate(L['offers']))}</div>
   <div class="contact">
     <div class="qr">{qr_svg('https://' + SITE + ('/' if RTL else '/en/'))}<small>{E(L['scan'])}</small></div>
-    <ul>
-      <li><span>{E(L['c_mail'])}</span><a dir="ltr" href="mailto:{P['email']}">{P['email']}</a></li>
-      <li><span>{E(L['c_site'])}</span><a dir="ltr" href="https://{SITE}{'' if RTL else '/en/'}">{SITE}</a></li>
-      <li><span>{E(L['c_social'])}</span><a dir="ltr" href="{P['links']['in']}">@drwejdanh</a></li>
-    </ul>
+    <div class="socs">
+      <a href="mailto:{P['email']}">{ICON['mail']}<span><b>{E(t['contact']['email'])}</b><small>{P['email']}</small></span></a>
+      <a href="{P['links']['in']}">{ICON['in']}<span><b>LinkedIn</b><small>in/drwejdanh</small></span></a>
+      <a href="{P['links']['x']}">{ICON['x']}<span><b>X</b><small>@drwejdanh</small></span></a>
+      <a href="{P['links']['ig']}">{ICON['ig']}<span><b>Instagram</b><small>@{P['ig_handle']}</small></span></a>
+      <a href="https://{SITE}{'' if RTL else '/en/'}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.3-3.6C8 5.6 7.6 6.8 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6Zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg><span><b>{E(L['c_site'])}</b><small>{SITE}</small></span></a>
+    </div>
   </div>
   <p class="sign">{L['sign']}</p>
 </section>''')
