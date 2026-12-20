@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Builds the bilingual site from one source: python3 _build/build.py
 Edit the content in content.py, then run this. Output: index.html, en/index.html,
@@ -88,7 +89,20 @@ def jsonld(t, lang):
        "alternateName": PEOPLE['alternate'], "inLanguage": ["ar", "en"], "publisher": {"@id": SITE + "/#person"}},
       {"@type": "ProfilePage", "@id": url + "#page", "url": url, "name": t['title'], "inLanguage": lang,
        "isPartOf": {"@id": SITE + "/#site"}, "mainEntity": {"@id": SITE + "/#person"},
+       "dateCreated": "2026-12-20T11:42:45+00:00",
        "dateModified": TODAY, "primaryImageOfPage": SITE + "/assets/img/og-" + lang + ".jpg"},
+      {"@type": "VideoObject", "@id": SITE + "/#video-sign-language", "name": re.sub(r'^[^:]+:\s*', '', t['sma']['feat2']['label']),
+       "description": t['sma']['feat2']['p'], "inLanguage": lang,
+       "thumbnailUrl": [SITE + "/assets/img/sma-sign-language-jazan.jpg"],
+       "uploadDate": "2026-12-20T13:31:16+00:00", "duration": "PT1M34S",
+       "contentUrl": SITE + "/assets/video/sma-sign-language-jazan.mp4", "width": 848, "height": 480,
+       "publisher": {"@id": SITE + "/#person"}, "isPartOf": {"@id": url + "#page"}},
+      {"@type": "VideoObject", "@id": SITE + "/#video-national-day-96", "name": re.sub(r'^[^:]+:\s*', '', t['diplomacy']['speech']['label']),
+       "description": t['diplomacy']['speech']['p'], "inLanguage": lang,
+       "thumbnailUrl": [SITE + "/assets/img/speech-national-day-96-poster.jpg"],
+       "uploadDate": "2026-12-20T13:47:59+00:00", "duration": "PT1M28S",
+       "contentUrl": SITE + "/assets/video/speech-swedish-national-day-96.mp4", "width": 720, "height": 1280,
+       "publisher": {"@id": SITE + "/#person"}, "isPartOf": {"@id": url + "#page"}},
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
