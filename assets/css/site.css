@@ -75,8 +75,12 @@ html[lang=en] .hero h1{letter-spacing:-.025em}
 .badge i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:17px;flex:none}
 .b1{inset-inline-start:-38px;top:52%}.b1 i{background:rgba(255,171,138,.18)}
 .b2{inset-inline-end:-30px;bottom:12%}.b2 i{background:rgba(185,162,230,.2)}
-.ecg{position:absolute;inset-inline:0;bottom:3%;height:120px;z-index:-1;opacity:.55;pointer-events:none}
-.ecg path{fill:none;stroke:url(#ecgG);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 4.5s ease-out .4s forwards}
+.ecg{position:absolute;inset-inline:0;bottom:3%;height:120px;z-index:-1;opacity:.85;pointer-events:none}
+.ecg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ecg-base{stroke:url(#ecgG);stroke-width:1.6;opacity:.55;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 3s ease-out .3s forwards}
+.ecg-pulse{stroke:#FFAB8A;stroke-width:2.6;stroke-dasharray:70 930;stroke-dashoffset:1000;filter:drop-shadow(0 0 6px rgba(255,171,138,.9));animation:ecg-run 4.2s linear 1.2s infinite}
+.ecg-pulse2{stroke:#B9A2E6;filter:drop-shadow(0 0 6px rgba(185,162,230,.9));animation-delay:3.3s}
+@keyframes ecg-run{from{stroke-dashoffset:1070}to{stroke-dashoffset:0}}
 @keyframes draw{to{stroke-dashoffset:0}}
 .scroll-cue{position:absolute;bottom:26px;inset-inline-start:50%;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid var(--line);border-radius:20px}
 [dir=rtl] .scroll-cue{transform:translateX(50%)}
@@ -285,7 +289,7 @@ footer a:hover{color:var(--cream)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
-  .ecg path{stroke-dashoffset:0}
+  .ecg-base{stroke-dashoffset:0}.ecg-pulse{display:none}
 }
 @media print{.top,.scroll-cue,.lb{display:none}.rv{opacity:1;transform:none}}
 .feature-vid{grid-template-columns:1.2fr .8fr}
@@ -318,3 +322,13 @@ footer a:hover{color:var(--cream)}
 @media (max-width:1359px){.dock{display:none}}
 @media (prefers-reduced-motion:reduce){.so,.so::before{animation:none}}
 footer .wrap{flex-wrap:wrap;gap:14px;align-items:center}
+/* hero badges: line icons */
+.badge{padding:10px 16px 10px 12px;gap:12px;border-radius:18px;background:linear-gradient(135deg,rgba(74,53,80,.72),rgba(34,26,38,.82));border:1px solid rgba(246,238,244,.16)}
+.badge .bi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;position:relative;background:rgba(246,238,244,.04);flex:none}
+.badge .bi::before{content:"";position:absolute;inset:0;border-radius:12px;padding:1px;background:linear-gradient(135deg,var(--peach),var(--lav));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.badge .bi svg{width:22px;height:22px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.b1 .bi svg{stroke:var(--peach)}.b2 .bi svg{stroke:var(--lav)}
+.b1 .bi svg path:last-child{stroke-dasharray:30;stroke-dashoffset:30;animation:bi-beat 2.4s ease-in-out infinite}
+@keyframes bi-beat{0%{stroke-dashoffset:30}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-30}}
+.badge b{font-size:14.5px;letter-spacing:.01em}
+.badge small{font-size:12.5px}

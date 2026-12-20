@@ -128,7 +128,9 @@ def page(lang):
 <section class="hero" id="top" aria-labelledby="h1">
  <svg class="ecg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="ecgG" x1="0" x2="1"><stop offset="0" stop-color="#B9A2E6" stop-opacity="0"/><stop offset=".35" stop-color="#B9A2E6"/><stop offset=".7" stop-color="#FFAB8A"/><stop offset="1" stop-color="#FFAB8A" stop-opacity="0"/></linearGradient></defs>
-  <path d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
+  <path class="ecg-base" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
+  <path class="ecg-pulse" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
+  <path class="ecg-pulse ecg-pulse2" pathLength="1000" d="M0 70 H360 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H900 l14-8 14 8 h40 l10 -6 10 6 h22 l10 22 18 -84 18 96 12 -34 h46 l16 -10 16 10 H1440"/>
  </svg>
  <div class="wrap hero-grid">
   <div class="rv">
@@ -140,13 +142,12 @@ def page(lang):
     <a class="btn btn-p" href="/files/{t['kit_file']}" download>{ICON['dl']}{E(h['cta_kit'])}</a>
     <a class="btn btn-g" href="#contact">{E(h['cta_contact'])}{ICON['arrow']}</a>
    </div>
-   {social()}
   </div>
   <div class="portrait rv">
    <div class="orbit" aria-hidden="true"></div>
    <div class="arch">{img('hero-sahlgrenska', h['img_alt'], 900, 1200, eager=True)}</div>
-   <div class="badge b1"><i aria-hidden="true">🫀</i><div><b>{E(h['b1'][0])}</b><small>{E(h['b1'][1])}</small></div></div>
-   <div class="badge b2"><i aria-hidden="true">🏆</i><div><b>{E(h['b2'][0])}</b><small>{E(h['b2'][1])}</small></div></div>
+   <div class="badge b1"><i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5-8.8 10.4-8.8 10.4S3.2 13.6 3.2 8.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.2Z"/><path d="M3.6 12h4.2l1.6-2.6 2.4 5 1.8-3.4h6.8"/></svg></i><div><b>{E(h['b1'][0])}</b><small>{E(h['b1'][1])}</small></div></div>
+   <div class="badge b2"><i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9.2 13.8-1.7 7.2 4.5-2.4 4.5 2.4-1.7-7.2"/><path d="m12 6.6.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3Z"/></svg></i><div><b>{E(h['b2'][0])}</b><small>{E(h['b2'][1])}</small></div></div>
   </div>
  </div>
  <span class="scroll-cue" aria-hidden="true"></span>
