@@ -471,6 +471,3 @@ html[lang=en] .lang-q b{font:700 12px/17px var(--body);letter-spacing:normal}
 .so svg{fill:var(--cream)}
 .so:hover svg,.so:focus-visible svg{fill:var(--peach)}
 .dcard img[src*="qatar-national-day-2026"]{object-position:50% 14%}
-.dcard .body.fl::before,.dcard .body.fl-sase::after{-webkit-mask-image:none;mask-image:none;background-size:100% 100%!important}
-.dcard.in .fl-sase::before,.no-js .fl-sase::before{background:#005430 url(../img/flags/sa.svg) no-repeat center/100% 100%}
-.honor .ico-flag::before{background-size:100% 100%}
