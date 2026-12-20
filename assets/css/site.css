@@ -1,8 +1,12 @@
 /* Dr. Wejdan Alzahrani — portfolio. Palette 30 from brand-kit. */
-@font-face{font-family:"Alexandria";src:url(../fonts/Alexandria-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Alexandria";src:url(../fonts/Alexandria-Variable-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Alexandria";src:url(../fonts/Alexandria-Variable-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1FFF,U+2000-200B,U+2010-2BFF,U+FB00-FB4F,U+FFFD}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Regular-arabic.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Regular-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1FFF,U+2000-200B,U+2010-2BFF,U+FB00-FB4F,U+FFFD}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Medium-arabic.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-Medium-latin.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1FFF,U+2000-200B,U+2010-2BFF,U+FB00-FB4F,U+FFFD}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-SemiBold-arabic.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Plex Arabic";src:url(../fonts/IBMPlexSansArabic-SemiBold-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1FFF,U+2000-200B,U+2010-2BFF,U+FB00-FB4F,U+FFFD}
 
 :root{
   --ink:#221A26; --plum:#4A3550; --lav:#B9A2E6; --peach:#FFAB8A; --cream:#F6EEF4;
