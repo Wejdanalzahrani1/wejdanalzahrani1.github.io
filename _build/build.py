@@ -247,11 +247,11 @@ def page(lang):
  <div class="wrap">
   <p class="kicker rv">{E(j['kicker'])}</p>
   <h2 id="journey-h" class="rv">{j['h']}</h2>
-  <ol class="tl" style="list-style:none;padding:0;margin-bottom:0">''')
+  <ol class="tl" id="tl" data-next="{E(j['next'])}" style="list-style:none;padding:0;margin-bottom:0"><li class="tl-fill" aria-hidden="true"></li><li class="tl-dot" aria-hidden="true"></li>''')
     for when, title, desc, *tag in j['items']:
         tg = f'<span class="tag">{E(tag[0])}</span>' if tag else ''
         a(f'<li class="tl-item rv"><time>{E(when)}</time><div class="tl-card">{tg}<h3>{E(title)}</h3><p>{E(desc)}</p></div></li>')
-    a('</ol></div></section>')
+    a(f'</ol><div class="tl-ctrl"><button type="button" class="br-replay" id="tlAll">{E(j["all"])}</button></div></div></section>')
 
     # SMA
     s = t['sma']
