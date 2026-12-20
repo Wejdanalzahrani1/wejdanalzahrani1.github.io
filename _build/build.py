@@ -344,7 +344,6 @@ def page(lang):
   <span><a href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}">{E(t['switch'])}</a> · <a href="#top">{E(t['backtop'])}</a></span>
  </div>
 </footer>
-{social('social dock')}
 <div class="lb" role="dialog" aria-modal="true" aria-label="{E(g['h_plain'])}">
  <button class="x" type="button" aria-label="{E(t['close'])}">✕</button>
  <button class="nv prev" type="button" aria-label="{E(t['prev'])}">{'›' if rtl else '‹'}</button>
