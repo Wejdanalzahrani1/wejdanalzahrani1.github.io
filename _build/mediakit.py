@@ -41,7 +41,7 @@ L = {
    stats=[('12,000+', 'متدرب في أكاديميتها'), ('160', 'دورة معتمدة'), ('3', 'العربية والإنجليزية والسويدية'), ('ESC 2026', 'نهائي هاكاثون الذكاء الاصطناعي')],
    lede='حين كانت طالبة في السنة الخامسة طب، لم تنتظر وجدان التخرّج لتبدأ. أطلقت مشروعاً صغيراً لخدمة زملائها، فكبر حتى صار أكاديمية بثلاثة فروع و12,000 متدرب. واليوم تحمل التجربة ذاتها إلى السويد: طبيبة في أحد أبرز مراكز القلب في السويد، وصوتاً سعودياً حاضراً في محافل الدبلوماسية والثقافة.',
    mission='الرسالة', numbers='بالأرقام',
-   journey_k='المسيرة المهنية والتعليم', langs='اللغات', langs_list=['العربية', 'English', 'Svenska · C1'],
+   journey_k='المسيرة المهنية والتعليم', langs='اللغات', langs_list=['العربية، الإنجليزية، السويدية (C1)'],
    init_k='أثر في المجتمع', init_h='مبادرات وحملات <em>صحية</em>',
    init_p='21 مبادرة وحملة توعوية نُفّذت بالشراكة مع وزارة الصحة وجهات حكومية وأهلية، من المراكز التجارية إلى دور الأيتام والمدن الرياضية.',
    speech_h='كلمة بالسويدية في اليوم الوطني 96',
@@ -69,7 +69,7 @@ L = {
    stats=[('12,000+', 'trainees at her academy'), ('160', 'accredited courses'), ('3', 'Arabic, English and Swedish'), ('ESC 2026', 'AI hackathon finalist')],
    lede='As a fifth-year medical student, Wejdan did not wait for graduation to begin. She launched a small project to help her classmates, and it grew into an academy with three branches and 12,000 trainees. Today she brings the same drive to Sweden: a physician at one of the country’s leading heart centres, and a Saudi voice present in diplomatic and cultural circles.',
    mission='Mission', numbers='By the numbers',
-   journey_k='Career & education', langs='Languages', langs_list=['العربية', 'English', 'Svenska · C1'],
+   journey_k='Career & education', langs='Languages', langs_list=['Arabic, English, Swedish (C1)'],
    init_k='Community impact', init_h='Health initiatives <em>and campaigns</em>',
    init_p='21 initiatives and awareness campaigns delivered with the Saudi Ministry of Health and public and private partners, from shopping malls to orphanages and sports cities.',
    speech_h='A Swedish address on National Day 96',
@@ -103,9 +103,24 @@ def ig(name, pos='center'):
     return f'<img src="{IMG}{name}.jpg" style="object-position:{pos}" alt="">'
 
 
-def head(kicker, h, n):
+def _grad_em(h, dark):
+    a, b = ((0xB9, 0xA2, 0xE6), (0xFF, 0xAB, 0x8A)) if dark else ((0x8A, 0x6F, 0xD0), (0xE0, 0x80, 0x5C))
+    def rep(m):
+        ws = m.group(1).split(' ')
+        n = max(len(ws) - 1, 1)
+        out = []
+        for i, w in enumerate(ws):
+            t_ = i / n
+            t_ = 1 - t_ if RTL else t_
+            c = '#%02x%02x%02x' % tuple(round(a[k] + (b[k] - a[k]) * t_) for k in range(3))
+            out.append(f'<span style="color:{c}">{w}</span>')
+        return '<em class="g">' + ' '.join(out) + '</em>'
+    return re.sub(r'<em>(.*?)</em>', rep, h)
+
+
+def head(kicker, h, n, dark=None):
     return (f'<header class="ph"><span class="kick">{E(kicker)}</span><span class="pn">{n:02d}</span></header>'
-            f'<h2>{h}</h2>')
+            f'<h2>{_grad_em(h, dark)}</h2>')
 
 
 def foot():
@@ -145,7 +160,7 @@ pages.append(f'''
 
 # 2 ABOUT + NUMBERS
 nums = ''.join(f'<div class="num"><b>{int(n):,}{p}</b><span>{E(l)}</span></div>' for n, p, l in t['nums'])
-facts = ''.join(f'<li><i class="fi">{FACT_ICON.get(ic, "")}</i><div><b>{E(h)}</b><span>{E(s)}</span>' + (''.join(f'<em class="lchip">{E(x)}</em>' for x in r[0]) if r else '') + '</div></li>' for ic, h, s, *r in t['about']['facts'])
+facts = ''.join(f'<li><i class="fi">{FACT_ICON.get(ic, "")}</i><div><b>{E(h)}</b><span>{E(s)}</span>' + (f'<span class="ltxt">{E(("، " if RTL else ", ").join(r[0]))}</span>' if r else '') + '</div></li>' for ic, h, s, *r in t['about']['facts'])
 pages.append(f'''
 <section class="page light">
   {head(t['about']['kicker'], t['about']['h'], 2)}
@@ -166,7 +181,7 @@ items = ''.join(
     for it in t['journey']['items'])
 pages.append(f'''
 <section class="page dark">
-  {head(L['journey_k'], t['journey']['h'], 3)}
+  {head(L['journey_k'], t['journey']['h'], 3, True)}
   <ol class="tl">{items}</ol>
   <div class="langs"><b>{E(L['langs'])}</b>{''.join(f'<span>{E(x)}</span>' for x in L['langs_list'])}</div>
   {foot()}
@@ -180,7 +195,7 @@ cards = (f'<div class="chipcard"><h4><span class="no">01</span>{E(h1)}</h4><ul c
        + f'<div class="chipcard wide"><h4><span class="no">03</span>{E(h3)}</h4><div class="chips">' + ''.join(f'<span>{E(x)}</span>' for x in pt) + '</div></div>')
 pages.append(f'''
 <section class="page plum">
-  {head(s['kicker'], s['h'], 4)}
+  {head(s['kicker'], s['h'], 4, True)}
   <p class="intro">{E(s['intro'])}</p>
   <div class="pills">{''.join(f'<span><b>{E(a)}</b>{E(b)}</span>' for a, b in s['pills'])}</div>
   <div class="feats">
@@ -207,9 +222,9 @@ pages.append(f'''
 FLAGS = {'🇸🇪': 'se', '🇦🇪': 'ae', '🇶🇦': 'qa'}
 def flagbg(f):
     if f in FLAGS:
-        return f' class="fl" style="--fl:url({IMG}flags/{FLAGS[f]}.svg)"'
+        return f' class="fl" style="--fl:url({IMG}flags/fill/{FLAGS[f]}.svg)"'
     if f == '🇸🇦 🇸🇪':
-        return f' class="fl fl2" style="--fl:url({IMG}flags/se.svg);--fl2:url({IMG}flags/sa.svg)"'
+        return f' class="fl fl2" style="--fl:url({IMG}flags/fill/se.svg);--fl2:url({IMG}flags/fill/sa.svg)"'
     return ''
 
 dp = t['diplomacy']
@@ -218,7 +233,7 @@ dcards = ''.join(
     for c in dp['cards'][1:] if c['img'] != 'qatar-national-day-2025')
 pages.append(f'''
 <section class="page plum">
-  {head(dp['kicker'], dp['h'], 6)}
+  {head(dp['kicker'], dp['h'], 6, True)}
   <p class="intro">{E(dp['intro'])}</p>
   <div class="dip">
     <article class="speech">{ig('speech-national-day-96-poster', '50% 30%')}
@@ -233,7 +248,7 @@ pages.append(f'''
 
 # 7 HONORS
 def hcard(x):
-    media = ig(x['img'], '50% 25%') if x.get('img') else (f'<div class="ico ico-flag" style="--fl:url({IMG}flags/{FLAGS[x["ico"]]}.svg)"></div>' if x['ico'] in FLAGS else f'<div class="ico">{x["ico"]}</div>')
+    media = ig(x['img'], '50% 25%') if x.get('img') else (f'<div class="ico ico-flag" style="--fl:url({IMG}flags/fill/{FLAGS[x["ico"]]}.svg)"></div>' if x['ico'] in FLAGS else f'<div class="ico">{x["ico"]}</div>')
     link = f'<a class="lnk" href="{x["link"][0]}">{E(x["link"][1])} {ARROW}</a>' if x.get('link') else ''
     return f'<article class="hc">{media}<div><time>{E(x["when"])}</time><h4>{E(x["h"])}</h4><p>{E(x["p"])}</p>{link}</div></article>'
 pages.append(f'''
@@ -270,7 +285,7 @@ gal = list(zip(['sahlgrenska-portrait', 'sahlgrenska-monitor', 'sahlgrenska-echo
                ['50% 20%', '50% 30%', '50% 30%', '50% 40%', '50% 30%', '100% 50%', '50% 25%', '50% 30%'], L['gal']))
 pages.append(f'''
 <section class="page dark">
-  {head(L['gal_k'], L['gal_h'], 9)}
+  {head(L['gal_k'], L['gal_h'], 9, True)}
   <div class="gal">{''.join(f'<figure class="{c}">{ig(n, p)}<figcaption>{E(cap)}</figcaption></figure>' for n, c, p, cap in gal)}</div>
   <p class="credit">{E(L['credit'])}</p>
   {foot()}
@@ -280,7 +295,7 @@ pages.append(f'''
 pages.append(f'''
 <section class="page cover end">
   <div class="cv-glow"></div>
-  {head(L['end_k'], L['end_h'], 10)}
+  {head(L['end_k'], L['end_h'], 10, True)}
   <div class="offers">{''.join(f'<div><i class="fi">{OFFER_IC[i]}</i><b>{E(b)}</b><p>{E(c)}</p></div>' for i, (a, b, c) in enumerate(L['offers']))}</div>
   <div class="contact">
     <div class="qr">{qr_svg('https://' + SITE + ('/' if RTL else '/en/'))}<small>{E(L['scan'])}</small></div>
