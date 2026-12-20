@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_build/
 
-Sitemap: https://wejdanalzahrani1.github.io/sitemap.xml
+Sitemap: https://drwejdanalzahrani.com/sitemap.xml
