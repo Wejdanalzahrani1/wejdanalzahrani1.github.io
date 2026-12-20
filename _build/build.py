@@ -218,6 +218,10 @@ def page(lang):
    {img('sehhati-sah-poster-2016', s['feat']['alt'], 1130, 1600)}
    <div><span class="tag">{E(s['feat']['tag'])}</span><h3>{E(s['feat']['h'])}</h3><p>{E(s['feat']['p'])}</p><p style="margin:0">{E(s['feat']['p2'])}</p></div>
   </div>
+  <div class="feature feature-vid rv">
+   <video controls preload="none" playsinline poster="/assets/img/sma-sign-language-jazan.jpg" width="848" height="480" aria-label="{E(s['feat2']['label'])}"><source src="/assets/video/sma-sign-language-jazan.mp4" type="video/mp4"></video>
+   <div><span class="tag">{E(s['feat2']['tag'])}</span><h3>{E(s['feat2']['h'])}</h3><p>{E(s['feat2']['p'])}</p><p style="margin:0">{E(s['feat2']['p2'])}</p></div>
+  </div>
   <div class="cols3">''')
     for ic, title, items in s['cards']:
         a(f'<div class="card rv"><h3><i aria-hidden="true">{ic}</i>{E(title)}</h3><div class="chips">' + ''.join(f'<span>{E(x)}</span>' for x in items) + '</div></div>')
@@ -341,7 +345,7 @@ def page(lang):
     # relative links so the site works on any host or sub-path (canonical/og stay absolute)
     import re
     pre = '' if rtl else '../'
-    out = re.sub(r'(\s(?:href|src|srcset|data-full))="/(?!/)', lambda m: f'{m.group(1)}="{pre}', out)
+    out = re.sub(r'(\s(?:href|src|srcset|data-full|poster))="/(?!/)', lambda m: f'{m.group(1)}="{pre}', out)
     out = out.replace('href=""', 'href="./"')
     return out
 

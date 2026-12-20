@@ -99,6 +99,10 @@ T['ar'] = {
             'alt': 'الملصق الرسمي لمهرجان صحتي صح، جدة، نوفمبر 2016',
             'p': 'في الصيرفي ميغا مول بجدة، بالتعاون مع مديرية الشؤون الصحية بمحافظة جدة وبرعاية صاحب السمو الملكي الأمير فهد بن مقرن آل سعود.',
             'p2': 'شمل فحوصات وتوعية في 15 محوراً صحياً وتطعيم الإنفلونزا الموسمية، وكُرّمت د. وجدان بدرع شكر وتقدير على جهودها فيه.'},
+   'feat2': {'tag': 'جازان', 'h': 'دورة لغة الإشارة في القطاع الصحي',
+            'p': 'قدّمت الأكاديمية الطبية السعودية دورة لغة الإشارة في القطاع الصحي لأول مرة في جازان، بحضور 150 مشاركاً.',
+            'p2': 'ونظراً للإقبال الكبير فُتح يوم ثانٍ للدورة.',
+            'label': 'فيديو: دورة لغة الإشارة في القطاع الصحي، جازان'},
    'cards': [
      ('📍', 'الفروع', ['جدة', 'الرياض', 'جازان', 'التدريب عن بُعد']),
      ('🩺', 'الأقسام', ['الطب البشري', 'طب الأسنان', 'الصيدلة', 'التمريض', 'العلاج الطبيعي', 'طب الطوارئ', 'المختبرات', 'التغذية العلاجية', 'التخدير', 'السنة التحضيرية']),
@@ -302,6 +306,10 @@ T['en'] = {
             'alt': 'Official poster of the Sehhati Sah festival, Jeddah, November 2016',
             'p': 'Held at Al Serafi Mega Mall in Jeddah with the Directorate of Health Affairs in Jeddah, under the patronage of HRH Prince Fahd bin Muqrin Al Saud.',
             'p2': 'Screenings and awareness across 15 health themes plus seasonal flu vaccination. Dr. Wejdan received a shield of appreciation for her work on it.'},
+   'feat2': {'tag': 'Jazan', 'h': 'Sign Language in Healthcare course',
+            'p': 'Saudi Medical Academy ran the first Sign Language in Healthcare course in Jazan, attended by 150 participants.',
+            'p2': 'Demand was so high that a second day was added.',
+            'label': 'Video: Sign Language in Healthcare course, Jazan (in Arabic)'},
    'cards': [
      ('📍', 'Branches', ['Jeddah', 'Riyadh', 'Jazan', 'Online learning']),
      ('🩺', 'Departments', ['Medicine', 'Dentistry', 'Pharmacy', 'Nursing', 'Physiotherapy', 'Emergency medicine', 'Laboratories', 'Clinical nutrition', 'Anesthesia', 'Preparatory year']),
