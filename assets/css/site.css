@@ -104,7 +104,7 @@ html[lang=en] .hero h1{letter-spacing:-.025em}
 .br-land .c-sa{fill:rgba(255,171,138,.24);stroke:#FFAB8A;stroke-width:1.4}
 .br-land .c-se{fill:rgba(185,162,230,.26);stroke:#B9A2E6;stroke-width:1.4}
 #brMap.hl-sa .c-sa{fill:rgba(255,171,138,.5)}#brMap.hl-se .c-se{fill:rgba(185,162,230,.52)}
-.br-cn{font-family:var(--head);font-size:17px;fill:rgba(246,238,244,.55);letter-spacing:.02em;pointer-events:none}
+.br-cn{font-family:var(--body);font-size:14px;font-weight:500;fill:rgba(246,238,244,.62);pointer-events:none}
 .br-route{fill:none;stroke:rgba(246,238,244,.22);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round}
 .br-trail{fill:none;stroke:url(#arcG);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,171,138,.55))}
 .br-city circle{fill:#FFAB8A}.br-g circle{fill:#B9A2E6}
@@ -116,7 +116,7 @@ html[lang=en] .hero h1{letter-spacing:-.025em}
 #brMap{direction:ltr}#plane{transition:opacity .6s}.landed #plane{opacity:0}
 #plane path{fill:var(--cream)}#plane .pl-glow{fill:rgba(255,171,138,.22)}
 .br-info{display:flex;flex-direction:column;gap:18px}
-.br-mid{margin:0;color:var(--lav,#B9A2E6);font-size:14px;letter-spacing:.12em}
+.br-mid{margin:0;color:var(--lav,#B9A2E6);font-size:16px;font-weight:500}html[lang=en] .br-mid{font-size:14px;letter-spacing:.12em}
 .br-rows{list-style:none;margin:0;padding:0;position:relative}
 .br-row{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;transition:background .3s}
 .br-row:hover{background:rgba(246,238,244,.05)}
@@ -359,3 +359,5 @@ footer .wrap{flex-wrap:wrap;gap:14px;align-items:center}
 @keyframes bi-beat{0%{stroke-dashoffset:30}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-30}}
 .badge b{font-size:14.5px;letter-spacing:.01em}
 .badge small{font-size:12.5px}
+html[lang=ar] .eyebrow,html[lang=ar] .kicker,html[lang=ar] .hero h1,html[lang=ar] .badge b{letter-spacing:normal}
+html[lang=ar] .br-cn{direction:rtl}
