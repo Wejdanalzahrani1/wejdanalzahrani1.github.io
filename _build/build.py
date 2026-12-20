@@ -33,7 +33,7 @@ def jsonld(t, lang):
       "name": t['name'], "alternateName": PEOPLE['alternate'],
       "honorificPrefix": t['dr'], "givenName": t['given'], "familyName": t['family'],
       "jobTitle": t['jobtitle'], "description": t['desc'],
-      "url": SITE + "/", "image": SITE + "/assets/img/hero-national-day-95.jpg",
+      "url": SITE + "/", "image": SITE + "/assets/img/sahlgrenska-portrait.jpg",
       "email": "mailto:" + PEOPLE['email'],
       "nationality": {"@type": "Country", "name": "Saudi Arabia"},
       "homeLocation": {"@type": "Place", "name": "Gothenburg, Sweden"},
@@ -95,7 +95,7 @@ def page(lang):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/Alexandria-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/hero-national-day-95.webp" type="image/webp">
+<link rel="preload" as="image" href="/assets/img/hero-sahlgrenska.webp" type="image/webp">
 <link rel="stylesheet" href="/assets/css/site.css?v={PEOPLE['v']}">
 <script type="application/ld+json">
 {jsonld(t, lang)}
@@ -137,7 +137,7 @@ def page(lang):
   </div>
   <div class="portrait rv">
    <div class="orbit" aria-hidden="true"></div>
-   <div class="arch">{img('hero-national-day-95', h['img_alt'], 1200, 1600, eager=True)}</div>
+   <div class="arch">{img('hero-sahlgrenska', h['img_alt'], 600, 800, eager=True)}</div>
    <div class="badge b1"><i aria-hidden="true">🫀</i><div><b>{E(h['b1'][0])}</b><small>{E(h['b1'][1])}</small></div></div>
    <div class="badge b2"><i aria-hidden="true">🏆</i><div><b>{E(h['b2'][0])}</b><small>{E(h['b2'][1])}</small></div></div>
   </div>
