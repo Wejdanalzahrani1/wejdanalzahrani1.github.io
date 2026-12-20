@@ -11,12 +11,12 @@ body{font-family:var(--body);font-size:10.4pt;line-height:1.75;color:var(--ink);
 .dark,.cover{background:var(--ink);color:var(--cream)}
 h1,h2,h3,h4,b,.kick,.tag,time{font-family:var(--head)}
 em{font-style:normal;background:linear-gradient(90deg,var(--lav),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent}
-.light em{background:linear-gradient(90deg,#8a6fd0,#e0805c);-webkit-background-clip:text;background-clip:text}
+.light em{background:linear-gradient(90deg,#4A3550,#e0805c);-webkit-background-clip:text;background-clip:text}
 img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* page head/foot */
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6mm}
-.kick{font-size:8.5pt;letter-spacing:.06em;color:#8a6fd0;display:flex;align-items:center;gap:8px;font-weight:600}
+.kick{font-size:8.5pt;letter-spacing:.06em;color:#4A3550;display:flex;align-items:center;gap:8px;font-weight:600}
 .kick::before{content:"";width:22px;height:2px;background:currentColor;display:inline-block}
 .plum .kick,.dark .kick,.cover .kick{color:var(--lav)}
 .pn{font-family:var(--head);font-weight:700;font-size:9pt;color:var(--muted-d);opacity:.6}
@@ -66,7 +66,7 @@ blockquote{margin:5mm 0 0;background:var(--ink);color:var(--cream);border-radius
 blockquote span{display:block;font-size:8pt;color:var(--peach);margin-bottom:1mm}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
 .num{background:#fff;border:1px solid var(--line-d);border-radius:14px;padding:4mm}
-.num b{display:block;font-size:22pt;line-height:1.2;background:linear-gradient(90deg,#8a6fd0,#e0805c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num b{display:block;font-size:22pt;line-height:1.2;background:linear-gradient(90deg,#4A3550,#e0805c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num span{font-size:8.3pt;color:var(--muted-d);line-height:1.5;display:block}
 
 /* JOURNEY */
@@ -75,7 +75,7 @@ blockquote span{display:block;font-size:8pt;color:var(--peach);margin-bottom:1mm
 .tl li{position:relative;display:grid;grid-template-columns:30mm 1fr;gap:5mm;padding:2.6mm 0;border-bottom:1px dashed var(--line-d)}
 .tl li::before{content:"";position:absolute;right:-6mm;top:4.4mm;width:9px;height:9px;border-radius:50%;background:var(--cream);border:2px solid var(--plum);transform:translateX(-1px)}
 .tl li.next::before{background:var(--peach);border-color:var(--peach)}
-.tl time{font-size:9pt;color:#8a6fd0;font-weight:700;padding-top:1px}
+.tl time{font-size:9pt;color:#4A3550;font-weight:700;padding-top:1px}
 .tl b{font-size:10.5pt;display:block;line-height:1.5}
 .tl p{font-size:8.8pt;color:var(--muted-d);line-height:1.6}
 .langs{margin-top:6mm;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -225,7 +225,7 @@ html[dir=ltr] .courses li{font-size:6.8pt}
 .prose .lead{border-inline-start:2px solid var(--peach);padding-inline-start:4mm;font-size:10.6pt;color:var(--ink);margin:2mm 0 3mm}
 .pts{border-top:1px solid var(--line-d)}
 .pts div{display:grid;grid-template-columns:16mm 1fr;gap:3mm;padding:2mm 0;border-bottom:1px solid var(--line-d)}
-.pts dt{font-family:var(--head);font-weight:600;font-size:8.6pt;color:#8a6fd0}
+.pts dt{font-family:var(--head);font-weight:600;font-size:8.6pt;color:#4A3550}
 .pts dd{font-size:8.8pt;color:#3d3142;line-height:1.65}
 blockquote{padding:6mm 7mm 5mm;font-size:12pt}
 blockquote .q{position:absolute;top:-4mm;inset-inline-start:6mm;font-style:normal;font-family:Georgia,serif;font-size:34pt;line-height:1;color:var(--peach)}
@@ -304,3 +304,5 @@ html[dir=ltr] .inits li{padding-top:.8mm;padding-bottom:.8mm}
 .facts .ltxt{display:block;margin-top:.8mm;font-size:8pt;color:var(--ink);font-weight:500}
 h2 em.g{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;padding:0}
 .dc>div.fl::before,.dc>div.fl2::after,.hc .ico-flag::before{background-size:100% 100%!important}
+.plum .kick,.dark .kick,.cover .kick,.dark .tl time,.eyebrow,.socs svg{color:#D8C3DE}
+.socs svg{fill:#D8C3DE}
