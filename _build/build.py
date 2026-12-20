@@ -44,6 +44,8 @@ def jsonld(t, lang):
       "knowsAbout": PEOPLE['knows'],
       "award": t['awards_ld'],
       "sameAs": PEOPLE['same_as'],
+      "subjectOf": [{"@type": "NewsArticle", "headline": pr['title'], "url": pr['url'], "inLanguage": pr['lang'],
+                     "publisher": {"@type": "Organization", "name": pr['outlet']}} for pr in t['press']],
     }
     graph = [person,
       {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": t['name'],
@@ -270,6 +272,12 @@ def page(lang):
   <div class="media-grid">''')
     for v in t['videos']:
         a(f'''<div class="yt rv" data-id="{v['id']}" data-title="{E(v['title'])}"><button type="button" aria-label="{E(md['play'])}: {E(v['title'])}"><span class="play">{ICON['play']}</span><b>{E(v['title'])}</b><small>{E(v['sub'])}</small></button></div>''')
+    a('</div>')
+    a(f'<h3 class="sub-h rv">{E(t["press_h"])}</h3><div class="pubs">')
+    for pr in t['press']:
+        a(f'<article class="pub rv"><span class="yr">📰</span><div><h3 lang="{pr["lang"]}" style="direction:{"rtl" if pr["lang"]=="ar" else "ltr"};text-align:start">'
+          f'<a href="{E(pr["url"])}" target="_blank" rel="noopener" style="color:inherit">{E(pr["title"])}</a></h3>'
+          f'<p style="direction:inherit;text-align:start">{E(pr["outlet"])} · {E(pr["by"])} · {E(pr["when"])}</p></div></article>')
     a(f'</div><h3 class="sub-h rv">{E(md["pubs_h"])}</h3><div class="pubs">')
     for yr, title, ref, link in PEOPLE['pubs']:
         lk = f' · <a href="{link}" target="_blank" rel="noopener">DOI</a>' if link else ''

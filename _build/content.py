@@ -193,6 +193,16 @@ T['ar'] = {
       'p': 'أتقنت اللغة السويدية حتى مستوى C1 لتمارس الطب وتتحدث في المناسبات الرسمية بلغة البلد.'},
    ],
  },
+ 'press_h': 'كُتب عنها',
+ 'press': [
+  {'outlet': 'مستشفى سالغرينسكا الجامعي (Sahlgrenska)', 'when': 'ديسمبر 2026', 'by': 'بالإنجليزية',
+    'title': "Sahlgrenska University Hospital’s cardiac care attracts international physicians", 'url': 'https://www.sahlgrenska.se/en/news/newsroom/sahlgrenska-university-hospitals-cardiac-care-attracts-international-physicians/', 'lang': 'en'},
+  {'outlet': 'Sahlgrenskaliv', 'when': 'ديسمبر 2026', 'by': 'بالسويدية',
+    'title': 'Sahlgrenska Universitetssjukhusets hjärtsjukvård lockar internationella läkare', 'url': 'https://sahlgrenskaliv.se/sahlgrenska-universitetssjukhusets-hjartsjukvard-lockar-internationella-lakare/', 'lang': 'sv'},
+   {'outlet': 'صحيفة شبكة الإعلام السعودي', 'when': 'نوفمبر 2026', 'by': 'بقلم د. وفاء أبو هادي',
+    'title': 'من تأسيس أكاديمية طبية إلى نهائي قمة القلب الأوروبية.. وجدان الزهراني طبيبة سعودية تبني جسور المعرفة بين المملكة والسويد',
+    'url': 'https://a3lam-ksa.net/%D9%85%D9%86-%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84/', 'lang': 'ar'},
+ ],
  'videos': [
    {'id': 'd7KlGL2ct-4', 'title': 'لقاء قناة الإخبارية · «ستوديو الإخبارية»', 'sub': 'عن تدشين مشروع «البوابة الطبية العالمية» · 2016',
     'desc': 'لقاء د. وجدان الزهراني على قناة الإخبارية عن تدشين مشروعها الطبي التعليمي.'},
@@ -380,6 +390,16 @@ T['en'] = {
       'p': 'Reached C1 Swedish to practise medicine and speak at official occasions in the language of the country.'},
    ],
  },
+ 'press_h': 'In the press',
+ 'press': [
+  {'outlet': 'Sahlgrenska University Hospital · Newsroom', 'when': 'December 2026', 'by': 'In English',
+    'title': "Sahlgrenska University Hospital’s cardiac care attracts international physicians", 'url': 'https://www.sahlgrenska.se/en/news/newsroom/sahlgrenska-university-hospitals-cardiac-care-attracts-international-physicians/', 'lang': 'en'},
+  {'outlet': 'Sahlgrenskaliv', 'when': 'December 2026', 'by': 'In Swedish',
+    'title': 'Sahlgrenska Universitetssjukhusets hjärtsjukvård lockar internationella läkare', 'url': 'https://sahlgrenskaliv.se/sahlgrenska-universitetssjukhusets-hjartsjukvard-lockar-internationella-lakare/', 'lang': 'sv'},
+   {'outlet': 'Saudi Media Network (صحيفة شبكة الإعلام السعودي)', 'when': 'November 2026', 'by': 'By Dr. Wafaa Abu Hadi · in Arabic',
+    'title': 'From founding a medical academy to the final of the European heart summit: Wejdan Alzahrani, a Saudi doctor building bridges of knowledge between the Kingdom and Sweden',
+    'url': 'https://a3lam-ksa.net/%D9%85%D9%86-%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%B7%D8%A8%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D9%82%D9%85%D8%A9-%D8%A7%D9%84/', 'lang': 'ar'},
+ ],
  'videos': [
    {'id': 'd7KlGL2ct-4', 'title': 'Al Ekhbariya TV · "Studio Al Ekhbariya"', 'sub': 'On launching "Global Medical Gateway" · 2016 · Arabic',
     'desc': 'Dr. Wejdan Alzahrani on Al Ekhbariya about launching her medical education project.'},
