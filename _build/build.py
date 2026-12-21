@@ -387,6 +387,23 @@ def page(lang):
         a(f'<article class="pub rv"><span class="yr">{yr}</span><div><h3 lang="en">{E(title)}</h3><p lang="en">{E(ref)}{lk}</p></div></article>')
     a('</div></div></section>')
 
+    # WRITING
+    w = t['writing']
+    a(f'''
+<section class="sec sec-light" id="writing" aria-labelledby="wr-h">
+ <div class="wrap">
+  <p class="kicker rv">{E(w['kicker'])}</p>
+  <h2 id="wr-h" class="rv">{w['h']}</h2>
+  <p class="intro rv">{E(w['intro'])}</p>
+  <div class="wr-list">''')
+    for it in w['items']:
+        tags = ''.join(f'<span>{E(x)}</span>' for x in it['tags'])
+        a(f'''<article class="wr rv"><p class="wr-meta">{E(it['meta'])}</p>
+<h3><a href="{E(it['url'])}" target="_blank" rel="noopener">{E(it['title'])}</a></h3>
+<blockquote>{E(it['quote'])}</blockquote>
+<div class="wr-foot"><div class="wr-tags">{tags}</div><a class="wr-cta" href="{E(it['url'])}" target="_blank" rel="noopener">{E(w['read'])} <span aria-hidden="true">{'←' if rtl else '→'}</span></a></div></article>''')
+    a(f'<p class="wr-soon rv">{E(w["soon"])}</p></div></div></section>')
+
     # GALLERY
     g = t['gallery']
     a(f'''

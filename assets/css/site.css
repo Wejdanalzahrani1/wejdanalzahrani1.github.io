@@ -471,3 +471,23 @@ html[lang=en] .lang-q b{font:700 12px/17px var(--body);letter-spacing:normal}
 .so svg{fill:var(--cream)}
 .so:hover svg,.so:focus-visible svg{fill:var(--peach)}
 .dcard img[src*="qatar-national-day-2026"]{object-position:50% 14%}
+
+.wr-list{margin-top:44px;display:grid;gap:18px}
+.wr{position:relative;padding:30px 30px 26px;border-radius:24px;background:#fff;border:1px solid rgba(74,53,80,.12);box-shadow:0 18px 40px -28px rgba(34,26,38,.45)}
+.wr::before{content:"";position:absolute;inset-inline-start:0;top:28px;bottom:28px;width:4px;border-radius:4px;background:linear-gradient(var(--lav),var(--peach))}
+.wr-meta{margin:0 0 10px;font-size:14px;color:var(--muted-d)}
+.wr h3{font-size:clamp(19px,2vw,23px);line-height:1.6;font-weight:700;margin:0}
+.wr h3 a{color:var(--ink);text-decoration:none}
+.wr h3 a:hover{color:var(--plum)}
+.wr blockquote{margin:18px 0 0;padding:0;font-family:var(--head);font-size:clamp(17px,1.6vw,20px);color:var(--plum);line-height:1.7}
+.wr blockquote::before{content:"“";color:var(--peach);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-inline-end:6px}
+html[lang=ar] .wr blockquote::before{content:"”"}
+.wr-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.wr-tags{display:flex;flex-wrap:wrap;gap:8px}
+.wr-tags span{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--cream);color:var(--plum);border:1px solid rgba(74,53,80,.15)}
+.wr-cta{font-family:var(--head);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--lav)}
+.wr-cta:hover{background:#c9b6ee}
+.wr-cta:focus-visible,.wr h3 a:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.wr-soon{margin:6px 0 0;font-size:14px;color:var(--muted-d);text-align:center}
+@media (max-width:600px){.wr{padding:24px 22px 22px}}
+.nav a{white-space:nowrap}
