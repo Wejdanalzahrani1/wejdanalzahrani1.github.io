@@ -213,6 +213,9 @@ T['ar'] = {
  },
  'press_h': 'كُتب عنها',
  'press': [
+  {'outlet': 'صحيفة شبكة الإعلام السعودي', 'when': '21 ديسمبر 2026', 'by': 'بقلم د. وجدان الزهراني',
+    'title': 'الاستثمار في المستقبل: كيف يسهم التخصص الدولي للأطباء السعوديين في دعم تحول القطاع الصحي في المملكة العربية السعودية',
+    'url': 'https://a3lam-ksa.net/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D9%83%D9%8A%D9%81-%D9%8A%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5/', 'lang': 'ar'},
   {'outlet': 'مستشفى سالغرينسكا الجامعي (Sahlgrenska)', 'when': 'ديسمبر 2026', 'by': 'بالإنجليزية',
     'title': "Sahlgrenska University Hospital’s cardiac care attracts international physicians", 'url': 'https://www.sahlgrenska.se/en/news/newsroom/sahlgrenska-university-hospitals-cardiac-care-attracts-international-physicians/', 'lang': 'en'},
   {'outlet': 'Sahlgrenskaliv', 'when': 'ديسمبر 2026', 'by': 'بالسويدية',
@@ -435,6 +438,9 @@ T['en'] = {
  },
  'press_h': 'In the press',
  'press': [
+  {'outlet': 'Saudi Media Network (صحيفة شبكة الإعلام السعودي)', 'when': '21 December 2026', 'by': 'By Dr. Wejdan Alzahrani · in Arabic',
+    'title': 'Investing in the future: how international specialty training for Saudi physicians supports the transformation of healthcare in Saudi Arabia',
+    'url': 'https://a3lam-ksa.net/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D9%83%D9%8A%D9%81-%D9%8A%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5/', 'lang': 'ar'},
   {'outlet': 'Sahlgrenska University Hospital · Newsroom', 'when': 'December 2026', 'by': 'In English',
     'title': "Sahlgrenska University Hospital’s cardiac care attracts international physicians", 'url': 'https://www.sahlgrenska.se/en/news/newsroom/sahlgrenska-university-hospitals-cardiac-care-attracts-international-physicians/', 'lang': 'en'},
   {'outlet': 'Sahlgrenskaliv', 'when': 'December 2026', 'by': 'In Swedish',
