@@ -342,13 +342,13 @@ def page(lang):
   <p class="intro rv">{dp['intro']}</p>
   <div class="feature feature-vid feature-vert rv">
    <video controls preload="none" playsinline data-poster="/assets/img/speech-national-day-96-poster.webp" width="720" height="1280" aria-label="{E(dp['speech']['label'])}"><source src="/assets/video/speech-swedish-national-day-96.mp4" type="video/mp4"></video>
-   <div class="sp-glow"><span class="tag">{E(dp['speech']['tag'])}</span><h3>{E(dp['speech']['h'])}</h3><p>{E(dp['speech']['p'])}</p></div>
+   <div class="sp-glow"><span class="tag">{E(dp['speech']['tag'])}</span><h3>{E(dp['speech']['h'])}</h3><p>{E(dp['speech']['p'])}</p>{f'<p class="dl"><a href="{dp["speech"]["src"][0]}" target="_blank" rel="noopener">{E(dp["speech"]["src"][1])}</a></p>' if dp['speech'].get('src') else ''}</div>
   </div>
   <div class="dip">''')
     for c in dp['cards']:
         a(f'''<article class="dcard rv{' wide' if c.get('wide') else ''}"><figure>{img(c['img'], c['alt'], *c['wh'])}</figure>
 <div class="body{(' fl ' + FLAG_BG.get(c['flags'], '')) if c.get('flags') else ''}"><time>{E(c['when'])}</time><h3>{E(c['h'])}</h3><p>{E(c['p'])}</p></div></article>''')
-    a('</div><div class="dip-list">' + ''.join(f'<div class="rv"><b>{E(x)}</b>{E(y)}</div>' for x, y in dp['more']) + '</div></div></section>')
+    a('</div><div class="dip-list">' + ''.join(f'<div class="rv"><b>{E(m[0])}</b>{E(m[1])}' + (f' <a class="dl" href="{m[2][0]}" target="_blank" rel="noopener">{E(m[2][1])}</a>' if len(m) > 2 else '') + '</div>' for m in dp['more']) + '</div></div></section>')
 
     # HONORS
     hn = t['honors']

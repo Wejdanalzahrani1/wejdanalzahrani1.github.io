@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '35',
+  'v': '36',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -159,7 +159,7 @@ T['ar'] = {
  'diplomacy': {
    'kicker': 'الدبلوماسية والتبادل الثقافي', 'h': 'حضور يمثّل <em>الطبيبة السعودية</em> في أوروبا',
    'intro': 'تؤمن د. وجدان أن الطبيبة السعودية قادرة أن تمثّل بلدها بالعلم والمبادرة في أي مكان في العالم، ولها حضور فاعل في الأوساط الدبلوماسية الخليجية في السويد.',
-   'speech': {'tag': 'سبتمبر 2026 · ستوكهولم', 'h': 'كلمتها كاملة باللغة السويدية',
+   'speech': {'tag': 'سبتمبر 2026 · ستوكهولم', 'src': ('https://x.com/KSAembassySWE/status/2103796053782786271', 'الفيديو على حساب سفارة المملكة في السويد'), 'h': 'كلمتها كاملة باللغة السويدية',
               'p': 'الكلمة التي ألقتها د. وجدان باللغة السويدية في احتفال سفارة المملكة العربية السعودية باليوم الوطني السعودي 96 في ستوكهولم.',
               'label': 'فيديو: كلمة د. وجدان الزهراني باللغة السويدية في اليوم الوطني السعودي 96، ستوكهولم'},
    'cards': [
@@ -186,7 +186,7 @@ T['ar'] = {
       'alt': 'د. وجدان الزهراني في احتفال اليوم الوطني السعودي 95، سفارة المملكة في ستوكهولم، سبتمبر 2025'},
    ],
    'more': [
-     ('مقترح تعاون مع سالغرينسكا · نوفمبر 2026', 'شاركت في لقاء المبتعثين مع سعادة السفيرة أسيل الشهيل والملحق الثقافي د. خالد الغامدي، واقترحت تعاوناً بين الملحقية ومستشفى سالغرينسكا.'),
+     ('مقترح تعاون مع سالغرينسكا · نوفمبر 2026', 'شاركت في لقاء المبتعثين مع سعادة السفيرة أسيل الشهيل والملحق الثقافي د. خالد الغامدي، واقترحت تعاوناً بين الملحقية ومستشفى سالغرينسكا.', ('https://x.com/KSAembassySWE/status/2123759091789033651', 'خبر السفارة على X')),
      ('الإعلام والجسور الثقافية · يناير 2026', 'استضافتها سعادة سفيرة دولة قطر ضمن لقاء للإعلاميين وصنّاع المحتوى حول دور الإعلام في بناء الجسور الثقافية.'),
      ('معرض الكتاب العربي · ديسمبر 2025', 'شاركت في التغطية الإعلامية لمعرض الكتاب العربي في مسجد غوتنبرغ الكبير.'),
      ('دعوات رسمية', 'تتلقى دعوات من سفارات الخليج في السويد لاحتفالاتها الوطنية: السعودية وقطر والإمارات والكويت. وعضوة سابقة في الاتحاد العالمي لأصدقاء الأمم المتحدة (WFUNF).'),
@@ -390,7 +390,7 @@ T['en'] = {
  'diplomacy': {
    'kicker': 'Diplomacy & cultural exchange', 'h': 'Representing <em>Saudi women in medicine</em> across Europe',
    'intro': 'Dr. Wejdan believes a Saudi woman physician can represent her country through science and initiative anywhere in the world. She is an active presence in Gulf diplomatic circles in Sweden.',
-   'speech': {'tag': 'Sep 2026 · Stockholm', 'h': 'Her full address in Swedish',
+   'speech': {'tag': 'Sep 2026 · Stockholm', 'src': ('https://x.com/KSAembassySWE/status/2103796053782786271', 'Video on the Saudi Embassy in Sweden’s account'), 'h': 'Her full address in Swedish',
               'p': 'The address Dr. Wejdan delivered in Swedish at the Royal Embassy of Saudi Arabia’s 96th Saudi National Day reception in Stockholm.',
               'label': 'Video: Dr. Wejdan Alzahrani’s address in Swedish at the 96th Saudi National Day, Stockholm'},
    'cards': [
@@ -417,7 +417,7 @@ T['en'] = {
       'alt': 'Dr. Wejdan Alzahrani at the Saudi National Day 95 celebration, Royal Embassy of Saudi Arabia, Stockholm, September 2025'},
    ],
    'more': [
-     ('Proposed collaboration with Sahlgrenska · Nov 2026', 'At a meeting with Ambassador Aseel Al-Shuhail and Cultural Attaché Dr. Khalid Al-Ghamdi, she proposed cooperation between the Saudi Cultural Bureau and Sahlgrenska.'),
+     ('Proposed collaboration with Sahlgrenska · Nov 2026', 'At a meeting with Ambassador Aseel Al-Shuhail and Cultural Attaché Dr. Khalid Al-Ghamdi, she proposed cooperation between the Saudi Cultural Bureau and Sahlgrenska.', ('https://x.com/KSAembassySWE/status/2123759091789033651', 'Embassy post on X')),
      ('Media and cultural bridges · Jan 2026', 'Hosted by the Ambassador of Qatar at a gathering of journalists and content creators on the role of media in building cultural bridges.'),
      ('Arabic Book Fair · Dec 2025', 'Covered the Arabic Book Fair at the Great Mosque of Gothenburg.'),
      ('Official invitations', 'Regularly invited to the national day receptions of Gulf embassies in Sweden: Saudi Arabia, Qatar, the UAE and Kuwait. Former member of the World Federation of United Nations Friends (WFUNF).'),
