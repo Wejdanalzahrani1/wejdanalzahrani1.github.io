@@ -197,7 +197,7 @@ T['ar'] = {
    'items': [
      {'img': 'honor-prince-fahd-2016', 'wh': (1600, 1067), 'when': 'نوفمبر 2016 · جدة', 'h': 'تكريم من صاحب السمو الملكي الأمير فهد بن مقرن آل سعود',
       'p': 'درع شكر وتقدير من إدارة التوعية الصحية بجدة على جهودها في حملة «صحتي صح».', 'alt': 'صاحب السمو الملكي الأمير فهد بن مقرن آل سعود يكرّم د. وجدان الزهراني'},
-     {'img': 'esc-summit-basel', 'wh': (1600, 1066), 'when': '12–13 نوفمبر 2026 · Basel', 'h': 'النهائي في هاكاثون القمة للذكاء الاصطناعي 2026 لجمعية القلب الأوروبية',
+     {'img': 'esc-summit-basel', 'link': ('https://x.com/escardio/status/2121308171000012900', 'منشور الجمعية الأوروبية لأمراض القلب على X'), 'wh': (1600, 1066), 'when': '12–13 نوفمبر 2026 · Basel', 'h': 'النهائي في هاكاثون القمة للذكاء الاصطناعي 2026 لجمعية القلب الأوروبية',
       'p': 'ضمن خمس فرق نهائية في قمة الجمعية الأوروبية لأمراض القلب للصحة الرقمية والذكاء الاصطناعي، بمشروع Virtual Heart Team.', 'alt': 'د. وجدان الزهراني في قمة ESC Digital & AI Summit 2026 في Basel'},
      {'img': 'plus-diploma-2026', 'wh': (1200, 1600), 'alt': 'د. وجدان الزهراني تتسلّم دبلوم برنامج PLUS', 'when': 'ديسمبر 2026 · غوتنبرغ', 'h': 'دبلوم برنامج PLUS للأطباء المدرَّبين دولياً',
       'p': 'أتمّت برنامج PLUS المكثف (9 أشهر) الذي يؤهل الأطباء المدرَّبين دولياً للعمل في النظام الصحي السويدي: السويدية الطبية وثقافة العمل والتواصل مع المرضى والزملاء.', 'link': ('https://www.linkedin.com/posts/drwejdanh_healthcare-sweden-sahlgrenska-activity-7539657642026283008-ujCX', 'المنشور على LinkedIn')},
@@ -428,7 +428,7 @@ T['en'] = {
    'items': [
      {'img': 'honor-prince-fahd-2016', 'wh': (1600, 1067), 'when': 'Nov 2016 · Jeddah', 'h': 'Honored by HRH Prince Fahd bin Muqrin Al Saud',
       'p': 'Shield of appreciation from Jeddah Health Awareness for her work on the "Sehhati Sah" campaign.', 'alt': 'HRH Prince Fahd bin Muqrin Al Saud honoring Dr. Wejdan Alzahrani'},
-     {'img': 'esc-summit-basel', 'wh': (1600, 1066), 'when': '12–13 Nov 2026 · Basel', 'h': 'Finalist, ESC Digital & AI Summit 2026 Hackathon',
+     {'img': 'esc-summit-basel', 'link': ('https://x.com/escardio/status/2121308171000012900', 'ESC post on X'), 'wh': (1600, 1066), 'when': '12–13 Nov 2026 · Basel', 'h': 'Finalist, ESC Digital & AI Summit 2026 Hackathon',
       'p': 'One of five finalist teams at the European Society of Cardiology\'s Digital & AI Summit, with the Virtual Heart Team project.', 'alt': 'Dr. Wejdan Alzahrani at the ESC Digital & AI Summit 2026 in Basel'},
      {'img': 'plus-diploma-2026', 'wh': (1200, 1600), 'alt': 'Dr. Wejdan Alzahrani receiving her PLUS program diploma', 'when': 'Dec 2026 · Gothenburg', 'h': 'PLUS program diploma for internationally trained physicians',
       'p': 'Completed the intensive 9-month PLUS program preparing internationally trained physicians for Swedish healthcare: medical Swedish, workplace culture, and communication with patients and colleagues.', 'link': ('https://www.linkedin.com/posts/drwejdanh_healthcare-sweden-sahlgrenska-activity-7539657642026283008-ujCX', 'Post on LinkedIn')},
