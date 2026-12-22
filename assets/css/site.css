@@ -495,22 +495,53 @@ html[lang=ar] .wr blockquote::before{content:"”"}
 .dl a:hover,a.dl:hover{color:#F7C9B6}
 .dip-list a.dl{margin-inline-start:.35em}
 
-/* Summaries library (home section + /learn/) */
-.lr-list{margin-top:40px;display:grid;gap:22px}
-.lr{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center;padding:30px;border-radius:24px;background:var(--ink-2);border:1px solid var(--line);scroll-margin-top:96px}
-.lr-cover{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(185,162,230,.35);box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
-.lr-cover img{width:100%;height:auto}
-.lr h2,.lr h3{font-size:clamp(24px,3vw,34px);margin-bottom:12px;max-width:none}
-.lr p{color:var(--muted);margin-bottom:16px}
-.lr .lr-meta{color:var(--lav);font-size:15px;margin-bottom:8px}
-.lr-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.lr-facts span{font-size:14px;padding:4px 14px;border-radius:999px;background:var(--plum);color:var(--cream)}
-.lr-act{display:flex;flex-wrap:wrap;gap:12px}
-.lr .lr-src{font-size:14px;margin:20px 0 0}.lr-src a{color:var(--lav)}
-.lr-all{margin:26px 0 0}.lr-all a{font-family:var(--head);font-weight:600;color:var(--lav);text-decoration:none}.lr-all a:hover{color:var(--cream)}
-.lr-page{padding:140px 0 90px;min-height:80vh}
-.lr-page h1{font-size:clamp(44px,7vw,76px);font-weight:800;margin-bottom:14px}
-.lr-page h1 em{font-style:normal;background:linear-gradient(90deg,var(--lav),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .2em}
+/* Course summaries: home section + /learn/ */
+.lr-chips{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.lr-chips li{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 22px;border-radius:999px;background:var(--ink-2);border:1px solid var(--line);font-family:var(--head);font-weight:600}
+.lr-chips li>span{color:var(--peach)}
+.lr-page{padding:132px 0 90px;min-height:80vh}
+.lr-page h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;font-size:clamp(42px,6.4vw,74px);font-weight:800}
+.lr-page h1 em{font-style:normal;background:linear-gradient(90deg,var(--lav),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .22em}
+.lr-page h1 span{font-size:.42em;font-weight:600;color:var(--lav)}
+.lr-dl{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-family:var(--head);font-weight:600;font-size:clamp(18px,2.2vw,23px);color:var(--peach)}.lr-dl svg{width:1.2em;height:1.2em;flex:none}
 .lr-home{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-size:15px}.lr-home:hover{color:var(--cream)}
 .lr-soon{text-align:center;color:var(--muted);font-size:15px;margin:28px 0 0}
-@media (max-width:640px){.lr{grid-template-columns:1fr;gap:24px;padding:22px}.lr-cover{max-width:190px}.lr-act .btn{flex:1;justify-content:center;padding:14px 16px}}
+.co-list{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:26px}
+.co{padding:34px;border-radius:26px;background:var(--ink-2);border:1px solid var(--line);scroll-margin-top:96px}
+.co-head{display:grid;grid-template-columns:auto 1fr;gap:20px}
+.co-n{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--lav);color:var(--ink);font:800 24px var(--head)}
+.co h2{font-size:clamp(26px,3.2vw,36px);margin:4px 0 10px;text-align:right}
+.co-about{margin:0 0 6px;font-size:18px}.co-cov{margin:0;color:var(--muted)}.co-cov b{color:var(--lav);font-weight:600}
+.co-boxes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.co-box{display:grid;grid-template-columns:112px 1fr;gap:22px;align-items:center;padding:22px;border-radius:20px;text-decoration:none;border:1px solid var(--line);background:rgba(246,238,244,.05);transition:transform .2s,border-color .2s}
+.co-box:hover{transform:translateY(-3px);border-color:var(--lav)}
+.co-box img{width:112px;height:auto;border-radius:10px;border:1px solid rgba(185,162,230,.4)}
+.co-box i{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:var(--lav)}.co-box i svg{width:62px;height:62px}
+.co-t b{display:block;font:700 20px/1.5 var(--head)}.co-t small{display:block;font-size:15px;line-height:1.7;color:var(--muted);margin:2px 0 14px}
+.co-go{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font:600 15px var(--head)}.co-go svg{width:18px;height:18px}
+.co-pdf .co-go{background:var(--peach);color:var(--ink)}.co-cert .co-go{background:var(--lav);color:var(--ink)}
+.co-view{margin:18px 0 0;font-size:15px}.co-view a{color:var(--lav)}
+@media (max-width:900px){.co-boxes{grid-template-columns:1fr}}
+@media (max-width:640px){.co{padding:22px}.co-head{gap:14px}.co-n{width:42px;height:42px;border-radius:13px;font-size:20px}.co-box{grid-template-columns:78px 1fr;gap:16px;padding:18px}.co-box img{width:78px}.co-box i{width:78px;height:78px}.co-box i svg{width:44px;height:44px}}
+/* /learn/ follows the light "About" look: cream page, white cards, plum and terracotta accents */
+.lr-page.sec-light{padding:128px 0 100px}
+.lr-page .kicker{margin-bottom:12px}
+.lr-page h1 em{background:linear-gradient(90deg,var(--plum),#c46f52);-webkit-background-clip:text;background-clip:text}
+.lr-page h1 span{color:#6B4FA3}
+.lr-dl{color:#A84B2C}
+.lr-page .ab-lead{margin:18px 0 0}
+.lr-page .lr-soon,.lr-page .co-cov{color:var(--muted-d)}
+.co{background:#fff;border-color:rgba(74,53,80,.1);box-shadow:0 18px 40px -28px rgba(34,26,38,.45)}
+.co-n{background:linear-gradient(145deg,rgba(185,162,230,.28),rgba(255,171,138,.16));border:1px solid rgba(185,162,230,.45);color:var(--plum)}
+.co-cov b,.co-view a{color:#6B4FA3}
+.co-box{background:var(--cream);border-color:rgba(74,53,80,.12)}
+.co-box i{background:linear-gradient(145deg,rgba(185,162,230,.4),rgba(255,171,138,.28));color:var(--plum)}
+.co-t small{color:var(--muted-d)}
+.co-cert .co-go{background:var(--ink);color:var(--cream)}
+.lr-top.top.solid{background:var(--ink)}
+.co-go{white-space:nowrap}
+@media (max-width:640px){.co-go{padding:9px 13px;font-size:14px;gap:6px}}
+@media (max-width:359px){.co-box{grid-template-columns:1fr}}
+/* ten nav items: tighten the English bar before the mobile menu takes over */
+@media (min-width:961px) and (max-width:1439px){html[lang=en] .nav{gap:0}html[lang=en] .nav a{padding:8px 6px;font-size:14px}}
+@media (min-width:961px) and (max-width:1120px){html[lang=en] .brand>span:last-child{display:none}}

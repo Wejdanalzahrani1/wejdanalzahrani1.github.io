@@ -405,9 +405,8 @@ def page(lang):
 <div class="wr-foot"><div class="wr-tags">{tags}</div><a class="wr-cta" href="{E(it['url'])}" target="_blank" rel="noopener">{E(w['read'])} <span aria-hidden="true">{'←' if rtl else '→'}</span></a></div></article>''')
     a(f'<p class="wr-soon rv">{E(w["soon"])}</p></div></div></section>')
 
-    # SUMMARIES (Arabic only: the files are in Arabic)
-    if rtl:
-        a(learn.home_section())
+    # COURSE SUMMARIES
+    a(learn.home_section(lang))
 
     # GALLERY
     g = t['gallery']
