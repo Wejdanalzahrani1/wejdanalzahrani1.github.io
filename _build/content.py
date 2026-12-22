@@ -4,7 +4,7 @@
 SITE = "https://drwejdanalzahrani.com"
 
 PEOPLE = {
-  'v': '36',
+  'v': '37',
   'email': 'Wejdan.collab@gmail.com',
   'ig_handle': 'drwejdanh',
   'links': {
@@ -44,7 +44,7 @@ T['ar'] = {
  'footer': 'طبيبة · رائدة أعمال في الصحة · جسر بين السعودية والسويد',
  'kit_file': 'Dr-Wejdan-Alzahrani-Media-Kit-AR.pdf',
  'nav': [('about', 'نبذة'), ('journey', 'المسيرة'), ('academy', 'ريادة الأعمال'), ('diplomacy', 'الدبلوماسية'),
-         ('honors', 'التكريمات'), ('media', 'الإعلام'), ('writing', 'حديث القلب'), ('gallery', 'الصور'), ('contact', 'تواصل')],
+         ('honors', 'التكريمات'), ('media', 'الإعلام'), ('writing', 'حديث القلب'), ('learn', 'الزبدة'), ('gallery', 'الصور'), ('contact', 'تواصل')],
  'awards_ld': ['تكريم صاحب السمو الملكي الأمير فهد بن مقرن آل سعود، حملة «صحتي صح» (2016)',
                'خطاب شكر وتقدير من سفيرة دولة قطر لدى السويد (2025)',
                'النهائي في هاكاثون القمة للذكاء الاصطناعي 2026 لجمعية القلب الأوروبية، Basel'],

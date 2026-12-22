@@ -7,6 +7,7 @@ import json, os, sys, html, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from content import SITE, PEOPLE, T  # noqa
 
+import learn
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 TODAY = datetime.date.today().isoformat()
@@ -404,6 +405,10 @@ def page(lang):
 <div class="wr-foot"><div class="wr-tags">{tags}</div><a class="wr-cta" href="{E(it['url'])}" target="_blank" rel="noopener">{E(w['read'])} <span aria-hidden="true">{'←' if rtl else '→'}</span></a></div></article>''')
     a(f'<p class="wr-soon rv">{E(w["soon"])}</p></div></div></section>')
 
+    # SUMMARIES (Arabic only: the files are in Arabic)
+    if rtl:
+        a(learn.home_section())
+
     # GALLERY
     g = t['gallery']
     a(f'''
@@ -473,6 +478,8 @@ def write(rel, s):
 
 write('index.html', page('ar'))
 write('en/index.html', page('en'))
+BEACON = '''<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}'></script>'''
+write('learn/index.html', learn.learn_page(SITE, PEOPLE['v'], T['ar']['name'], BEACON))
 # Photos in which she appears, listed so Google Images links them to her name (no documents, no Prince photo).
 SITEMAP_IMGS = ['hero-sahlgrenska', 'sahlgrenska-portrait', 'sahlgrenska-corridor', 'sahlgrenska-echo', 'sahlgrenska-monitor',
                 'hero-national-day-95', 'saudi-national-day-95-2025', 'national-day-96-stockholm', 'speech-swedish-national-day-96',
@@ -485,6 +492,7 @@ write('sitemap.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
   <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>{IMGX}</url>
  <url><loc>{SITE}/en/</loc><lastmod>{TODAY}</lastmod>
   <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>
+ <url><loc>{SITE}/learn/</loc><lastmod>{TODAY}</lastmod></url>
 </urlset>
 ''')
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: {SITE}/sitemap.xml\n')
