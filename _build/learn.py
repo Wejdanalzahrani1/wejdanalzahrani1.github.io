@@ -15,14 +15,23 @@ ITEMS = [
      'pdf': 'claude-101-ar.pdf', 'pdf_meta': '13 محاضرة في 17 صفحة', 'wh': (480, 678),
      'start': 'https://academy.claude.com/courses/claude-101/what-is-claude', 'og': 'og-claude-101',
      'badge': ('https://academy.claude.com/verify/73aa4cfa4d4f77f7c18915e64d9a9ca4', '22 ديسمبر 2026')},
+    {'id': 'human-agent-teams', 'title': 'Building effective human-agent teams', 'sub': 'فريق واحد: ناس ووكلاء ذكاء',
+     'about': 'دورة لقادة الفرق تعلمك كيف تنقل الذكاء الاصطناعي من مساعد لكل شخص، إلى عضو يشتغل مع الفريق كله.',
+     'covers': ['الذكاء المشترك', 'قدرات الوكيل', 'توزيع الأدوار', 'جاهزية الفريق', 'خطوات أول أسبوعين'],
+     'pdf': 'human-agent-teams-ar.pdf', 'pdf_meta': '5 دروس في 10 صفحات', 'wh': (480, 678),
+     'start': 'https://academy.claude.com/courses/building-effective-human-agent-teams/why-multiplayer-ai-matters', 'og': 'og-human-agent-teams',
+     'badge': ('https://academy.claude.com/verify/72078c3273b909939f31c357cd02ce4b', '22 ديسمبر 2026')},
 ]
 I_DL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>'
 I_AW = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.5 7.2 4.5-2.4 4.5 2.4-1.5-7.2"/><path d="m10 9 1.4 1.4L14.2 7.6"/></svg>'
 
+def sub(it):
+    return f'<span class="co-sub">{E(it["sub"])}</span>' if it.get('sub') else ''
+
 def card(n, it):
     """Box in the /learn/ list: course name + what it is; opens the course page."""
     return f'''<li><a class="co co-link" id="{it['id']}" href="/learn/{it['id']}/"><span class="co-n" aria-hidden="true">{n}</span>
-<span class="co-m"><h2 dir="auto">{E(it['title'])}</h2><span class="co-about">{E(it['about'])}</span><span class="co-cov"><b>تغطي:</b> {E('، '.join(it['covers']))}</span></span>
+<span class="co-m"><h2 dir="auto">{E(it['title'])}</h2>{sub(it)}<span class="co-about">{E(it['about'])}</span><span class="co-cov"><b>تغطي:</b> {E('، '.join(it['covers']))}</span></span>
 <span class="co-go">افتح الملخص <span aria-hidden="true">←</span></span></a></li>'''
 
 def boxes(it):
@@ -75,7 +84,7 @@ def course_page(it, site, v, name, beacon):
     """/learn/<id>/: title, description, the two boxes, then the whole summary (_build/learn_<id>.html)."""
     full = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f'learn_{it["id"]}.html'), encoding='utf-8').read()
     body = f'''<p class="kicker"><a href="/learn/">{NAME}</a></p>
-<h1 class="co-h1"><bdi>{E(it['title'])}</bdi></h1><p class="ab-lead">{E(it['about'])}</p><p class="co-cov"><b>تغطي:</b> {E('، '.join(it['covers']))}</p>
+<h1 class="co-h1"><bdi>{E(it['title'])}</bdi></h1>{sub(it)}<p class="ab-lead">{E(it['about'])}</p><p class="co-cov"><b>تغطي:</b> {E('، '.join(it['covers']))}</p>
 {boxes(it)}
 <div class="sm">{full}</div>'''
     return shell(site, v, name, beacon, f'/learn/{it["id"]}/', f'ملخص {it["title"]} بالعربي · {name}', it['about'], it['og'], body, ('/learn/', 'كل الدورات'),
