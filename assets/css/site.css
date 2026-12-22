@@ -545,3 +545,11 @@ html[lang=ar] .wr blockquote::before{content:"”"}
 /* ten nav items: tighten the English bar before the mobile menu takes over */
 @media (min-width:961px) and (max-width:1439px){html[lang=en] .nav{gap:0}html[lang=en] .nav a{padding:8px 6px;font-size:14px}}
 @media (min-width:961px) and (max-width:1120px){html[lang=en] .brand>span:last-child{display:none}}
+/* her completion badges, above the course list */
+.bd{margin:34px 0 0;padding:20px 26px;border-radius:22px;background:var(--ink);color:var(--cream);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.bd h2{font-size:20px;line-height:1.6}.bd p{margin:0;font-size:15px;color:var(--muted)}
+.bd ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.bd a{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 24px;border-radius:999px;text-decoration:none;background:rgba(246,238,244,.07);border:1px solid var(--line);transition:border-color .2s}.bd a:hover{border-color:var(--peach)}
+.bd i{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--lav),var(--peach));color:var(--ink)}.bd i svg{width:30px;height:30px}
+.bd b{display:block;font:700 17px/1.4 var(--head);text-align:right}.bd small{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.bd{padding:20px}.bd ul,.bd li{width:100%}}
