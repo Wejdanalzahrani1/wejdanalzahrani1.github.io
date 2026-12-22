@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
- <url><loc>https://drwejdanalzahrani.com/</loc><lastmod>2026-12-21</lastmod>
-  <xhtml:link rel="alternate" hreflang="ar" href="https://drwejdanalzahrani.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://drwejdanalzahrani.com/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://drwejdanalzahrani.com/"/></url>
- <url><loc>https://drwejdanalzahrani.com/en/</loc><lastmod>2026-12-21</lastmod>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+ <url><loc>https://drwejdanalzahrani.com/</loc><lastmod>2026-12-22</lastmod>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://drwejdanalzahrani.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://drwejdanalzahrani.com/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://drwejdanalzahrani.com/"/>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/hero-sahlgrenska.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/sahlgrenska-portrait.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/sahlgrenska-corridor.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/sahlgrenska-echo.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/sahlgrenska-monitor.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/hero-national-day-95.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/saudi-national-day-95-2025.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/national-day-96-stockholm.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/speech-swedish-national-day-96.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/esc-summit-basel.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/embassy-students-meeting.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/gothenburg-borsen-2025.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/qatar-national-day-2025.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/qatar-national-day-2026.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/qatar-national-day-ambassador.jpg</image:loc></image:image>
+  <image:image><image:loc>https://drwejdanalzahrani.com/assets/img/uae-union-day-2025.jpg</image:loc></image:image></url>
+ <url><loc>https://drwejdanalzahrani.com/en/</loc><lastmod>2026-12-22</lastmod>
   <xhtml:link rel="alternate" hreflang="ar" href="https://drwejdanalzahrani.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://drwejdanalzahrani.com/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://drwejdanalzahrani.com/"/></url>
 </urlset>

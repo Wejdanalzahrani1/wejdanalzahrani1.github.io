@@ -473,10 +473,16 @@ def write(rel, s):
 
 write('index.html', page('ar'))
 write('en/index.html', page('en'))
+# Photos in which she appears, listed so Google Images links them to her name (no documents, no Prince photo).
+SITEMAP_IMGS = ['hero-sahlgrenska', 'sahlgrenska-portrait', 'sahlgrenska-corridor', 'sahlgrenska-echo', 'sahlgrenska-monitor',
+                'hero-national-day-95', 'saudi-national-day-95-2025', 'national-day-96-stockholm', 'speech-swedish-national-day-96',
+                'esc-summit-basel', 'embassy-students-meeting', 'gothenburg-borsen-2025', 'qatar-national-day-2025',
+                'qatar-national-day-2026', 'qatar-national-day-ambassador', 'uae-union-day-2025']
+IMGX = ''.join(f'\n  <image:image><image:loc>{SITE}/assets/img/{n}.jpg</image:loc></image:image>' for n in SITEMAP_IMGS)
 write('sitemap.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
  <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod>
-  <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>
+  <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>{IMGX}</url>
  <url><loc>{SITE}/en/</loc><lastmod>{TODAY}</lastmod>
   <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>
 </urlset>
