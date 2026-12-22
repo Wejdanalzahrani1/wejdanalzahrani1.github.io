@@ -1,4 +1,4 @@
-"""The course summaries library «اشتغل بذكاء» / Work Smart: section on both home pages + /learn/.
+"""The course summaries library «اشتغل بذكاء» / Work Smart: the /learn/ page, linked from the top menu.
 Add a course = add one dict to ITEMS (in course order), put the PDF in files/learn/ and the cover
 (.jpg + .webp, 480 px wide) in assets/img/learn/, then run build.py."""
 import html
@@ -39,22 +39,6 @@ def badges():
             '<p>شاراتي من Claude Academy، اضغط على الشارة للتحقق منها</p></div><ul>' + ''.join(
             f'<li><a href="{E(i["badge"][0])}" target="_blank" rel="noopener"><i>{I_AW}</i><span><b dir="ltr">{E(i["title"])}</b><small>شارة إتمام · {E(i["badge"][1])}</small></span></a></li>'
             for i in got) + '</ul></section>')
-
-def home_section(lang):
-    ar = lang == 'ar'
-    kick, name, intro, btn = ((KICKER, NAME, INTRO, 'شوف الدورات') if ar else
-        ('Course summaries', NAME_EN, 'AI courses, summarised in simple, illustrated Arabic guides. Free to download.', 'See the courses (in Arabic)'))
-    chips = ''.join(f'<li><span aria-hidden="true">{n}</span><bdi>{E(i["title"])}</bdi></li>' for n, i in enumerate(ITEMS, 1))
-    return f'''
-<section class="sec" id="learn" aria-labelledby="lr-h">
- <div class="wrap">
-  <p class="kicker rv">{kick}</p>
-  <h2 id="lr-h" class="rv"><em>{name}</em></h2>
-  <p class="intro rv">{intro}</p>
-  <ul class="lr-chips rv">{chips}</ul>
-  <p class="rv" style="margin:28px 0 0"><a class="btn btn-p" href="/learn/">{btn} <span aria-hidden="true">{'←' if ar else '→'}</span></a></p>
- </div>
-</section>'''
 
 def learn_page(site, v, name, beacon):
     title = f'{NAME} | {NAME_EN} · {name}'

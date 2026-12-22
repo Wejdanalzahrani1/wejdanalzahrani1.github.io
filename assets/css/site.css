@@ -495,10 +495,7 @@ html[lang=ar] .wr blockquote::before{content:"”"}
 .dl a:hover,a.dl:hover{color:#F7C9B6}
 .dip-list a.dl{margin-inline-start:.35em}
 
-/* Course summaries: home section + /learn/ */
-.lr-chips{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
-.lr-chips li{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 22px;border-radius:999px;background:var(--ink-2);border:1px solid var(--line);font-family:var(--head);font-weight:600}
-.lr-chips li>span{color:var(--peach)}
+/* Course summaries: /learn/ */
 .lr-page{padding:132px 0 90px;min-height:80vh}
 .lr-page h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;font-size:clamp(42px,6.4vw,74px);font-weight:800}
 .lr-page h1 em{font-style:normal;background:linear-gradient(90deg,var(--lav),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .22em}

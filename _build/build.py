@@ -161,7 +161,7 @@ def page(lang):
   <a class="brand" href="{t['path']}"><span class="mono" aria-hidden="true">{t['mono']}</span><span>{E(t['short'])}</span></a>
   <nav class="nav" id="nav" aria-label="{E(t['menu'])}">''')
     for href, label in t['nav']:
-        a(f'<a href="#{href}">{E(label)}</a>')
+        a(f'<a href="{"/learn/" if href == "learn" else "#" + href}">{E(label)}</a>')
     a(f'''<a class="lang" href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}">{E(t['switch'])}</a>
   </nav>
   <a class="lang-q" href="{other['path']}" hreflang="{other['lang']}" lang="{other['lang']}" title="{E(t['switch'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="lq-m" d="M12 3.5c-2.6 2.4-3.9 5.2-3.9 8.5s1.3 6.1 3.9 8.5c2.6-2.4 3.9-5.2 3.9-8.5S14.6 5.9 12 3.5Z"/><path d="M3.8 9.5h16.4M3.8 14.5h16.4"/></svg><b aria-hidden="true">{t['lang_badge']}</b><span class="sr">{E(t['switch'])}</span></a>
@@ -404,9 +404,6 @@ def page(lang):
 <blockquote>{E(it['quote'])}</blockquote>
 <div class="wr-foot"><div class="wr-tags">{tags}</div><a class="wr-cta" href="{E(it['url'])}" target="_blank" rel="noopener">{E(w['read'])} <span aria-hidden="true">{'←' if rtl else '→'}</span></a></div></article>''')
     a(f'<p class="wr-soon rv">{E(w["soon"])}</p></div></div></section>')
-
-    # COURSE SUMMARIES
-    a(learn.home_section(lang))
 
     # GALLERY
     g = t['gallery']
