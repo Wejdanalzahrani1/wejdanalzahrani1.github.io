@@ -476,6 +476,9 @@ write('index.html', page('ar'))
 write('en/index.html', page('en'))
 BEACON = '''<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}'></script>'''
 write('learn/index.html', learn.learn_page(SITE, PEOPLE['v'], T['ar']['name'], BEACON))
+for _c in learn.ITEMS:
+    write(f'learn/{_c["id"]}/index.html', learn.course_page(_c, SITE, PEOPLE['v'], T['ar']['name'], BEACON))
+LEARN_URLS = ''.join(f' <url><loc>{SITE}/learn/{_c["id"]}/</loc><lastmod>{TODAY}</lastmod></url>\n' for _c in learn.ITEMS)
 # Photos in which she appears, listed so Google Images links them to her name (no documents, no Prince photo).
 SITEMAP_IMGS = ['hero-sahlgrenska', 'sahlgrenska-portrait', 'sahlgrenska-corridor', 'sahlgrenska-echo', 'sahlgrenska-monitor',
                 'hero-national-day-95', 'saudi-national-day-95-2025', 'national-day-96-stockholm', 'speech-swedish-national-day-96',
@@ -489,7 +492,7 @@ write('sitemap.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
  <url><loc>{SITE}/en/</loc><lastmod>{TODAY}</lastmod>
   <xhtml:link rel="alternate" hreflang="ar" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/></url>
  <url><loc>{SITE}/learn/</loc><lastmod>{TODAY}</lastmod></url>
-</urlset>
+{LEARN_URLS}</urlset>
 ''')
 write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: {SITE}/sitemap.xml\n')
 write('site.webmanifest', json.dumps({"name": T['ar']['name'], "short_name": T['ar']['short'], "lang": "ar", "dir": "rtl",
