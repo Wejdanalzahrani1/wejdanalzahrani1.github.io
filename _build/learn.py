@@ -1,6 +1,6 @@
 """The course summaries library «اشتغل بذكاء» / Work Smart: the /learn/ page, linked from the top menu.
 Add a course = add one dict to ITEMS (in course order), put the PDF in files/learn/ and the cover
-(.jpg + .webp, 480 px wide) in assets/img/learn/, the web version
+(.jpg + .webp, 480 px wide) in assets/img/learn/ (and the badge as badge-<id>.jpg/.webp once she finishes it), the web version
 of the summary in _build/learn_<id>.html, then run build.py."""
 import html, os
 E = html.escape
@@ -49,7 +49,9 @@ def badges():
     if not got: return ''
     return ('<section class="bd" aria-labelledby="bd-h"><div class="bd-t"><h2 id="bd-h">أتعلمها أول، وبعدين ألخصها لكم</h2>'
             '<p>شاراتي من Claude Academy، اضغط على الشارة للتحقق منها</p></div><ul>' + ''.join(
-            f'<li><a href="{E(i["badge"][0])}" target="_blank" rel="noopener"><i>{I_AW}</i><span><b dir="ltr">{E(i["title"])}</b><small>شارة إتمام · {E(i["badge"][1])}</small></span></a></li>'
+            f'<li><a href="{E(i["badge"][0])}" target="_blank" rel="noopener"><picture><source srcset="/assets/img/learn/badge-{i["id"]}.webp" type="image/webp">'
+            f'<img src="/assets/img/learn/badge-{i["id"]}.jpg" alt="شارة إتمام دورة {E(i["title"])} من Claude Academy" width="480" height="327" loading="lazy"></picture>'
+            f'<b dir="ltr">{E(i["title"])}</b><small>{E(i["badge"][1])}</small></a></li>'
             for i in got) + '</ul></section>')
 
 def shell(site, v, name, beacon, path, title, desc, og, body, back, css=''):

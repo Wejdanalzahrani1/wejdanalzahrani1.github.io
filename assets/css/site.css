@@ -558,3 +558,29 @@ html[lang=ar] .wr blockquote::before{content:"”"}
 @media (max-width:760px){.co-link{grid-template-columns:auto 1fr;gap:16px}.co-link>.co-go{grid-column:1/-1;justify-content:center;padding:13px}}
 .co-sub{display:block;font:600 1.15rem/1.6 var(--head);color:#a4431c}.lr-page>.wrap>.co-sub{font-size:1.5rem;margin-bottom:10px}
 .co-h1:has(+.co-sub){font-size:clamp(1.8rem,4.1vw,3.1rem);line-height:1.25;text-align:right}
+/* Work Smart, refined (2026-12-22): small badges as pictures, lighter cards, small icons */
+.bd{display:block;padding:26px 28px}
+.bd ul{gap:22px;margin-top:18px}
+.bd li{width:156px}
+.bd a{display:block;padding:0;border:0;background:none;border-radius:0;text-align:center}
+.bd img{display:block;width:156px;height:auto;border-radius:10px;border:1px solid rgba(246,238,244,.14);transition:transform .2s,border-color .2s}
+.bd a:hover img{transform:translateY(-3px);border-color:var(--peach)}
+.bd b{font:600 13px/1.45 var(--head);text-align:center;margin:10px 0 2px;color:var(--cream)}
+.bd small{font-size:12px}
+.bd h2{font-size:18px}.bd p{font-size:14px}
+.co{padding:24px 26px;border-radius:20px}
+.co-link{gap:18px}
+.co-n{width:34px;height:34px;border-radius:10px;font:600 15px var(--head);background:none;border:1px solid rgba(107,79,163,.35);color:#6B4FA3}
+.co h2{font-size:clamp(20px,2.1vw,25px);margin:2px 0 6px}
+.co-sub{font-size:1rem}
+.co-about{font-size:16px}.co-cov{font-size:14.5px}
+.co-link>.co-go{padding:8px 16px;font-size:14px}
+.co-box{grid-template-columns:72px 1fr;gap:18px;padding:18px;border-radius:16px}
+.co-box img{width:72px;border-radius:8px}
+.co-box i{width:52px;height:52px;margin-inline:auto}.co-box i svg{width:26px;height:26px}
+.co-t b{font-size:17px}.co-t small{font-size:14px;margin:2px 0 12px}
+.co-go{padding:8px 16px;font-size:14px}.co-go svg{width:16px;height:16px}
+.lr-page h1{font-size:clamp(36px,5vw,58px)}
+@media (max-width:640px){.bd{padding:20px}.bd ul{gap:16px}.bd li{width:calc(50% - 8px)}.bd img{width:100%}.co{padding:20px}.co-n{width:30px;height:30px;font-size:14px}.co-box{grid-template-columns:60px 1fr}.co-box img{width:60px}.co-box i{width:44px;height:44px}}
+/* media heading a little smaller (her request) */
+#media h2{font-size:clamp(26px,3.2vw,40px)}
