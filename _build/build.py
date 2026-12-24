@@ -456,7 +456,7 @@ def page(lang):
  <button class="nv next" type="button" aria-label="{E(t['next'])}">{'‹' if rtl else '›'}</button>
 </div>
 <script src="/assets/js/site.js?v={PEOPLE['v']}" defer></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}}'></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}}'></script><script defer src="/assets/js/ev.js?v=1"></script>
 </body>
 </html>
 ''')
@@ -474,7 +474,7 @@ def write(rel, s):
 
 write('index.html', page('ar'))
 write('en/index.html', page('en'))
-BEACON = '''<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}'></script>'''
+BEACON = '''<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4dbd217c6e164f3c98c4236a46cf1d13"}'></script><script defer src="/assets/js/ev.js?v=1"></script>'''
 write('learn/index.html', learn.learn_page(SITE, PEOPLE['v'], T['ar']['name'], BEACON))
 for _c in learn.ITEMS:
     write(f'learn/{_c["id"]}/index.html', learn.course_page(_c, SITE, PEOPLE['v'], T['ar']['name'], BEACON))
