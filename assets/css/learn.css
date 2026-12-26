@@ -211,3 +211,26 @@
 .sm .s-stack tr:first-child{display:none}.sm .s-stack,.sm .s-stack tbody{display:block}.sm .s-stack tr{display:block;padding:10px 14px;border-top:1px solid var(--ln)}.sm .s-stack tr:nth-child(2){border-top:0}.sm .s-stack tr:nth-child(odd){background:#FAF7FD}
 .sm .s-stack td{display:grid;grid-template-columns:84px 1fr;gap:10px;border:0;padding:3px 0;background:none}.sm .s-stack td::before{content:attr(data-l);color:#6d5e74;font-size:14px}.sm .s-stack td:first-child{display:block;font-weight:600;font-family:var(--head)}.sm .s-stack td:first-child::before{display:none}.sm .s-stack td>span{min-width:0;text-align:right}
 .sm .s-tight td,.sm .s-tight th{padding:6px 8px}}
+
+/* Articles (/learn/<article>/) */
+.ar-art{max-width:46rem;margin-inline:auto;font-size:1.12rem;line-height:2;color:#221A26}
+.ar-art h1{margin-bottom:.4rem}
+.ar-meta{color:#6B4FA3;font-size:.95rem;margin:0 0 2rem}
+.ar-art h2{font-family:Alexandria,sans-serif;font-weight:600;font-size:1.45rem;color:#4A3550;margin:2.6rem 0 .8rem;line-height:1.5}
+.ar-art p{margin:0 0 1.15rem}
+.ar-art ul,.ar-art ol{margin:0 0 1.3rem;padding-inline-start:1.4rem}
+.ar-art li{margin:.45rem 0}
+.ar-art li::marker{color:#A84B2C;font-weight:600}
+.ar-art a{color:#6B4FA3;text-decoration:underline;text-underline-offset:3px}
+.ar-art strong{color:#221A26}
+.ar-art hr{border:0;border-top:1px solid #4A355026;margin:2.4rem 0 1.4rem}
+.ar-art hr ~ p, .ar-art hr ~ ol{font-size:.92rem;line-height:1.8;color:#4A3550}
+.ar-fig{margin:1.8rem 0 2rem}.ar-fig svg{width:100%;height:auto;display:block}
+.ar-fig figcaption{text-align:center;color:#6B4FA3;font-size:.92rem;margin-top:.6rem}
+.ar-sec{font-family:Alexandria,sans-serif;color:#4A3550;margin:3rem 0 1rem}
+.lr-page .ar-art h1.ar-h1{font-family:Alexandria,sans-serif;font-weight:600;font-size:clamp(1.9rem,3.2vw,2.6rem)!important;line-height:1.3!important;color:#221A26;margin:.4rem 0 .9rem;letter-spacing:0}
+.ar-h1-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lr-page .ar-art .ar-h1-sub{display:block;margin-top:.55rem;font-weight:400;font-size:.56em;line-height:1.5;color:#A84B2C}
+.ar-art .ar-meta{padding-bottom:1.6rem;border-bottom:1px solid #4A355020}
+.lr-page .ar-art h1.ar-h1{color:#4A3550}
+.lr-page .ar-art .ar-h1-sub{background:linear-gradient(90deg,#6B4FA3,#C9714F);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}

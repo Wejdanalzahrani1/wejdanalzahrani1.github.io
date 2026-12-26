@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import SITE, PEOPLE, T  # noqa
 
 import learn
+import articles
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 TODAY = datetime.date.today().isoformat()
@@ -400,9 +401,9 @@ def page(lang):
     for it in w['items']:
         tags = ''.join(f'<span>{E(x)}</span>' for x in it['tags'])
         a(f'''<article class="wr rv"><p class="wr-meta">{E(it['meta'])}</p>
-<h3><a href="{E(it['url'])}" target="_blank" rel="noopener">{E(it['title'])}</a></h3>
+<h3><a href="{E(it['url'])}"{'' if it['url'].startswith('/') else ' target="_blank" rel="noopener"'}>{E(it['title'])}</a></h3>
 <blockquote>{E(it['quote'])}</blockquote>
-<div class="wr-foot"><div class="wr-tags">{tags}</div><a class="wr-cta" href="{E(it['url'])}" target="_blank" rel="noopener">{E(w['read'])} <span aria-hidden="true">{'←' if rtl else '→'}</span></a></div></article>''')
+<div class="wr-foot"><div class="wr-tags">{tags}</div><a class="wr-cta" href="{E(it['url'])}"{'' if it['url'].startswith('/') else ' target="_blank" rel="noopener"'}>{E(w['read'])} <span aria-hidden="true">{'←' if rtl else '→'}</span></a></div></article>''')
     a(f'<p class="wr-soon rv">{E(w["soon"])}</p></div></div></section>')
 
     # GALLERY
@@ -478,7 +479,9 @@ BEACON = '''<script defer src="https://static.cloudflareinsights.com/beacon.min.
 write('learn/index.html', learn.learn_page(SITE, PEOPLE['v'], T['ar']['name'], BEACON))
 for _c in learn.ITEMS:
     write(f'learn/{_c["id"]}/index.html', learn.course_page(_c, SITE, PEOPLE['v'], T['ar']['name'], BEACON))
-LEARN_URLS = ''.join(f' <url><loc>{SITE}/learn/{_c["id"]}/</loc><lastmod>{TODAY}</lastmod></url>\n' for _c in learn.ITEMS)
+for _a in articles.ITEMS:
+    write(f'articles/{_a["id"]}/index.html', articles.page(_a, SITE, PEOPLE['v'], T['ar']['name'], BEACON, learn.shell))
+LEARN_URLS = ''.join(f' <url><loc>{SITE}/articles/{_a["id"]}/</loc><lastmod>{_a["date"]}</lastmod></url>\n' for _a in articles.ITEMS) + ''.join(f' <url><loc>{SITE}/learn/{_c["id"]}/</loc><lastmod>{TODAY}</lastmod></url>\n' for _c in learn.ITEMS)
 # Photos in which she appears, listed so Google Images links them to her name (no documents, no Prince photo).
 SITEMAP_IMGS = ['hero-sahlgrenska', 'sahlgrenska-portrait', 'sahlgrenska-corridor', 'sahlgrenska-echo', 'sahlgrenska-monitor',
                 'hero-national-day-95', 'saudi-national-day-95-2025', 'national-day-96-stockholm', 'speech-swedish-national-day-96',
