@@ -481,7 +481,9 @@ for _c in learn.ITEMS:
     write(f'learn/{_c["id"]}/index.html', learn.course_page(_c, SITE, PEOPLE['v'], T['ar']['name'], BEACON))
 for _a in articles.ITEMS:
     write(f'articles/{_a["id"]}/index.html', articles.page(_a, SITE, PEOPLE['v'], T['ar']['name'], BEACON, learn.shell))
-LEARN_URLS = ''.join(f' <url><loc>{SITE}/articles/{_a["id"]}/</loc><lastmod>{_a["date"]}</lastmod></url>\n' for _a in articles.ITEMS) + ''.join(f' <url><loc>{SITE}/learn/{_c["id"]}/</loc><lastmod>{TODAY}</lastmod></url>\n' for _c in learn.ITEMS)
+    if _a['id'] in articles.EN:
+        write(f'en/articles/{_a["id"]}/index.html', articles.page_en(_a, SITE, PEOPLE['v'], T['en']['name'], BEACON, learn.shell))
+LEARN_URLS = ''.join(f' <url><loc>{SITE}/articles/{_a["id"]}/</loc><lastmod>{_a["date"]}</lastmod></url>\n' + (f' <url><loc>{SITE}/en/articles/{_a["id"]}/</loc><lastmod>{_a["date"]}</lastmod></url>\n' if _a['id'] in articles.EN else '') for _a in articles.ITEMS) + ''.join(f' <url><loc>{SITE}/learn/{_c["id"]}/</loc><lastmod>{TODAY}</lastmod></url>\n' for _c in learn.ITEMS)
 # Photos in which she appears, listed so Google Images links them to her name (no documents, no Prince photo).
 SITEMAP_IMGS = ['hero-sahlgrenska', 'sahlgrenska-portrait', 'sahlgrenska-corridor', 'sahlgrenska-echo', 'sahlgrenska-monitor',
                 'hero-national-day-95', 'saudi-national-day-95-2025', 'national-day-96-stockholm', 'speech-swedish-national-day-96',
