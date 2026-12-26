@@ -68,17 +68,7 @@ def faqs(text):
     part = text.split('## أسئلة شائعة', 1)[1].split('\n## ', 1)[0]
     return re.findall(r'\*\*(.+?)\*\*\n(.+)', part)
 
-FIGURE = '''<figure class="ar-fig"><svg viewBox="0 0 720 360" role="img" aria-label="مخطط يوضح كيف يربط مستشفى صحة الافتراضي المستشفيات بفرق القلب عن بعد" font-family="IBM Plex Sans Arabic, sans-serif">
-<defs><linearGradient id="arg" x1="0" x2="1"><stop offset="0" stop-color="#B9A2E6"/><stop offset="1" stop-color="#FFAB8A"/></linearGradient></defs>
-<rect width="720" height="360" rx="22" fill="#F6EEF4"/>
-<g stroke="url(#arg)" stroke-width="2.5" fill="none" stroke-dasharray="6 7"><path d="M360 180 L130 85"/><path d="M360 180 L130 275"/><path d="M360 180 L590 85"/><path d="M360 180 L590 275"/></g>
-<circle cx="360" cy="180" r="78" fill="#4A3550"/><path d="M300 186 h28 l8-14 10 30 10-40 9 24 h35" fill="none" stroke="#FFAB8A" stroke-width="3" stroke-linejoin="round"/>
-<text x="360" y="150" text-anchor="middle" fill="#F6EEF4" font-size="17" font-weight="500">مستشفى صحة</text><text x="360" y="228" text-anchor="middle" fill="#F7C9B6" font-size="15">الافتراضي</text>
-<g font-size="17" fill="#221A26" text-anchor="middle">
-<rect x="40" y="50" width="180" height="70" rx="16" fill="#fff" stroke="#4A355026"/><text x="130" y="82">أكثر من 240</text><text x="130" y="105" font-size="14" fill="#6B4FA3">مستشفى</text>
-<rect x="40" y="240" width="180" height="70" rx="16" fill="#fff" stroke="#4A355026"/><text x="130" y="272">أكثر من 1400</text><text x="130" y="295" font-size="14" fill="#6B4FA3">مركز صحي</text>
-<rect x="500" y="50" width="180" height="70" rx="16" fill="#fff" stroke="#4A355026"/><text x="590" y="82">فرق القلب</text><text x="590" y="105" font-size="14" fill="#6B4FA3">للأطفال والبالغين</text>
-<rect x="500" y="240" width="180" height="70" rx="16" fill="#fff" stroke="#4A355026"/><text x="590" y="272">مراقبة فشل القلب</text><text x="590" y="295" font-size="14" fill="#6B4FA3">في المنزل</text></g></svg>
+FIGURE = '''<figure class="ar-fig"><picture><source srcset="/assets/img/learn/seha-map.webp" type="image/webp"><img src="/assets/img/learn/seha-map.jpg" alt="مخطط يوضح كيف يربط مستشفى صحة الافتراضي المستشفيات بفرق القلب عن بعد" width="1520" height="920" loading="lazy" style="width:100%;height:auto;border-radius:22px"></picture>
 <figcaption>المريض يبقى في منطقته، والخبرة تصل إليه.</figcaption></figure>'''
 
 def title_html(h1):
