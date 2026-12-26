@@ -12,6 +12,12 @@ ITEMS = [
      'title': 'مستشفى صحة الافتراضي: خبرة القلب تصل للمريض أينما كان',
      'desc': 'ما هو مستشفى صحة الافتراضي، وكيف يخدم مرضى القلب في السعودية؟ أرقام 2025 وجديد 2026، بقراءة طبيبة القلب د. وجدان الزهراني.',
      'og': 'og-seha-virtual-hospital', 'figure_after': 'ما هو مستشفى صحة الافتراضي؟'},
+    {'id': 'health-sector-transformation-program', 'date': '2027-01-04', 'date_txt': '4 يناير 2027',
+     'title': 'برنامج تحول القطاع الصحي ببساطة: ماذا قالت رؤية 2030؟',
+     'desc': 'ما هو برنامج تحول القطاع الصحي، وما أهدافه، وماذا يعني لك كمريض؟ شرح مبسط من وثيقة رؤية 2030 ومصادر وزارة الصحة، بقلم د. وجدان الزهراني.',
+     'og': 'og-health-sector-transformation-program', 'figure_after': 'ما هو برنامج تحول القطاع الصحي؟',
+     'figure': '''<figure class="ar-fig"><picture><source srcset="/assets/img/learn/hstp-vision-to-bed.webp" type="image/webp"><img src="/assets/img/learn/hstp-vision-to-bed.jpg" alt="إنفوجرافيك: خمس أفكار من رؤية 2030، ثم أربعة أهداف لبرنامج تحول القطاع الصحي، ثم متوسط العمر المتوقع من 74 إلى 79.7 والهدف 80" width="1520" height="920" loading="lazy" style="width:100%;height:auto;border-radius:22px"></picture>
+<figcaption>من الرؤية إلى سريرك.</figcaption></figure>'''},
 ]
 
 def inline(s, en=False):
@@ -45,6 +51,8 @@ def md(text, figure_after=None, figure='', en=False):
         l = line.rstrip()
         if not l: flush(); close(); continue
         if l.startswith('# '): h1 = l[2:]; continue
+        if l.startswith('### '):
+            flush(); close(); out.append(f'<h3>{L(l[4:])}</h3>'); continue
         if l.startswith('## '):
             flush(); close()
             if figure_after and out and out[-1:] and getattr(md, '_pending', False): pass
@@ -84,7 +92,7 @@ def title_html(h1):
 
 def page(it, site, v, name, beacon, shell):
     text = open(os.path.join(D, f'article_{it["id"]}.md'), encoding='utf-8').read()
-    h1, body = md(text, it.get('figure_after'), FIGURE)
+    h1, body = md(text, it.get('figure_after'), it.get('figure', FIGURE))
     url = f'{site}/articles/{it["id"]}/'
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": it['title'], "description": it['desc'], "inLanguage": "ar",
            "datePublished": it['date'], "dateModified": it['date'], "mainEntityOfPage": url, "image": f'{site}/assets/img/learn/{it["og"]}.jpg',
@@ -94,7 +102,7 @@ def page(it, site, v, name, beacon, shell):
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs(text)]}]
     ld = [x for x in ld if x["@type"] != "FAQPage" or x["mainEntity"]]
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    content = f'''<article class="ar-art"><p class="kicker"><a href="/#writing">حديث القلب</a></p><h1 class="ar-h1">{title_html(h1)}</h1><p class="ar-meta">د. وجدان الزهراني · <time datetime="{it['date']}">26 ديسمبر 2026</time></p>
+    content = f'''<article class="ar-art"><p class="kicker"><a href="/#writing">حديث القلب</a></p><h1 class="ar-h1">{title_html(h1)}</h1><p class="ar-meta">د. وجدان الزهراني · <time datetime="{it['date']}">{it.get('date_txt', '26 ديسمبر 2026')}</time></p>
 {body}</article>'''
     return clean_footer(shell(site, v, name, beacon, f'/articles/{it["id"]}/', f'{it["title"]} · {name}', it['desc'], it['og'], content, ('/#writing', 'حديث القلب'),
                  f'<link rel="stylesheet" href="/assets/css/learn.css?v={v}">{lds}' + (hreflang(site, it['id']) if it['id'] in EN else '')))
